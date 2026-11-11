@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bPfeWgw1LQiPQP+oU131j5KtLvqhQv68SIDJS7smdXI=' https://challenges.cloudflare.com; style-src 'sha256-axa/2i0EubXjrghpRc2RlnL1HFUrG80tJaHU4zN32rU='; font-src 'self'; img-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anmeldung zur KI-Manager-Ausbildung | swissLean AG</title>
+<meta name="description" content="Anmeldung zur KI-Manager-Ausbildung: rund drei Monate, sechs Sessions online über Microsoft Teams, Kleingruppe mit höchstens zehn Teilnehmenden.">
+<link rel="canonical" href="https://anmeldung.ki-manager-ausbildung.ch/">
+<meta property="og:title" content="Anmeldung zur KI-Manager-Ausbildung | swissLean AG">
+<meta property="og:description" content="Anmeldung zur KI-Manager-Ausbildung: rund drei Monate, sechs Sessions online über Microsoft Teams, Kleingruppe mit höchstens zehn Teilnehmenden.">
+<meta property="og:url" content="https://anmeldung.ki-manager-ausbildung.ch/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:image" content="https://anmeldung.ki-manager-ausbildung.ch/bild/logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="bild/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="bild/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Montserrat"; src: url("schrift/montserrat-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("schrift/sourcesans-var.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+
+:root {
+  --sl-primary: #CC3300;
+  --sl-primary-dark: #A32900;
+  --sl-primary-subtle: #FBEEE9;
+  --sl-bg: #FAFAFA;
+  --sl-card: #FFFFFF;
+  --sl-text: #1A1A1A;
+  --sl-text-secondary: #565C66;
+  --sl-border: #D9DCE1;
+  --sl-border-soft: #E5E7EB;
+  --sl-radius: 8px;
+  --sl-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --sl-font-display: "Montserrat", "DM Sans", system-ui, sans-serif;
+  --sl-font-body: "Source Sans 3", "Nunito Sans", system-ui, sans-serif;
+  --sl-transition: 200ms ease;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--sl-bg);
+  color: var(--sl-text);
+  font-family: var(--sl-font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  border-top: 4px solid var(--sl-primary);
+}
+h1, h2, h3, legend { font-family: var(--sl-font-display); }
+a { color: var(--sl-primary-dark); text-underline-offset: 2px; }
+a:hover { color: var(--sl-primary); }
+:focus-visible { outline: 3px solid var(--sl-primary); outline-offset: 2px; }
+
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 16px 56px; }
+
+/* Hintergrund wie die Seite in seite/ (A40, A43 Leiterbahnen): fest hinter dem Inhalt, nimmt keine Klicks an. */
+#signalfeld { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+
+.kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 8px; }
+.kopf .logo { display: block; height: 28px; width: auto; }
+.kopf .zusatz { font-size: 14px; color: var(--sl-text-secondary); }
+
+.hero { padding: 28px 0 8px; }
+h1 { font-weight: 800; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 14px; }
+.lead { font-size: 18px; color: var(--sl-text-secondary); margin: 0 0 8px; max-width: 62ch; }
+.nb { white-space: nowrap; }
+.kontakt-mail { white-space: nowrap; }
+
+h2.abschnitt { font-weight: 800; font-size: 22px; line-height: 1.25; margin: 40px 0 14px; }
+.abschnitt-text { margin: 0 0 16px; color: var(--sl-text-secondary); max-width: 62ch; }
+
+.eckdaten { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+.eckdaten li {
+  position: relative; background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-radius: var(--sl-radius);
+  padding: 12px 14px 12px 40px; box-shadow: var(--sl-shadow);
+}
+.eckdaten li::before { content: ""; position: absolute; left: 16px; top: 21px; width: 10px; height: 10px; border-radius: 2px; background: var(--sl-primary); }
+.mehr { margin: 16px 0 0; font-weight: 600; }
+
+.fragen { display: grid; gap: 12px; }
+.frage { background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-radius: var(--sl-radius); padding: 16px; box-shadow: var(--sl-shadow); }
+.frage h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; line-height: 1.35; }
+.frage p { margin: 0; }
+
+.karte { background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-radius: 12px; padding: 20px 16px; box-shadow: var(--sl-shadow); }
+fieldset { border: 0; padding: 0; margin: 0 0 28px; min-width: 0; }
+fieldset.weiche { margin-bottom: 24px; }
+#fs-kontakt { margin-bottom: 0; }
+legend { padding: 0; margin: 0 0 12px; font-weight: 700; font-size: 18px; line-height: 1.3; }
+legend .nr { color: var(--sl-primary-dark); margin-right: 6px; }
+.unterblock { margin-top: 16px; }
+.unterblock > .titel { font-weight: 700; font-size: 15px; margin: 0 0 8px; }
+.pflicht { font-size: 14px; color: var(--sl-text-secondary); margin: 0 0 16px; }
+
+.optionen { display: grid; gap: 10px; grid-template-columns: 1fr; }
+.option { position: relative; }
+.option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.option label {
+  display: block; height: 100%; min-height: 56px; padding: 12px 14px 12px 48px; position: relative;
+  background: var(--sl-card); border: 1.5px solid var(--sl-border); border-radius: var(--sl-radius);
+  transition: border-color var(--sl-transition), background var(--sl-transition);
+}
+.option label::before {
+  content: ""; position: absolute; left: 14px; top: 15px; width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--sl-border); background: var(--sl-card);
+  transition: border-color var(--sl-transition), box-shadow var(--sl-transition);
+}
+.option label strong { display: block; font-weight: 700; }
+.option label span { display: block; font-size: 14.5px; color: var(--sl-text-secondary); }
+.option input:hover + label { border-color: var(--sl-primary); }
+.option input:checked + label { border-color: var(--sl-primary); background: var(--sl-primary-subtle); }
+.option input:checked + label::before { border-color: var(--sl-primary); box-shadow: inset 0 0 0 4px var(--sl-card); background: var(--sl-primary); }
+.option input:focus-visible + label { outline: 3px solid var(--sl-primary); outline-offset: 2px; }
+.weiche .option label { min-height: 84px; }
+.weiche .option label strong { font-size: 17px; }
+
+.felder { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.feld { display: flex; flex-direction: column; min-width: 0; }
+.feld label { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.feld .hinweis { font-size: 13.5px; color: var(--sl-text-secondary); margin-top: 4px; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea {
+  font: inherit; color: var(--sl-text); width: 100%; min-height: 46px; padding: 10px 12px;
+  background: var(--sl-card); border: 1.5px solid var(--sl-border); border-radius: var(--sl-radius);
+  transition: border-color var(--sl-transition);
+}
+textarea { min-height: 110px; resize: vertical; }
+input:hover, select:hover, textarea:hover { border-color: #9AA0AA; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--sl-primary); outline-offset: 1px; border-color: var(--sl-primary); }
+[aria-invalid="true"] { border-color: var(--sl-primary-dark); background: #FFF8F5; }
+fieldset.ungueltig > .optionen .option label, .unterblock.ungueltig .option label { border-color: var(--sl-primary-dark); }
+.feldfehler { margin: 6px 0 0; color: var(--sl-primary-dark); font-weight: 600; font-size: 14.5px; }
+
+.einverstaendnis { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--sl-border-soft); }
+.check { display: flex; gap: 12px; align-items: flex-start; }
+.check input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 2px 0 0; accent-color: var(--sl-primary); }
+.check label { font-weight: 600; }
+.einverstaendnis .hinweis, .einverstaendnis .feldfehler { margin: 6px 0 0 36px; }
+.einverstaendnis .hinweis { font-size: 14px; color: var(--sl-text-secondary); }
+
+.sicherheit { margin-top: 20px; min-height: 0; }
+button.senden {
+  margin-top: 20px; width: 100%; min-height: 52px; padding: 14px 22px; border: 0; border-radius: var(--sl-radius);
+  background: var(--sl-primary); color: #fff; cursor: pointer;
+  font-family: var(--sl-font-display); font-weight: 700; font-size: 16px;
+  transition: background var(--sl-transition);
+}
+button.senden:hover { background: var(--sl-primary-dark); }
+button.senden:disabled { background: #8A8F98; cursor: progress; }
+.fehler { margin: 14px 0 0; padding: 0; color: var(--sl-primary-dark); font-weight: 600; font-size: 15.5px; }
+.fehler:not(:empty) { padding: 12px 14px; background: #FFF4F0; border: 1px solid var(--sl-primary); border-radius: var(--sl-radius); }
+
+.meldung { background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-left: 4px solid var(--sl-primary); border-radius: var(--sl-radius); padding: 22px 20px; box-shadow: var(--sl-shadow); }
+.meldung h3 { margin: 0 0 8px; font-size: 22px; font-weight: 800; line-height: 1.25; }
+.meldung p { margin: 0 0 10px; }
+.meldung p:last-child { margin-bottom: 0; }
+
+.fuss { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--sl-border-soft); font-size: 14px; color: var(--sl-text-secondary); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+.fangfeld { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+@media (min-width: 640px) {
+  .optionen.zwei { grid-template-columns: 1fr 1fr; }
+  .felder { grid-template-columns: 1fr 1fr; }
+  .feld.voll { grid-column: 1 / -1; }
+  .eckdaten { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 768px) {
+  body { font-size: 18px; }
+  h1 { font-size: 36px; }
+  h2.abschnitt { font-size: 26px; }
+  .wrap { padding: 0 24px 72px; }
+  .hero { padding-top: 40px; }
+  .optionen.drei { grid-template-columns: repeat(3, 1fr); }
+  .karte { padding: 32px; }
+}
+@media (min-width: 1024px) {
+  .wrap { max-width: 880px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://swiss-lean.ch/#organisation",
+      "name": "swissLean AG",
+      "url": "https://swiss-lean.ch",
+      "logo": "https://anmeldung.ki-manager-ausbildung.ch/bild/logo.png"
+    },
+    {
+      "@type": "Course",
+      "@id": "https://anmeldung.ki-manager-ausbildung.ch/#ausbildung",
+      "name": "KI-Manager-Ausbildung",
+      "description": "Die KI-Manager-Ausbildung von swissLean AG dauert rund drei Monate, mit sechs Sessions zu zwei bis drei Stunden online über Microsoft Teams, in einer Kleingruppe mit höchstens zehn Teilnehmenden, mit Aufgaben zwischen den Sessions und persönlichem Support. Sie richtet sich an Inhaberinnen, Geschäftsführer und Mitarbeitende aus Schweizer KMU, Informatikkenntnisse sind nicht nötig.",
+      "url": "https://ki-manager-ausbildung.ch/",
+      "provider": {
+        "@id": "https://swiss-lean.ch/#organisation"
+      },
+      "inLanguage": "de",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "Online"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://anmeldung.ki-manager-ausbildung.ch/#fragen",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was kostet die KI-Manager-Ausbildung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Kosten erfährst du auf Anfrage im Informationsgespräch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie lange dauert die Ausbildung und wie läuft sie ab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Ausbildung dauert rund drei Monate, mit sechs Sessions zu zwei bis drei Stunden online über Microsoft Teams. Zwischen den Sessions bearbeitest du Aufgaben, und du erhältst persönlichen Support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie gross sind die Gruppen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du lernst in einer Kleingruppe mit höchstens zehn Teilnehmenden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welchen Abschluss gibt es?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Ausbildung schliesst mit einem Umsetzungsprojekt im eigenen Betrieb ab. Es ist kein staatlich anerkannter Abschluss."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich eine andere Person anmelden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Wähle «Jemanden anmelden» und trage die Angaben der Person ein, die teilnehmen soll. Du bestätigst, dass sie mit der Kontaktaufnahme einverstanden ist. Deine eigenen Angaben brauchen wir dafür nicht, du kannst dich aber im Notizfeld nennen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was passiert nach dem Absenden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "swissLean AG meldet sich persönlich bei dir oder bei der angemeldeten Person. Je nach Anliegen klären wir offene Fragen in einem Informationsgespräch oder erstellen ein Angebot."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<canvas id="signalfeld" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <header class="kopf">
+    <img class="logo" src="bild/logo.png" alt="swissLean AG" width="138" height="28">
+    <div class="zusatz">KI-Manager-Ausbildung</div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titel">
+      <h1 id="titel">Anmeldung zur <span class="nb">KI-Manager-</span>Ausbildung</h1>
+      <p class="lead" id="lead">In der KI-Manager-Ausbildung baut eine Person aus deinem Betrieb in drei Monaten eigene KI-Werkzeuge für eure Abläufe und kann danach weitere bauen.</p>
+    </section>
+
+    <section aria-labelledby="titel-kurz">
+      <h2 class="abschnitt" id="titel-kurz">Die Ausbildung in Kürze</h2>
+      <ul class="eckdaten" id="eckdaten">
+        <li>Rund drei Monate, sechs Sessions zu zwei bis drei Stunden</li>
+        <li>Online über Microsoft Teams</li>
+        <li>Kleingruppe mit höchstens zehn Teilnehmenden</li>
+        <li>Aufgaben zwischen den Sessions und persönlicher Support</li>
+        <li>Für Inhaberinnen, Geschäftsführer und Mitarbeitende aus Schweizer KMU</li>
+        <li>Keine Informatikkenntnisse nötig</li>
+        <li>Kosten auf Anfrage im Informationsgespräch</li>
+      </ul>
+      <p class="mehr"><a id="link-hauptseite" href="https://ki-manager-ausbildung.ch/" target="_blank" rel="noopener">Mehr zur Ausbildung</a></p>
+    </section>
+
+    <section aria-labelledby="titel-anmelden">
+      <h2 class="abschnitt" id="titel-anmelden">Anmelden oder anfragen</h2>
+      <p class="abschnitt-text" id="anmelden-text">Hier meldest du dich selbst oder eine andere Person zur Ausbildung an, oder du stellst eine allgemeine Anfrage. swissLean AG meldet sich danach persönlich.</p>
+
+      <noscript><p class="meldung">Für dieses Formular wird JavaScript benötigt. Bitte aktiviere es in deinem Browser.</p></noscript>
+
+      <form id="formular" class="karte" novalidate hidden>
+        <fieldset class="weiche">
+          <legend>Was möchtest du tun?</legend>
+          <div class="optionen drei">
+            <div class="option"><input type="radio" name="weg" id="weg-S" value="S"><label for="weg-S"><strong>Selbst anmelden</strong><span>Du nimmst selbst an der Ausbildung teil.</span></label></div>
+            <div class="option"><input type="radio" name="weg" id="weg-D" value="D"><label for="weg-D"><strong>Jemanden anmelden</strong><span>Zum Beispiel eine Mitarbeiterin oder einen Mitarbeiter.</span></label></div>
+            <div class="option"><input type="radio" name="weg" id="weg-A" value="A"><label for="weg-A"><strong>Allgemeine Anfrage</strong><span>Frage, Rückruf oder Unterlagen.</span></label></div>
+          </div>
+        </fieldset>
+
+        <div id="rest" hidden>
+          <p class="pflicht">Felder mit * sind Pflicht.</p>
+
+          <fieldset id="fs-art" class="nummeriert">
+            <legend><span class="nr">1</span>Firma oder Privatperson *</legend>
+            <div class="optionen zwei">
+              <div class="option"><input type="radio" name="personenart" id="art-firma" value="firma"><label for="art-firma"><strong>Firma</strong><span>Mit Firmenname und Ort der Firma.</span></label></div>
+              <div class="option"><input type="radio" name="personenart" id="art-privat" value="privat"><label for="art-privat"><strong>Privatperson</strong><span>Ohne Firma, mit Wohnort.</span></label></div>
+            </div>
+          </fieldset>
+
+          <fieldset id="fs-anliegen" class="nummeriert">
+            <legend><span class="nr">2</span>Anliegen *</legend>
+            <div class="optionen zwei">
+              <div class="option"><input type="radio" name="anliegen" id="anliegen-info" value="info"><label for="anliegen-info"><strong>Zuerst Infogespräch</strong><span>Unverbindlich, wir klären offene Fragen.</span></label></div>
+              <div class="option"><input type="radio" name="anliegen" id="anliegen-kurs" value="kurs"><label for="anliegen-kurs"><strong>Kurs buchen</strong><span>Wir erstellen ein Angebot.</span></label></div>
+            </div>
+
+            <div class="unterblock" id="block-buchungsart" role="group" aria-labelledby="titel-buchungsart" hidden>
+              <p class="titel" id="titel-buchungsart">Buchungsart *</p>
+              <div class="optionen" id="optionen-buchungsart">
+                <div class="option" id="option-einzel"><input type="radio" name="buchungsart" id="buchungsart-einzel" value="einzel"><label for="buchungsart-einzel"><strong>Einzelplatz</strong><span>Eine Person nimmt teil.</span></label></div>
+                <div class="option" id="option-team"><input type="radio" name="buchungsart" id="buchungsart-team" value="team"><label for="buchungsart-team"><strong>Team</strong><span>2 bis 3 Personen aus einem Betrieb.</span></label></div>
+                <div class="option" id="option-gruppe"><input type="radio" name="buchungsart" id="buchungsart-gruppe" value="gruppe"><label for="buchungsart-gruppe"><strong>Firmengruppe</strong><span>Ab 4 Personen, wir erstellen ein individuelles Angebot.</span></label></div>
+              </div>
+              <div class="felder unterblock" id="block-plaetze-team" hidden>
+                <div class="feld">
+                  <label for="plaetze-team">Anzahl Plätze *</label>
+                  <select id="plaetze-team"><option value="">Bitte wählen</option><option value="2">2 Plätze</option><option value="3">3 Plätze</option></select>
+                </div>
+              </div>
+              <div class="felder unterblock" id="block-plaetze-gruppe" hidden>
+                <div class="feld">
+                  <label for="plaetze-gruppe">Anzahl Plätze (4 bis 50) *</label>
+                  <input type="number" id="plaetze-gruppe" min="4" max="50" step="1" inputmode="numeric">
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset id="fs-start" class="nummeriert">
+            <legend><span class="nr">3</span>Gewünschter Start *</legend>
+            <div class="optionen zwei" id="optionen-start"></div>
+            <div class="felder unterblock" id="block-wunschstart-text" hidden>
+              <div class="feld voll">
+                <label for="wunschstart_text">Gewünschter Startmonat *</label>
+                <input type="text" id="wunschstart_text" name="wunschstart_text" maxlength="60" autocomplete="off" aria-describedby="wunschstart-hinweis">
+                <span class="hinweis" id="wunschstart-hinweis">Zum Beispiel April 2027, Frühling 2027, Q2/2027, ab sofort oder ab 15.03.2027. Erlaubt sind Monat, Jahreszeit, Quartal, Kalenderwoche, Jahr und Datum, mehrere auch mit Komma getrennt. Wir stimmen den Start mit dir ab.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset id="fs-thema" class="nummeriert" hidden>
+            <legend><span class="nr">2</span>Thema der Anfrage *</legend>
+            <div class="optionen drei">
+              <div class="option"><input type="radio" name="thema" id="thema-frage" value="frage"><label for="thema-frage"><strong>Frage zur Ausbildung</strong><span>Du stellst uns deine Frage.</span></label></div>
+              <div class="option"><input type="radio" name="thema" id="thema-rueckruf" value="rueckruf"><label for="thema-rueckruf"><strong>Rückruf</strong><span>Wir rufen dich an.</span></label></div>
+              <div class="option"><input type="radio" name="thema" id="thema-unterlagen" value="unterlagen"><label for="thema-unterlagen"><strong>Unterlagen</strong><span>Wir senden dir Unterlagen zur Ausbildung.</span></label></div>
+            </div>
+          </fieldset>
+
+          <fieldset id="fs-kontakt" class="nummeriert">
+            <legend><span class="nr">4</span><span id="legende-kontakt">Deine Angaben</span></legend>
+            <div class="felder">
+              <div class="feld"><label for="k_name">Vor- und Nachname *</label><input type="text" id="k_name" name="k_name" maxlength="200" autocomplete="off"></div>
+              <div class="feld" id="feld-firma"><label for="k_firma">Firma *</label><input type="text" id="k_firma" name="k_firma" maxlength="200" autocomplete="off"></div>
+              <div class="feld"><label for="k_mail">E-Mail *</label><input type="email" id="k_mail" name="k_mail" maxlength="200" autocomplete="off" inputmode="email"></div>
+              <div class="feld"><label for="k_tel" id="label-tel">Telefon</label><input type="tel" id="k_tel" name="k_tel" maxlength="200" autocomplete="off"></div>
+              <div class="feld"><label for="k_ort" id="label-ort">Ort der Firma *</label><input type="text" id="k_ort" name="k_ort" maxlength="200" autocomplete="off"></div>
+              <div class="feld voll"><label for="notiz" id="label-notiz">Was sollten wir wissen?</label><textarea id="notiz" name="notiz" maxlength="1000" placeholder="Zum Beispiel Branche, Anzahl Mitarbeitende, Interesse" aria-describedby="notiz-hinweis notiz-zaehler"></textarea><span class="hinweis" id="notiz-hinweis" hidden></span><span class="hinweis" id="notiz-zaehler">0 von 1'000 Zeichen</span></div>
+            </div>
+          </fieldset>
+
+          <div class="fangfeld" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+
+          <div class="einverstaendnis" id="block-einv-selbst" hidden>
+            <div class="check"><input type="checkbox" id="einv-selbst"><label for="einv-selbst">Ich bin einverstanden, dass swissLean AG mich zu meiner Anmeldung oder Anfrage kontaktiert.&nbsp;*</label></div>
+            <p class="hinweis">Wie wir mit Daten umgehen, steht in der <a href="https://swiss-lean.ch/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</p>
+          </div>
+          <div class="einverstaendnis" id="block-einv-dritte" hidden>
+            <div class="check"><input type="checkbox" id="einv-dritte"><label for="einv-dritte">Die angemeldete Person ist einverstanden, dass swissLean AG sie zu dieser Anmeldung kontaktiert.&nbsp;*</label></div>
+            <p class="hinweis">Wie wir mit Daten umgehen, steht in der <a href="https://swiss-lean.ch/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</p>
+          </div>
+
+          <div class="sicherheit" id="turnstile"></div>
+          <button type="submit" class="senden" id="senden">Absenden</button>
+          <div class="fehler" id="fehler" role="alert" aria-live="assertive"></div>
+        </div>
+      </form>
+
+      <section id="danke" class="meldung" hidden aria-labelledby="danke-titel">
+        <h3 id="danke-titel" tabindex="-1">Danke, wir haben die Angaben erhalten</h3>
+        <p id="danke-text"></p>
+      </section>
+    </section>
+
+    <section aria-labelledby="titel-fragen" id="fragen">
+      <h2 class="abschnitt" id="titel-fragen">Häufige Fragen</h2>
+      <div class="fragen">
+        <div class="frage">
+          <h3>Was kostet die KI-Manager-Ausbildung?</h3>
+          <p>Die Kosten erfährst du auf Anfrage im Informationsgespräch.</p>
+        </div>
+        <div class="frage">
+          <h3>Wie lange dauert die Ausbildung und wie läuft sie ab?</h3>
+          <p>Die Ausbildung dauert rund drei Monate, mit sechs Sessions zu zwei bis drei Stunden online über Microsoft Teams. Zwischen den Sessions bearbeitest du Aufgaben, und du erhältst persönlichen Support.</p>
+        </div>
+        <div class="frage">
+          <h3>Wie gross sind die Gruppen?</h3>
+          <p>Du lernst in einer Kleingruppe mit höchstens zehn Teilnehmenden.</p>
+        </div>
+        <div class="frage">
+          <h3>Welchen Abschluss gibt es?</h3>
+          <p>Die Ausbildung schliesst mit einem Umsetzungsprojekt im eigenen Betrieb ab. Es ist kein staatlich anerkannter Abschluss.</p>
+        </div>
+        <div class="frage">
+          <h3>Kann ich eine andere Person anmelden?</h3>
+          <p>Ja. Wähle «Jemanden anmelden» und trage die Angaben der Person ein, die teilnehmen soll. Du bestätigst, dass sie mit der Kontaktaufnahme einverstanden ist. Deine eigenen Angaben brauchen wir dafür nicht, du kannst dich aber im Notizfeld nennen.</p>
+        </div>
+        <div class="frage">
+          <h3>Was passiert nach dem Absenden?</h3>
+          <p>swissLean AG meldet sich persönlich bei dir oder bei der angemeldeten Person. Je nach Anliegen klären wir offene Fragen in einem Informationsgespräch oder erstellen ein Angebot.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <span>swissLean AG, KI-Manager-Ausbildung</span>
+    <a href="https://swiss-lean.ch/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+    <a class="kontakt-mail"></a>
+  </footer>
+</div>
+
+<script>
+'use strict';
+// Anmeldeseite KIMA (Anmeldeseite Aufgabe 8, A44 bis A53). Gleiche Technik wie die Seite in seite/: Datenblock mit den
+// Regeln des Servers, Turnstile, ein Aufruf an den Vorposten, kein Cookie, kein Speicher im Browser. Die Adresse der
+// Seite wird nie gelesen: Ein Zusatz in der Adresse ändert nichts (A44). Die Nutzlast enthält genau die Felder, die
+// pruefeAnmeldung liest (VORPOSTEN_ANMELDUNG.felder in logik/konfiguration.mjs).
+// @@daten-start
+const VORPOSTEN_URL = 'https://empfehlung-vorposten.stefan-bischof.workers.dev/';
+const TURNSTILE_SITEKEY = '0x4AAAAAAF4n0veE0Eul_PtU';
+const DATENSCHUTZ_URL = 'https://swiss-lean.ch/datenschutz';
+const KONTAKT_MAIL = 'stefan.bischof@swiss-lean.ch';
+const ZEITLIMIT_MS = 15000;
+// Startmonate: dieselbe Regel wie auf dem Server (laufender Zürcher Monat und die zwei folgenden, dazu der eigene Wunsch).
+function startOptionen(jetzt) {
+  const monate = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  const teile = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: 'numeric' }).formatToParts(jetzt);
+  const jahr = Number(teile.find((t) => t.type === 'year').value);
+  const monat = Number(teile.find((t) => t.type === 'month').value);
+  const optionen = [];
+  for (let i = 0; i < 3; i++) {
+    const n = monat - 1 + i;
+    const j = jahr + Math.floor(n / 12);
+    optionen.push({ wert: j + '-' + String((n % 12) + 1).padStart(2, '0'), label: monate[n % 12] + ' ' + j });
+  }
+  optionen.push({ wert: 'eigener', label: 'Anderen Startmonat wählen' });
+  return optionen;
+}
+// Eigener Startwunsch: dieselbe Regel wie auf dem Server (nur erlaubte Bausteine: Monat, Jahreszeit, Quartal, Halbjahr,
+// Kalenderwoche, Jahr, Datum und wenige Füllwörter).
+function wunschstartTextGueltig(text, jetzt) {
+  if (typeof text !== 'string') return false;
+  const zeitpunkt = jetzt && typeof jetzt.getTime === 'function' && !Number.isNaN(jetzt.getTime()) ? jetzt : new Date();
+  const obenJahr = Number(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric' }).format(zeitpunkt)) + 9;
+  const t = text.normalize('NFC').normalize('NFKC').trim().toLowerCase();
+  if (t === '' || !/^[\p{L}0-9 .,/-]+$/u.test(t)) return false;
+  const monatNr = { januar: 1, februar: 2, 'märz': 3, maerz: 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10,
+    november: 11, dezember: 12, jan: 1, feb: 2, 'mär': 3, maer: 3, mrz: 3, apr: 4, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, okt: 10, nov: 11, dez: 12 };
+  const abkuerzungen = ['jan', 'feb', 'mär', 'maer', 'mrz', 'apr', 'jun', 'jul', 'aug', 'sep', 'sept', 'okt', 'nov', 'dez'];
+  const jahreszeiten = ['frühling', 'fruehling', 'frühjahr', 'fruehjahr', 'sommer', 'herbst', 'winter'];
+  const zeiten = ['q1', 'q2', 'q3', 'q4', 'h1', 'h2', 'sofort'];
+  const fuellwoerter = ['ab', 'bis', 'nach', 'vor', 'anfang', 'anfangs', 'mitte', 'ende', 'oder', 'und', 'im', 'in', 'frühestens', 'fruehestens',
+    'spätestens', 'spaetestens', 'später', 'spaeter', 'ca', 'etwa'];
+  const zwischen = (s, min, max) => Number(s) >= min && Number(s) <= max;
+  const jahr = (s) => (s.length === 4 ? zwischen(s, 2026, obenJahr) : zwischen(s, 26, obenJahr - 2000));
+  const volljahr = (s) => (s.length === 4 ? Number(s) : 2000 + Number(s));
+  const schalt = (j) => j % 4 === 0 && (j % 100 !== 0 || j % 400 === 0);
+  const tage = (m, j) => [31, j === null || schalt(j) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  // Bausteine in dieser Reihenfolge: T.M.(JJ|JJJJ), M.JJJJ oder M/JJJJ, M/JJ, "T." vor Leerzeichen und Wort, KW mit
+  // Zahl, Wort oder Zahl, Trenner. Ein Datum darf nicht direkt an Buchstaben oder Ziffern stossen.
+  const baustein = /(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?![\p{L}0-9])|(\d{1,2})[./](\d{4})(?![\p{L}0-9])|(\d{1,2})\/(\d{2})(?![\p{L}0-9])|(\d{1,2})\.(?= \p{L})|kw ?(\d{1,2})(?![\p{L}0-9])|([\p{L}0-9]+)|[ .,/-]/uy;
+  let zeit = false;
+  let vorher = null;
+  let komma = false;
+  let tagWartet = null;
+  let datum = null;
+  let punkt = false;
+  for (let i = 0; i < t.length; i = baustein.lastIndex) {
+    baustein.lastIndex = i;
+    const m = baustein.exec(t);
+    if (m === null) return false;
+    const w = m[10];
+    if (m[0].length === 1 && ' .,/-'.includes(m[0])) {
+      if (m[0] === ',') komma = true;
+      const schluss = i === t.length - 1 && vorher !== null;
+      if (m[0] === '.' && punkt) return false;
+      if (m[0] === '.' && !schluss && (!['zahl', 'abk', 'ca'].includes(vorher) || /\p{L}/u.test(t.charAt(i + 1)))) return false;
+      if (m[0] === '.' && vorher === 'zahl' && /[0-9]/.test(t.charAt(i + 1))) return false;
+      if (m[0] === '.') punkt = true;
+      continue;
+    }
+    punkt = false;
+    const offen = datum;
+    datum = null;
+    if (tagWartet !== null) {
+      const tag = tagWartet;
+      tagWartet = null;
+      if (w === 'quartal' && tag <= 4) {
+        vorher = 'wort';
+      } else {
+        if (w === undefined || !Object.prototype.hasOwnProperty.call(monatNr, w) || tag > tage(monatNr[w], null)) return false;
+        datum = { tag, monat: monatNr[w] };
+        vorher = abkuerzungen.includes(w) ? 'abk' : 'monat';
+      }
+    } else if (m[1] !== undefined) {
+      if (!zwischen(m[2], 1, 12) || (m[3] !== undefined && !jahr(m[3]))) return false;
+      if (!zwischen(m[1], 1, tage(Number(m[2]), m[3] === undefined ? null : volljahr(m[3])))) return false;
+      if (m[3] === undefined) datum = { tag: Number(m[1]), monat: Number(m[2]) };
+      vorher = 'zahl';
+    } else if (m[4] !== undefined) {
+      if (!zwischen(m[4], 1, 12) || !jahr(m[5])) return false;
+      vorher = 'zahl';
+    } else if (m[6] !== undefined) {
+      if (!zwischen(m[6], 1, 12) || !jahr(m[7])) return false;
+      vorher = 'zahl';
+    } else if (m[8] !== undefined) {
+      if (!zwischen(m[8], 1, 31)) return false;
+      tagWartet = Number(m[8]);
+      vorher = 'zahl';
+      continue;
+    } else if (m[9] !== undefined) {
+      if (!zwischen(m[9], 1, 53)) return false;
+      vorher = 'zahl';
+    } else if (Object.prototype.hasOwnProperty.call(monatNr, w)) {
+      vorher = abkuerzungen.includes(w) ? 'abk' : 'monat';
+    } else if (jahreszeiten.includes(w)) {
+      vorher = 'saison';
+    } else if (zeiten.includes(w)) {
+      vorher = w[0] === 'q' ? 'q' : 'wort';
+    } else if (/^\d{4}$/.test(w) && jahr(w)) {
+      if (offen && offen.tag > tage(offen.monat, Number(w))) return false;
+      vorher = 'zahl';
+    } else if (/^\d{2}$/.test(w) && jahr(w) && !komma && ['monat', 'abk', 'saison', 'q'].includes(vorher)) {
+      if (offen && offen.tag > tage(offen.monat, volljahr(w))) return false;
+      vorher = 'zahl';
+    } else if (fuellwoerter.includes(w)) {
+      vorher = w === 'ca' ? 'ca' : 'wort';
+      komma = false;
+      datum = offen;
+      continue;
+    } else {
+      return false;
+    }
+    zeit = true;
+    komma = false;
+  }
+  return zeit && tagWartet === null;
+}
+// Wohlgeformte Zeichenkette: dieselbe Regel wie auf dem Server (kein halbes Zeichen, das eine Gegenstelle ablehnen könnte).
+function zeichenketteWohlgeformt(text) {
+  if (typeof text !== 'string') return false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    if (c >= 0xdc00 && c <= 0xdfff) return false;
+    if (c >= 0xd800 && c <= 0xdbff) {
+      const d = text.charCodeAt(i + 1);
+      if (!(d >= 0xdc00 && d <= 0xdfff)) return false;
+      i++;
+    }
+  }
+  return true;
+}
+const MAX_LAENGE = { freitext: 1000, feld: 200, wunschstart: 60 };
+// Telefon (R8): wie die Prüfung auf dem Server nur Ziffern, Plus, Leerzeichen, Klammern, Schrägstrich, Punkt und
+// Bindestrich, mit so vielen Ziffern.
+const TELEFON_ZIFFERN = { min: 7, max: 15 };
+// @@daten-ende
+
+const $ = (id) => document.getElementById(id);
+// Wie die Eingangsprüfung auf dem Server: im Lokalteil nur a-z, 0-9, Punkt, Unterstrich, Plus und Bindestrich.
+const MAIL_FORMAT = /^[a-z0-9._+-]+@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
+const STEUERZEICHEN = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g;
+const STEUERZEICHEN_FREITEXT = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u2028\u2029]/g;
+// Unsichtbare Format- und Füllzeichen (Bidi-Steuerung, Nullbreitenzeichen, weiches Trennzeichen, Hangul-Füller,
+// Variantenzeichen, Braille-Leerzeichen) entfernt die Seite, der Server lehnt sie ab.
+const FORMATZEICHEN = /\p{Cf}|\p{Default_Ignorable_Code_Point}|\u2800/gu;
+const TELEFON_ZEICHEN = /^[0-9+ ()\/.-]+$/;
+const DANKE = {
+  S: 'swissLean AG meldet sich persönlich bei dir. Du musst nichts weiter tun.',
+  D: 'swissLean AG meldet sich persönlich bei der angemeldeten Person. Du musst nichts weiter tun.',
+  A: 'swissLean AG meldet sich persönlich bei dir zu deiner Anfrage. Du musst nichts weiter tun.',
+};
+
+// Einbettung in fremde Seiten: frame-ancestors wirkt in einer Meta-CSP nicht, und GitHub Pages sendet kein
+// X-Frame-Options. Läuft die Seite in einem Rahmen, zeigt sie kein Formular.
+function imRahmen() {
+  try {
+    return window.top !== window.self;
+  } catch (fehler) {
+    return true;
+  }
+}
+
+function telefonGueltig(tel) {
+  if (!TELEFON_ZEICHEN.test(tel)) return false;
+  const ziffern = tel.replace(/[^0-9]/g, '').length;
+  return ziffern >= TELEFON_ZIFFERN.min && ziffern <= TELEFON_ZIFFERN.max;
+}
+
+document.querySelectorAll('a.kontakt-mail').forEach((a) => {
+  a.href = 'mailto:' + KONTAKT_MAIL;
+  a.textContent = KONTAKT_MAIL;
+});
+
+function kontaktLink(text) {
+  const a = document.createElement('a');
+  a.href = 'mailto:' + KONTAKT_MAIL;
+  a.textContent = KONTAKT_MAIL;
+  text.appendChild(a);
+}
+
+const formular = $('formular');
+if (imRahmen()) formular.remove();
+else start();
+
+function start() {
+  formular.hidden = false;
+
+  // Startoptionen nach der Regel oben, mit dem heutigen Datum des Browsers (Zürcher Kalendermonat)
+  const startBox = $('optionen-start');
+  startOptionen(new Date()).forEach((o, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'option';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'wunschstart';
+    input.id = 'start-' + i;
+    input.value = o.wert;
+    const label = document.createElement('label');
+    label.htmlFor = input.id;
+    const strong = document.createElement('strong');
+    strong.textContent = o.label;
+    label.appendChild(strong);
+    wrap.append(input, label);
+    startBox.appendChild(wrap);
+  });
+
+  const gewaehlt = (name) => {
+    const el = formular.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  };
+
+  // Sichtbarkeit nach Weg, Personenart, Anliegen und Thema (A45 bis A47).
+  function aktualisiere() {
+    const weg = gewaehlt('weg');
+    const anfrage = weg === 'A';
+    const privat = gewaehlt('personenart') === 'privat';
+    const thema = gewaehlt('thema');
+    $('rest').hidden = weg === '';
+    $('fs-anliegen').hidden = anfrage;
+    $('fs-start').hidden = anfrage;
+    $('fs-thema').hidden = !anfrage;
+    $('block-einv-selbst').hidden = weg === '' || weg === 'D';
+    $('block-einv-dritte').hidden = weg !== 'D';
+    $('legende-kontakt').textContent = weg === 'D' ? 'Angaben der angemeldeten Person' : 'Deine Angaben';
+    // Privatperson: kein Firmenfeld, Wohnort statt Ort der Firma, nur Einzelplatz (A46).
+    $('feld-firma').hidden = privat;
+    $('label-ort').textContent = privat ? 'Wohnort *' : 'Ort der Firma *';
+    ['team', 'gruppe'].forEach((art) => {
+      $('option-' + art).hidden = privat;
+      if (privat) $('buchungsart-' + art).checked = false;
+    });
+    const kurs = gewaehlt('anliegen') === 'kurs';
+    const buchung = gewaehlt('buchungsart');
+    $('block-buchungsart').hidden = !kurs;
+    $('block-plaetze-team').hidden = !(kurs && buchung === 'team');
+    $('block-plaetze-gruppe').hidden = !(kurs && buchung === 'gruppe');
+    $('block-wunschstart-text').hidden = gewaehlt('wunschstart') !== 'eigener';
+    $('label-tel').textContent = anfrage && thema === 'rueckruf' ? 'Telefon *' : 'Telefon';
+    $('label-notiz').textContent = anfrage && thema === 'frage' ? 'Deine Frage *' : 'Was sollten wir wissen?';
+    // Weg D erhebt keine Daten der eintragenden Person (E4); wer einträgt, kann sich freiwillig in der Notiz nennen.
+    $('notiz-hinweis').textContent = weg === 'D' ? 'Wenn du möchtest, nennst du hier auch dich selbst.' : '';
+    $('notiz-hinweis').hidden = weg !== 'D';
+    let nr = 0;
+    formular.querySelectorAll('fieldset.nummeriert').forEach((fs) => {
+      if (!fs.hidden) fs.querySelector('.nr').textContent = String(++nr);
+    });
+    if (weg !== '') zeigeTurnstile();
+  }
+  formular.addEventListener('change', aktualisiere);
+
+  const notiz = $('notiz');
+  notiz.addEventListener('input', () => {
+    $('notiz-zaehler').textContent = notiz.value.length + " von 1'000 Zeichen";
+  });
+
+  // Turnstile: Widget erst zeichnen, wenn ein Weg gewählt ist.
+  let widgetId = null;
+  let token = '';
+  let apiGeladen = false;
+  function zeigeTurnstile() {
+    if (widgetId !== null || !apiGeladen || !window.turnstile) return;
+    widgetId = window.turnstile.render($('turnstile'), {
+      sitekey: TURNSTILE_SITEKEY,
+      size: 'flexible',
+      language: 'de',
+      callback: (t) => { token = t; },
+      'expired-callback': () => { token = ''; },
+      'error-callback': () => { token = ''; },
+    });
+  }
+  const skript = document.createElement('script');
+  skript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  skript.async = true;
+  skript.defer = true;
+  skript.onload = () => { apiGeladen = true; if (gewaehlt('weg') !== '') zeigeTurnstile(); };
+  document.head.appendChild(skript);
+
+  const bereinigt = (s, regex) => String(s).replace(FORMATZEICHEN, '').replace(regex, ' ').trim();
+  const feld = (id) => bereinigt($(id).value, STEUERZEICHEN);
+
+  // Fehlermeldung am Feld (A53): eigener Text unter dem Feld, über aria-describedby mit ihm verbunden.
+  function setzeFehler(el, text) {
+    const id = 'fehler-' + el.id;
+    let p = $(id);
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'feldfehler';
+      p.id = id;
+      (el.closest('.feld') || el.closest('.einverstaendnis') || el).appendChild(p);
+    }
+    p.textContent = text;
+    if (!el.hasAttribute('data-beschreibung')) el.setAttribute('data-beschreibung', el.getAttribute('aria-describedby') || '');
+    el.setAttribute('aria-describedby', (el.getAttribute('data-beschreibung') + ' ' + id).trim());
+    if (el.tagName === 'FIELDSET' || el.classList.contains('unterblock')) el.classList.add('ungueltig');
+    else el.setAttribute('aria-invalid', 'true');
+  }
+  function loescheFehler() {
+    formular.querySelectorAll('.feldfehler').forEach((p) => p.remove());
+    formular.querySelectorAll('[data-beschreibung]').forEach((el) => {
+      const alt = el.getAttribute('data-beschreibung');
+      if (alt) el.setAttribute('aria-describedby', alt);
+      else el.removeAttribute('aria-describedby');
+      el.removeAttribute('data-beschreibung');
+    });
+    formular.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    formular.querySelectorAll('.ungueltig').forEach((el) => el.classList.remove('ungueltig'));
+  }
+
+  // Dieselben Regeln wie pruefeAnmeldung auf dem Server, nur für die Felder des gewählten Wegs.
+  function pruefe(weg) {
+    loescheFehler();
+    const fehlt = [];
+    const erstes = [];
+    const melde = (name, el, text, fokus) => { fehlt.push(name); setzeFehler(el, text); erstes.push(fokus || el); };
+    const anfrage = weg === 'A';
+    const art = gewaehlt('personenart');
+    const p = { art, anliegen: null, buchungsart: null, plaetze: null, start: null, thema: null };
+    if (!art) melde('Firma oder Privatperson', $('fs-art'), 'Bitte wähle Firma oder Privatperson.', $('art-firma'));
+    if (!anfrage) {
+      p.anliegen = gewaehlt('anliegen') || null;
+      p.plaetze = 1;
+      if (!p.anliegen) melde('Anliegen', $('fs-anliegen'), 'Bitte wähle Infogespräch oder Kurs buchen.', $('anliegen-info'));
+      if (p.anliegen === 'kurs') {
+        p.buchungsart = gewaehlt('buchungsart') || null;
+        if (!p.buchungsart) melde('Buchungsart', $('block-buchungsart'), 'Bitte wähle eine Buchungsart.', $('buchungsart-einzel'));
+        else if (p.buchungsart === 'team') {
+          p.plaetze = Number($('plaetze-team').value);
+          if (p.plaetze !== 2 && p.plaetze !== 3) melde('Anzahl Plätze', $('plaetze-team'), 'Bitte wähle 2 oder 3 Plätze.');
+        } else if (p.buchungsart === 'gruppe') {
+          const roh = $('plaetze-gruppe').value.trim();
+          p.plaetze = /^\d{1,3}$/.test(roh) ? Number(roh) : NaN;
+          if (!(p.plaetze >= 4 && p.plaetze <= 50)) melde('Anzahl Plätze (4 bis 50)', $('plaetze-gruppe'), 'Bitte gib eine Zahl von 4 bis 50 ein.');
+        }
+      }
+      p.start = gewaehlt('wunschstart') || null;
+      if (!p.start) melde('Gewünschter Start', $('fs-start'), 'Bitte wähle einen Start.', $('start-0'));
+      else if (p.start === 'eigener' && !feld('wunschstart_text')) melde('Gewünschter Startmonat', $('wunschstart_text'), 'Bitte gib den gewünschten Startmonat ein.');
+      else if (p.start === 'eigener' && !wunschstartTextGueltig(feld('wunschstart_text'))) melde('Gewünschter Startmonat (zum Beispiel April 2027 oder Q2/2027)', $('wunschstart_text'), 'Zum Beispiel April 2027, Q2/2027 oder ab sofort.');
+    } else {
+      p.thema = gewaehlt('thema') || null;
+      if (!p.thema) melde('Thema', $('fs-thema'), 'Bitte wähle ein Thema.', $('thema-frage'));
+    }
+    if (!feld('k_name')) melde('Name', $('k_name'), 'Bitte gib Vor- und Nachnamen ein.');
+    if (art === 'firma' && !feld('k_firma')) melde('Firma', $('k_firma'), 'Bitte gib die Firma ein.');
+    if (!MAIL_FORMAT.test(feld('k_mail').toLowerCase())) melde('E-Mail (gültige Adresse)', $('k_mail'), 'Bitte gib eine gültige E-Mail-Adresse ein.');
+    const tel = feld('k_tel');
+    if (anfrage && p.thema === 'rueckruf' && !tel) melde('Telefon für den Rückruf', $('k_tel'), 'Bitte gib eine Telefonnummer an, damit wir dich zurückrufen können.');
+    else if (tel && !telefonGueltig(tel)) melde('Telefon (7 bis 15 Ziffern)', $('k_tel'), 'Bitte gib eine Telefonnummer mit 7 bis 15 Ziffern ein.');
+    if (!feld('k_ort')) melde(art === 'privat' ? 'Wohnort' : 'Ort der Firma', $('k_ort'), art === 'privat' ? 'Bitte gib den Wohnort ein.' : 'Bitte gib den Ort der Firma ein.');
+    if (anfrage && p.thema === 'frage' && !bereinigt(notiz.value, STEUERZEICHEN_FREITEXT)) melde('Deine Frage', notiz, 'Bitte schreib deine Frage.');
+    const einv = $(weg === 'D' ? 'einv-dritte' : 'einv-selbst');
+    if (!einv.checked) melde('Einverständnis', einv, 'Bitte bestätige das Einverständnis.');
+    // Halbe Zeichen (einzelne Surrogate) weist der Server ab; die Seite meldet sie vor dem Senden, je Feld einmal.
+    const textfelder = [['k_name', 'Name'], ['k_mail', 'E-Mail'], ['k_tel', 'Telefon'], ['k_ort', art === 'privat' ? 'Wohnort' : 'Ort der Firma'], ['notiz', 'Notiz']];
+    if (art === 'firma') textfelder.splice(1, 0, ['k_firma', 'Firma']);
+    if (!anfrage && p.start === 'eigener') textfelder.unshift(['wunschstart_text', 'Gewünschter Startmonat']);
+    textfelder.forEach(([id, name]) => {
+      if (!zeichenketteWohlgeformt($(id).value) && !erstes.includes($(id))) melde(name + ' (ungültiges Zeichen)', $(id), 'Dieses Feld enthält ein ungültiges Zeichen.');
+    });
+    return { fehlt, erstes, ...p };
+  }
+
+  function zeigeFehler(text) {
+    const box = $('fehler');
+    box.textContent = '';
+    if (typeof text === 'string') box.textContent = text;
+    else text(box);
+  }
+  function sendeFehler(box) {
+    box.append('Das Absenden hat leider nicht geklappt. Deine Eingaben sind noch da. Bitte versuche es in ein paar Minuten noch einmal oder schreibe uns an ');
+    kontaktLink(box);
+    box.append('.');
+  }
+
+  let laeuft = false;
+  formular.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (laeuft) return;
+    const weg = gewaehlt('weg');
+    if (weg === '') { zeigeFehler('Bitte wähle zuerst, ob du dich selbst anmeldest, jemanden anmeldest oder eine allgemeine Anfrage stellst.'); return; }
+    const p = pruefe(weg);
+    if (p.fehlt.length) {
+      zeigeFehler('Bitte noch ergänzen: ' + p.fehlt.join(', ') + '.');
+      if (p.erstes[0]) p.erstes[0].focus();
+      return;
+    }
+    if (!token) {
+      zeigeFehler('Die Sicherheitsprüfung ist noch nicht abgeschlossen. Bitte warte einen Moment und versuche es erneut.');
+      return;
+    }
+    laeuft = true;
+    const knopf = $('senden');
+    knopf.disabled = true;
+    knopf.textContent = 'Wird gesendet';
+    zeigeFehler('');
+
+    // Genau die Felder der Prüfung auf dem Server. Was zum Weg nicht passt, geht leer mit (Weg A: kein Anliegen, keine
+    // Buchungsart, keine Plätze, kein Start; Weg S und D: kein Thema; Privatperson: keine Firma).
+    const anmeldeweg = weg !== 'A';
+    const nutzlast = {
+      weg,
+      personenart: p.art,
+      anliegen: anmeldeweg ? p.anliegen : null,
+      thema: anmeldeweg ? null : p.thema,
+      buchungsart: anmeldeweg && p.anliegen === 'kurs' ? p.buchungsart : null,
+      plaetze: anmeldeweg ? p.plaetze : null,
+      wunschstart: anmeldeweg ? p.start : null,
+      wunschstart_text: anmeldeweg && p.start === 'eigener' ? feld('wunschstart_text') : '',
+      kontakt: { name: feld('k_name'), firma: p.art === 'privat' ? '' : feld('k_firma'), mail: feld('k_mail'), tel: feld('k_tel'), ort: feld('k_ort') },
+      notiz: bereinigt(notiz.value, STEUERZEICHEN_FREITEXT),
+      einverstaendnis: true,
+      website: $('website').value,
+      turnstileToken: token,
+    };
+
+    const abbruch = new AbortController();
+    const uhr = setTimeout(() => abbruch.abort(), ZEITLIMIT_MS);
+    let erfolg = false;
+    try {
+      const antwort = await fetch(VORPOSTEN_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(nutzlast),
+        credentials: 'omit',
+        referrerPolicy: 'strict-origin',
+        signal: abbruch.signal,
+      });
+      // Danke nur bei Status 200 und JSON mit ok genau true, sonst die neutrale Meldung.
+      if (antwort.status === 200) {
+        const daten = await antwort.json().catch(() => null);
+        erfolg = daten !== null && typeof daten === 'object' && daten.ok === true;
+      }
+    } catch (fehler) {
+      erfolg = false;
+    } finally {
+      clearTimeout(uhr);
+    }
+
+    if (erfolg) {
+      $('danke-text').textContent = DANKE[weg];
+      formular.hidden = true;
+      $('anmelden-text').hidden = true;
+      $('danke').hidden = false;
+      $('danke-titel').focus();
+      $('danke').scrollIntoView({ block: 'start' });
+      return;
+    }
+    // Token sind einmalig: für einen neuen Versuch ein frisches holen.
+    token = '';
+    if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+    zeigeFehler(sendeFehler);
+    knopf.disabled = false;
+    knopf.textContent = 'Absenden';
+    laeuft = false;
+  });
+
+  // Vom Browser wiederhergestellte Auswahl (Zurück-Taste) gleich anzeigen.
+  aktualisiere();
+}
+
+// Hintergrund (A40, seit A43 "Leiterbahnen"): feine Leiterbahnen wie auf einem Chip im Raster von 22 px, über die je
+// ein Lichtimpuls mit kurzem Schweif läuft (etwa jeder dritte in RotOrange). Höchstens 30 Bilder je Sekunde, Pause im
+// verborgenen Tab, bei "Bewegung reduzieren" genau ein Standbild mit stehenden Impulsen. Im Inhaltsbereich (.wrap)
+// bleibt die Deckung unter einem Fünftel, damit der Kontrast der Texte bleibt. Gleiche Farbe und Deckung werden zu
+// einem Pfad gebündelt (wenige Zeichenvorgänge je Bild).
+// Selbstbremse: Die Zeichendauer wird gleitend gemessen. Liegt sie im Mittel über 8 ms, sinkt die Bildrate auf 15; über
+// 16 ms, oder über 8 ms bei höchstens 4 Kernen, bleibt das Feld beim aktuellen Bild stehen. Fehlt Canvas, matchMedia
+// oder requestAnimationFrame (oder sperrt eine Erweiterung die Leinwand), verzichtet die Seite still darauf.
+function signalfeld() {
+  const leinwand = $('signalfeld');
+  if (!leinwand || typeof leinwand.getContext !== 'function' || typeof window.matchMedia !== 'function' || typeof window.requestAnimationFrame !== 'function') return;
+  let k = null;
+  try {
+    k = leinwand.getContext('2d');
+  } catch (fehler) {
+    k = null;
+  }
+  if (!k) return;
+  const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const RASTER = 22;
+  let ABSTAND_MS = 1000 / 30;
+  const wenigKerne = (navigator.hardwareConcurrency || 8) <= 4;
+  let gemessen = 0;
+  let mittel = 0;
+  let steht = false;
+  // Dichte wie in der gewählten Vorschau (26 Bahnen auf 330 x 400 px), höchstens 90 Bahnen.
+  const DICHTE = 26 / (330 * 400);
+  const HOECHSTENS = 90;
+  const SCHWEIF = 14;
+  // Deckung, die im Inhaltsbereich samt 4 px Rand und im Übergang bis 48 px davon bleibt (aussen 1). Impulse und
+  // Endpunkte werden nach dem Zeichnen abgeblendet, die Bahnen kommen danach mit eigener Deckung dazu; zusammen bleibt
+  // der Inhaltsbereich unter einem Fünftel.
+  const IMPULS_ZONE = [0.14, 0.5, 1];
+  const BAHN_ZONE = [0.05, 0.09, 0.12];
+  const STANDBILD_MS = 5200;
+  let breite = 0;
+  let hoehe = 0;
+  let wege = [];
+  let zonen = [];
+  let letzte = -Infinity;
+  let zeit = STANDBILD_MS;
+  let bild = 0;
+  let uhr = 0;
+  const zufall = (a, b) => a + Math.random() * (b - a);
+
+  // Baut die Bahnen neu (beim Start und bei jeder Grössenänderung): Polylinien aus geraden Stücken von 2 bis 6
+  // Rasterschritten, gelegentlich mit 45-Grad-Versatz und Richtungswechsel; je Bahn ein Impuls mit eigener Geschwindigkeit.
+  function messe() {
+    const dichte = Math.min(2, window.devicePixelRatio || 1);
+    breite = document.documentElement.clientWidth;
+    hoehe = window.innerHeight;
+    leinwand.width = Math.round(breite * dichte);
+    leinwand.height = Math.round(hoehe * dichte);
+    k.setTransform(dichte, 0, 0, dichte, 0, 0);
+    const r = document.querySelector('.wrap').getBoundingClientRect();
+    zonen = [[r.left - 4, r.right + 4, 0], [r.left - 48, r.left - 4, 1], [r.right + 4, r.right + 48, 1]];
+    wege = [];
+    const anzahl = Math.min(HOECHSTENS, Math.max(1, Math.round(breite * hoehe * DICHTE)));
+    for (let n = 0; n < anzahl; n++) {
+      let x = Math.round(zufall(0, breite) / RASTER) * RASTER;
+      let y = Math.round(zufall(0, hoehe) / RASTER) * RASTER;
+      const p = [[x, y]];
+      let dx = Math.random() < 0.5 ? 1 : 0;
+      let dy = dx ? 0 : 1;
+      for (let i = 0; i < 9; i++) {
+        const l = Math.round(zufall(2, 6)) * RASTER;
+        x += dx * l;
+        y += dy * l;
+        p.push([x, y]);
+        if (Math.random() < 0.5) {
+          x += RASTER * (Math.random() < 0.5 ? 1 : -1);
+          y += RASTER;
+          p.push([x, y]);
+        }
+        if (Math.random() < 0.4) [dx, dy] = [dy, dx];
+      }
+      const stuecke = [];
+      let laenge = 0;
+      for (let i = 1; i < p.length; i++) {
+        const l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+        stuecke.push(l);
+        laenge += l;
+      }
+      // Geschwindigkeit 0.6 bis 1.4 px je Bild bei 30 Bildern je Sekunde, hier je Millisekunde.
+      wege.push({ p, stuecke, laenge, start: zufall(0, laenge), v: zufall(0.6, 1.4) * 0.03, rot: Math.random() < 0.35 });
+    }
+  }
+
+  // Punkt im Abstand d vom Anfang einer Bahn.
+  function punktAuf(w, d) {
+    for (let i = 0; i < w.stuecke.length; i++) {
+      const l = w.stuecke[i];
+      if (d <= l) {
+        const f = l ? d / l : 0;
+        return [w.p[i][0] + (w.p[i + 1][0] - w.p[i][0]) * f, w.p[i][1] + (w.p[i + 1][1] - w.p[i][1]) * f];
+      }
+      d -= l;
+    }
+    return w.p[w.p.length - 1];
+  }
+
+  // Ein Bild zur Zeit t: Die Lage jedes Impulses folgt allein aus t (gleiche Zeit, gleiches Bild).
+  function zeichne(t) {
+    k.clearRect(0, 0, breite, hoehe);
+    const bahnen = new Path2D();
+    const enden = new Path2D();
+    const impulse = [];
+    for (let i = 0; i < 2 * SCHWEIF; i++) impulse.push(new Path2D());
+    for (const w of wege) {
+      w.p.forEach(([x, y], i) => (i ? bahnen.lineTo(x, y) : bahnen.moveTo(x, y)));
+      const e = w.p[w.p.length - 1];
+      enden.moveTo(e[0] + 2.4, e[1]);
+      enden.arc(e[0], e[1], 2.4, 0, 2 * Math.PI);
+      const vorne = (w.start + w.v * t) % w.laenge;
+      for (let i = 0; i < SCHWEIF; i++) {
+        const d = vorne - i * 3;
+        if (d < 0) break;
+        const [x, y] = punktAuf(w, d);
+        const pfad = impulse[(w.rot ? SCHWEIF : 0) + i];
+        pfad.moveTo(x + 1.7, y);
+        pfad.arc(x, y, 1.7, 0, 2 * Math.PI);
+      }
+    }
+    k.fillStyle = 'rgba(70, 70, 70, 0.25)';
+    k.fill(enden);
+    impulse.forEach((pfad, i) => {
+      const deckung = (0.7 * (1 - (i % SCHWEIF) / SCHWEIF)).toFixed(3);
+      k.fillStyle = i >= SCHWEIF ? 'rgba(204, 51, 0, ' + deckung + ')' : 'rgba(90, 90, 90, ' + deckung + ')';
+      k.fill(pfad);
+    });
+    // Impulse und Endpunkte im Inhaltsbereich und im Übergang abblenden (destination-out lässt die Farbe stehen).
+    k.globalCompositeOperation = 'destination-out';
+    for (const [a, b, z] of zonen) {
+      if (b <= a) continue;
+      k.fillStyle = 'rgba(0, 0, 0, ' + (1 - IMPULS_ZONE[z]) + ')';
+      k.fillRect(a, 0, b - a, hoehe);
+    }
+    k.globalCompositeOperation = 'source-over';
+    // Bahnen je Zone mit eigener Deckung; ein Pfad je Strich, Kreuzungen werden nicht dunkler.
+    k.lineWidth = 1.2;
+    k.lineJoin = 'round';
+    const streifen = [[-Infinity, Infinity, 2], ...zonen];
+    for (const [a, b, z] of streifen) {
+      if (b <= a) continue;
+      k.save();
+      k.beginPath();
+      if (z === 2) {
+        k.rect(0, 0, breite, hoehe);
+        for (const [c, d] of zonen) if (d > c) k.rect(c, 0, d - c, hoehe);
+        k.clip('evenodd');
+      } else {
+        k.rect(a, 0, b - a, hoehe);
+        k.clip();
+      }
+      k.strokeStyle = 'rgba(70, 70, 70, ' + BAHN_ZONE[z] + ')';
+      k.stroke(bahnen);
+      k.restore();
+    }
+  }
+
+  // Bildtakt und Wellen folgen der Zeitleiste der Darstellung (im Betrieb gleich dem Zeitstempel von
+  // requestAnimationFrame). Springt die Uhr der Seite (Ruhezustand, vorgespulte Uhr), entsteht so keine Bilderflut.
+  function schritt(t) {
+    bild = 0;
+    if (document.hidden || ruhig.matches) return;
+    const jetzt = document.timeline && typeof document.timeline.currentTime === 'number' ? document.timeline.currentTime : t;
+    if (jetzt - letzte >= ABSTAND_MS - 1) {
+      letzte = jetzt;
+      zeit = jetzt;
+      const anfang = performance.now();
+      zeichne(jetzt);
+      bremse(performance.now() - anfang);
+      if (steht) return;
+    }
+    bild = requestAnimationFrame(schritt);
+  }
+
+  // Gleitendes Mittel ohne die zwei ersten Bilder (Anlauf); geurteilt wird ab dem zwölften Bild.
+  function bremse(dauer) {
+    gemessen += 1;
+    if (gemessen <= 2) return;
+    mittel = gemessen === 3 ? dauer : mittel * 0.8 + dauer * 0.2;
+    if (gemessen < 12) return;
+    if (mittel > 16 || (wenigKerne && mittel > 8)) steht = true;
+    else if (mittel > 8) ABSTAND_MS = 1000 / 15;
+  }
+
+  // Startet, hält an oder zeichnet das Standbild, je nach Sichtbarkeit, Einstellung "Bewegung reduzieren" und Bremse.
+  function lauf() {
+    if (bild !== 0) cancelAnimationFrame(bild);
+    bild = 0;
+    if (ruhig.matches) zeichne(STANDBILD_MS);
+    else if (!document.hidden && !steht) bild = requestAnimationFrame(schritt);
+  }
+
+  messe();
+  lauf();
+  document.addEventListener('visibilitychange', lauf);
+  if (ruhig.addEventListener) ruhig.addEventListener('change', lauf);
+  window.addEventListener('resize', () => {
+    clearTimeout(uhr);
+    uhr = setTimeout(() => {
+      // Nur bei echter Änderung: Jedes Setzen der Leinwandgrösse löscht sie.
+      const dichte = Math.min(2, window.devicePixelRatio || 1);
+      if (document.documentElement.clientWidth === breite && window.innerHeight === hoehe && leinwand.width === Math.round(breite * dichte)) return;
+      messe();
+      zeichne(ruhig.matches ? STANDBILD_MS : zeit);
+    }, 150);
+  });
+}
+signalfeld();
+</script>
+</body>
+</html>

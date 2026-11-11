@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anmeldung.ki-manager-ausbildung.ch/sitemap.xml
