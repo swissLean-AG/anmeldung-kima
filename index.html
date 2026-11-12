@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bPfeWgw1LQiPQP+oU131j5KtLvqhQv68SIDJS7smdXI=' https://challenges.cloudflare.com; style-src 'sha256-axa/2i0EubXjrghpRc2RlnL1HFUrG80tJaHU4zN32rU='; font-src 'self'; img-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bPfeWgw1LQiPQP+oU131j5KtLvqhQv68SIDJS7smdXI=' https://challenges.cloudflare.com; style-src 'sha256-DAY8Jj28D26koLQF4y7P/6FxKP/8hhIV65bZ6Uqg+I4='; font-src 'self'; img-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,6 +31,8 @@
   --sl-text-secondary: #565C66;
   --sl-border: #D9DCE1;
   --sl-border-soft: #E5E7EB;
+  --sl-band: #1F1F1F;
+  --sl-band-text: #D7DADF;
   --sl-radius: 8px;
   --sl-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   --sl-font-display: "Montserrat", "DM Sans", system-ui, sans-serif;
@@ -54,54 +56,114 @@ a { color: var(--sl-primary-dark); text-underline-offset: 2px; }
 a:hover { color: var(--sl-primary); }
 :focus-visible { outline: 3px solid var(--sl-primary); outline-offset: 2px; }
 
-.wrap { max-width: 820px; margin: 0 auto; padding: 0 16px 56px; }
+/* Landingpage (Wunsch Stefan 11.11., v3): .wrap ist die Inhaltsspalte (1140 px), im Anmeldeband etwas schmaler
+   (Karte höchstens 1040 px). Die erste .wrap (der Kopf) gibt dem Hintergrund die Lage des Inhaltsbereichs. */
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.wrap.mittel { max-width: 1088px; }
 
 /* Hintergrund wie die Seite in seite/ (A40, A43 Leiterbahnen): fest hinter dem Inhalt, nimmt keine Klicks an. */
 #signalfeld { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 
-.kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 8px; }
+.kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; padding-bottom: 8px; }
 .kopf .logo { display: block; height: 28px; width: auto; }
 .kopf .zusatz { font-size: 14px; color: var(--sl-text-secondary); }
 
-.hero { padding: 28px 0 8px; }
-h1 { font-weight: 800; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 14px; }
-.lead { font-size: 18px; color: var(--sl-text-secondary); margin: 0 0 8px; max-width: 62ch; }
+/* Hero: Versprechen, Primärknopf zum Anmeldeband, daneben die Eckdaten als Steckbrief. */
+.hero { padding: 28px 0 40px; }
+.hero-raster { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+h1 { font-weight: 800; font-size: clamp(1.75rem, 2.4vw + 0.5rem, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 16px; }
+.lead { font-size: 18px; line-height: 1.55; color: var(--sl-text-secondary); margin: 0; max-width: 58ch; }
 .nb { white-space: nowrap; }
+.kursname { white-space: normal; }
 .kontakt-mail { white-space: nowrap; }
 
-h2.abschnitt { font-weight: 800; font-size: 22px; line-height: 1.25; margin: 40px 0 14px; }
+.handlung { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; }
+.knopf-primaer {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 100%;
+  min-height: 58px; padding: 14px 32px; border-radius: var(--sl-radius);
+  background: var(--sl-primary); color: #fff; text-decoration: none;
+  font-family: var(--sl-font-display); font-weight: 700; font-size: 18px; line-height: 1.2;
+  box-shadow: 0 8px 22px rgba(204, 51, 0, 0.28);
+  transition: background var(--sl-transition), box-shadow var(--sl-transition);
+}
+.knopf-primaer::after {
+  content: ""; width: 9px; height: 9px; margin-top: -5px;
+  border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg);
+}
+.knopf-primaer:hover { background: var(--sl-primary-dark); color: #fff; box-shadow: 0 10px 26px rgba(204, 51, 0, 0.34); }
+.knopf-primaer:focus-visible { outline-offset: 3px; }
+.link-sekundaer { font-weight: 700; font-size: 17px; color: var(--sl-primary-dark); }
+
+.steckbrief {
+  background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-left: 4px solid var(--sl-primary);
+  border-radius: 10px; padding: 18px 20px; box-shadow: var(--sl-shadow);
+}
+.steckbrief-titel { margin: 0 0 10px; font-family: var(--sl-font-display); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sl-text-secondary); }
+.eckdaten { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15.5px; line-height: 1.45; color: var(--sl-text); }
+.eckdaten li { position: relative; padding-left: 24px; }
+.eckdaten li::before {
+  content: ""; position: absolute; left: 3px; top: 0.22em; width: 5px; height: 10px;
+  border-right: 2px solid var(--sl-primary); border-bottom: 2px solid var(--sl-primary); transform: rotate(45deg);
+}
+
+h2.abschnitt { font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 12px; }
 .abschnitt-text { margin: 0 0 16px; color: var(--sl-text-secondary); max-width: 62ch; }
 
-.eckdaten { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
-.eckdaten li {
-  position: relative; background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-radius: var(--sl-radius);
-  padding: 12px 14px 12px 40px; box-shadow: var(--sl-shadow);
+/* Nutzen-Kacheln über die ganze Breite: ruhig, weiss, feine Linie, rote Nummer. Bewusst kleiner als die Weg-Kacheln. */
+.nutzen { padding: 8px 0 56px; }
+#titel-kurz { font-size: clamp(1.5rem, 1.6vw + 0.6rem, 1.9rem); }
+.kacheln { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.kachel { background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-radius: 10px; padding: 22px 22px 24px; }
+.kachel-nr {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-bottom: 14px;
+  border-radius: 8px; background: var(--sl-primary-subtle); color: var(--sl-primary-dark);
+  font-family: var(--sl-font-display); font-weight: 800; font-size: 14px;
 }
-.eckdaten li::before { content: ""; position: absolute; left: 16px; top: 21px; width: 10px; height: 10px; border-radius: 2px; background: var(--sl-primary); }
-.mehr { margin: 16px 0 0; font-weight: 600; }
+.kachel h3 { margin: 0 0 6px; font-family: var(--sl-font-body); font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--sl-text); }
+.kachel p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--sl-text-secondary); }
+.mehr { margin: 20px 0 0; font-size: 16px; font-weight: 600; }
 
-.fragen { display: grid; gap: 12px; }
-.frage { background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-radius: var(--sl-radius); padding: 16px; box-shadow: var(--sl-shadow); }
-.frage h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; line-height: 1.35; }
-.frage p { margin: 0; }
+/* Anmeldeband: der Höhepunkt der Seite. Vollbreit, dunkles Anthrazit mit rotem Schein und feinem Raster wie die
+   Leiterbahnen, grosse Überschrift, weisse Formularkarte. */
+.band {
+  background-color: var(--sl-band);
+  background-image:
+    radial-gradient(ellipse 48% 42% at 50% 0%, rgba(204, 51, 0, 0.26), rgba(204, 51, 0, 0) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 22px);
+  border-top: 4px solid var(--sl-primary);
+  color: #fff; padding: 44px 0 52px;
+}
+/* Bandkopf auf dem Handy linksbündig (besser lesbar), ab 768 px zentriert als eigene Bühne. Die Überschrift ist bei
+   jeder Breite mindestens so gross wie die H1. */
+.band-kopf { margin-bottom: 28px; }
+.band-kopf::before { content: ""; display: block; width: 56px; height: 4px; margin: 0 0 18px; border-radius: 2px; background: var(--sl-primary); }
+#titel-anmelden { color: #fff; font-size: clamp(1.9rem, 3.2vw + 0.1rem, 2.75rem); line-height: 1.12; margin-bottom: 14px; }
+#anmelden-text { color: var(--sl-band-text); font-size: 18px; line-height: 1.55; margin: 0; max-width: 60ch; }
 
-.karte { background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-radius: 12px; padding: 20px 16px; box-shadow: var(--sl-shadow); }
+/* Das Formular ist die Karte im Band: Akzentstreifen in CI-Rot, kräftiger Schatten auf dem dunklen Grund. */
+.karte {
+  background: var(--sl-card); border: 1px solid var(--sl-border); border-top: 5px solid var(--sl-primary); border-radius: 14px;
+  padding: 22px 18px; color: var(--sl-text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
 fieldset { border: 0; padding: 0; margin: 0 0 28px; min-width: 0; }
-fieldset.weiche { margin-bottom: 24px; }
+fieldset.weiche { margin-bottom: 0; }
+#rest { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--sl-border-soft); }
 #fs-kontakt { margin-bottom: 0; }
 legend { padding: 0; margin: 0 0 12px; font-weight: 700; font-size: 18px; line-height: 1.3; }
 legend .nr { color: var(--sl-primary-dark); margin-right: 6px; }
+.weiche legend { font-weight: 800; font-size: 22px; margin-bottom: 18px; }
 .unterblock { margin-top: 16px; }
-.unterblock > .titel { font-weight: 700; font-size: 15px; margin: 0 0 8px; }
-.pflicht { font-size: 14px; color: var(--sl-text-secondary); margin: 0 0 16px; }
+.unterblock > .titel { font-weight: 700; font-size: 16px; margin: 0 0 8px; }
+.pflicht { font-size: 15px; color: var(--sl-text-secondary); margin: 0 0 18px; }
 
-.optionen { display: grid; gap: 10px; grid-template-columns: 1fr; }
+.optionen { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .option { position: relative; }
 .option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
 .option label {
   display: block; height: 100%; min-height: 56px; padding: 12px 14px 12px 48px; position: relative;
   background: var(--sl-card); border: 1.5px solid var(--sl-border); border-radius: var(--sl-radius);
-  transition: border-color var(--sl-transition), background var(--sl-transition);
+  transition: border-color var(--sl-transition), background var(--sl-transition), box-shadow var(--sl-transition);
 }
 .option label::before {
   content: ""; position: absolute; left: 14px; top: 15px; width: 20px; height: 20px; border-radius: 50%;
@@ -109,75 +171,141 @@ legend .nr { color: var(--sl-primary-dark); margin-right: 6px; }
   transition: border-color var(--sl-transition), box-shadow var(--sl-transition);
 }
 .option label strong { display: block; font-weight: 700; }
-.option label span { display: block; font-size: 14.5px; color: var(--sl-text-secondary); }
+.option label span { display: block; font-size: 15px; color: var(--sl-text-secondary); }
 .option input:hover + label { border-color: var(--sl-primary); }
 .option input:checked + label { border-color: var(--sl-primary); background: var(--sl-primary-subtle); }
 .option input:checked + label::before { border-color: var(--sl-primary); box-shadow: inset 0 0 0 4px var(--sl-card); background: var(--sl-primary); }
 .option input:focus-visible + label { outline: 3px solid var(--sl-primary); outline-offset: 2px; }
-.weiche .option label { min-height: 84px; }
-.weiche .option label strong { font-size: 17px; }
 
-.felder { display: grid; gap: 14px; grid-template-columns: 1fr; }
+/* Weg-Kacheln: die grösste Schrift im Fliesstext der Seite (Titel 22 px, Text 17 px), grosse Klickfläche. */
+.weiche .optionen { gap: 14px; }
+.weiche .option label {
+  min-height: 100%; padding: 22px 20px 24px 66px; border: 2px solid #B4BAC3; border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.weiche .option label::before { left: 22px; top: 25px; width: 26px; height: 26px; border: 2px solid #8C939E; }
+.weiche .option label strong { font-size: 22px; line-height: 1.25; margin-bottom: 6px; color: var(--sl-text); }
+.weiche .option label span { font-size: 17px; line-height: 1.45; }
+.weiche .option input:hover + label { border-color: var(--sl-primary); box-shadow: 0 6px 18px rgba(204, 51, 0, 0.16); }
+.weiche .option input:checked + label { border-color: var(--sl-primary); background: var(--sl-primary-subtle); box-shadow: 0 0 0 1px var(--sl-primary), 0 6px 18px rgba(204, 51, 0, 0.14); }
+.weiche .option input:checked + label::before { border-color: var(--sl-primary); box-shadow: inset 0 0 0 5px var(--sl-card); background: var(--sl-primary); }
+.weiche .option input:focus-visible + label { outline-offset: 3px; }
+
+.felder { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .feld { display: flex; flex-direction: column; min-width: 0; }
-.feld label { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-.feld .hinweis { font-size: 13.5px; color: var(--sl-text-secondary); margin-top: 4px; }
+.feld label { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+.feld .hinweis { font-size: 14.5px; color: var(--sl-text-secondary); margin-top: 4px; }
 input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea {
-  font: inherit; color: var(--sl-text); width: 100%; min-height: 46px; padding: 10px 12px;
+  font: inherit; font-size: max(16px, 1em); color: var(--sl-text); width: 100%; min-height: 50px; padding: 11px 13px;
   background: var(--sl-card); border: 1.5px solid var(--sl-border); border-radius: var(--sl-radius);
   transition: border-color var(--sl-transition);
 }
-textarea { min-height: 110px; resize: vertical; }
+textarea { min-height: 120px; resize: vertical; }
 input:hover, select:hover, textarea:hover { border-color: #9AA0AA; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--sl-primary); outline-offset: 1px; border-color: var(--sl-primary); }
 [aria-invalid="true"] { border-color: var(--sl-primary-dark); background: #FFF8F5; }
 fieldset.ungueltig > .optionen .option label, .unterblock.ungueltig .option label { border-color: var(--sl-primary-dark); }
-.feldfehler { margin: 6px 0 0; color: var(--sl-primary-dark); font-weight: 600; font-size: 14.5px; }
+.feldfehler { margin: 6px 0 0; color: var(--sl-primary-dark); font-weight: 600; font-size: 15px; }
 
 .einverstaendnis { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--sl-border-soft); }
 .check { display: flex; gap: 12px; align-items: flex-start; }
 .check input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 2px 0 0; accent-color: var(--sl-primary); }
 .check label { font-weight: 600; }
 .einverstaendnis .hinweis, .einverstaendnis .feldfehler { margin: 6px 0 0 36px; }
-.einverstaendnis .hinweis { font-size: 14px; color: var(--sl-text-secondary); }
+.einverstaendnis .hinweis { font-size: 15px; color: var(--sl-text-secondary); }
 
 .sicherheit { margin-top: 20px; min-height: 0; }
 button.senden {
-  margin-top: 20px; width: 100%; min-height: 52px; padding: 14px 22px; border: 0; border-radius: var(--sl-radius);
+  margin-top: 22px; width: 100%; min-height: 58px; padding: 15px 32px; border: 0; border-radius: var(--sl-radius);
   background: var(--sl-primary); color: #fff; cursor: pointer;
-  font-family: var(--sl-font-display); font-weight: 700; font-size: 16px;
+  font-family: var(--sl-font-display); font-weight: 700; font-size: 18px;
+  box-shadow: 0 8px 20px rgba(204, 51, 0, 0.25);
   transition: background var(--sl-transition);
 }
 button.senden:hover { background: var(--sl-primary-dark); }
-button.senden:disabled { background: #8A8F98; cursor: progress; }
-.fehler { margin: 14px 0 0; padding: 0; color: var(--sl-primary-dark); font-weight: 600; font-size: 15.5px; }
+button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none; }
+.fehler { margin: 14px 0 0; padding: 0; color: var(--sl-primary-dark); font-weight: 600; font-size: 16px; }
 .fehler:not(:empty) { padding: 12px 14px; background: #FFF4F0; border: 1px solid var(--sl-primary); border-radius: var(--sl-radius); }
 
-.meldung { background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-left: 4px solid var(--sl-primary); border-radius: var(--sl-radius); padding: 22px 20px; box-shadow: var(--sl-shadow); }
+.meldung { background: var(--sl-card); color: var(--sl-text); border: 1px solid var(--sl-border-soft); border-left: 4px solid var(--sl-primary); border-radius: var(--sl-radius); padding: 22px 20px; box-shadow: var(--sl-shadow); }
 .meldung h3 { margin: 0 0 8px; font-size: 22px; font-weight: 800; line-height: 1.25; }
 .meldung p { margin: 0 0 10px; }
 .meldung p:last-child { margin-bottom: 0; }
 
-.fuss { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--sl-border-soft); font-size: 14px; color: var(--sl-text-secondary); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+/* Häufige Fragen treten zurück: kleinere Überschrift, Frage 16 px, Antwort 15 px gedämpft, schmale Lesespalte links
+   in der Inhaltsspalte. */
+.fragen-teil { padding: 52px 0 8px; }
+#titel-fragen { font-weight: 700; font-size: 22px; letter-spacing: 0; margin: 0 0 14px; }
+.fragen { display: block; max-width: 760px; }
+.frage { padding: 12px 0; }
+.frage:first-child { padding-top: 0; }
+.frage + .frage { border-top: 1px solid var(--sl-border-soft); }
+.frage h3 { margin: 0 0 2px; font-family: var(--sl-font-body); font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--sl-text); }
+.frage p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--sl-text-secondary); max-width: 70ch; }
+
+.fuss-leiste { padding-bottom: 48px; }
+.fuss { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--sl-border-soft); font-size: 14px; color: var(--sl-text-secondary); display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
 .fangfeld { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
+/* Sehr schmale Handys (360 px): Turnstile "flexible" braucht mindestens 300 px Innenbreite in der Karte. */
+@media (max-width: 379px) {
+  .wrap { padding-left: 12px; padding-right: 12px; }
+  .karte { padding: 20px 14px; }
+}
+/* Handy: Nummer links neben dem Titel, damit der Weg zum Anmeldeband kurz bleibt. */
+@media (max-width: 639px) {
+  .kachel { position: relative; padding: 18px 18px 20px 66px; }
+  .kachel-nr { position: absolute; left: 18px; top: 18px; margin: 0; }
+}
+@media (min-width: 480px) {
+  .kursname { white-space: nowrap; }
+}
 @media (min-width: 640px) {
   .optionen.zwei { grid-template-columns: 1fr 1fr; }
   .felder { grid-template-columns: 1fr 1fr; }
   .feld.voll { grid-column: 1 / -1; }
-  .eckdaten { grid-template-columns: 1fr 1fr; }
+  .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eckdaten { grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+  .knopf-primaer { flex: 0 0 auto; }
+  button.senden { width: auto; min-width: 320px; }
 }
 @media (min-width: 768px) {
   body { font-size: 18px; }
-  h1 { font-size: 36px; }
-  h2.abschnitt { font-size: 26px; }
-  .wrap { padding: 0 24px 72px; }
-  .hero { padding-top: 40px; }
-  .optionen.drei { grid-template-columns: repeat(3, 1fr); }
-  .karte { padding: 32px; }
+  .wrap { padding-left: 24px; padding-right: 24px; }
+  .hero { padding: 48px 0 56px; }
+  .lead { font-size: 20px; }
+  .nutzen { padding-bottom: 72px; }
+  .kachel { padding: 24px 24px 26px; }
+  .band { padding: 72px 0 80px; }
+  .band-kopf { margin-bottom: 32px; text-align: center; }
+  .band-kopf::before { margin-left: auto; margin-right: auto; }
+  #anmelden-text { font-size: 19px; margin-left: auto; margin-right: auto; }
+  .karte { padding: 36px 36px 40px; }
+  .weiche legend { font-size: 24px; }
+  .fragen-teil { padding-top: 72px; }
+  #titel-fragen { font-size: 24px; }
+}
+/* Drei Weg-Kacheln nebeneinander ab 900 px: Kreis oben, Titel darunter in voller Kachelbreite. */
+@media (min-width: 900px) {
+  .optionen.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .weiche .optionen { gap: 18px; }
+  .weiche .option label { padding: 70px 24px 26px 24px; min-height: 200px; }
+  .weiche .option label::before { left: 24px; top: 24px; }
+}
+/* 900 bis 1023 px: etwas weniger Rand, damit die Weg-Titel einzeilig bleiben. */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .karte { padding-left: 26px; padding-right: 26px; }
+  .weiche .optionen { gap: 14px; }
+  .weiche .option label { padding-left: 20px; padding-right: 18px; }
+  .weiche .option label::before { left: 20px; }
 }
 @media (min-width: 1024px) {
-  .wrap { max-width: 880px; }
+  .hero-raster { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
+  .eckdaten { grid-template-columns: 1fr; }
+  .steckbrief { padding: 22px 26px; }
+  .kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .karte { padding: 44px 48px 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
@@ -269,36 +397,72 @@ button.senden:disabled { background: #8A8F98; cursor: progress; }
 </head>
 <body>
 <canvas id="signalfeld" aria-hidden="true"></canvas>
-<div class="wrap">
+<header class="wrap kopf">
+  <img class="logo" src="bild/logo.png" alt="swissLean AG" width="138" height="28">
+  <div class="zusatz">KI-Manager-Ausbildung</div>
+</header>
 
-  <header class="kopf">
-    <img class="logo" src="bild/logo.png" alt="swissLean AG" width="138" height="28">
-    <div class="zusatz">KI-Manager-Ausbildung</div>
-  </header>
+<main>
+  <section class="hero" aria-labelledby="titel">
+    <div class="wrap hero-raster">
+      <div class="hero-text">
+        <h1 id="titel">Anmeldung zur <span class="kursname"><span class="nb">KI-Manager-</span>Ausbildung</span></h1>
+        <p class="lead" id="lead">In der KI-Manager-Ausbildung baut eine Person aus deinem Betrieb in drei Monaten eigene KI-Werkzeuge für eure Abläufe und kann danach weitere bauen.</p>
+        <div class="handlung">
+          <a class="knopf-primaer" id="knopf-anmelden" href="#anmelden">Jetzt anmelden</a>
+          <a class="link-sekundaer" id="link-anfrage" href="#anmelden">Allgemeine Anfrage stellen</a>
+        </div>
+      </div>
+      <div class="steckbrief">
+        <p class="steckbrief-titel">Auf einen Blick</p>
+        <ul class="eckdaten" id="eckdaten">
+          <li>Rund drei Monate, sechs Sessions zu zwei bis drei Stunden</li>
+          <li>Online über Microsoft Teams</li>
+          <li>Kleingruppe mit höchstens zehn Teilnehmenden</li>
+          <li>Aufgaben zwischen den Sessions und persönlicher Support</li>
+          <li>Für Inhaberinnen, Geschäftsführer und Mitarbeitende aus Schweizer KMU</li>
+          <li>Keine Informatikkenntnisse nötig</li>
+          <li>Kosten auf Anfrage im Informationsgespräch</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <main>
-    <section class="hero" aria-labelledby="titel">
-      <h1 id="titel">Anmeldung zur <span class="nb">KI-Manager-</span>Ausbildung</h1>
-      <p class="lead" id="lead">In der KI-Manager-Ausbildung baut eine Person aus deinem Betrieb in drei Monaten eigene KI-Werkzeuge für eure Abläufe und kann danach weitere bauen.</p>
-    </section>
-
-    <section aria-labelledby="titel-kurz">
+  <section class="nutzen" aria-labelledby="titel-kurz">
+    <div class="wrap">
       <h2 class="abschnitt" id="titel-kurz">Die Ausbildung in Kürze</h2>
-      <ul class="eckdaten" id="eckdaten">
-        <li>Rund drei Monate, sechs Sessions zu zwei bis drei Stunden</li>
-        <li>Online über Microsoft Teams</li>
-        <li>Kleingruppe mit höchstens zehn Teilnehmenden</li>
-        <li>Aufgaben zwischen den Sessions und persönlicher Support</li>
-        <li>Für Inhaberinnen, Geschäftsführer und Mitarbeitende aus Schweizer KMU</li>
-        <li>Keine Informatikkenntnisse nötig</li>
-        <li>Kosten auf Anfrage im Informationsgespräch</li>
+      <ul class="kacheln">
+        <li class="kachel">
+          <span class="kachel-nr" aria-hidden="true">01</span>
+          <h3>Eigene KI-Werkzeuge für eure Abläufe</h3>
+          <p>Die Person baut Werkzeuge für eure eigenen Abläufe und kann danach selbst weitere bauen.</p>
+        </li>
+        <li class="kachel">
+          <span class="kachel-nr" aria-hidden="true">02</span>
+          <h3>Umsetzungsprojekt im eigenen Betrieb</h3>
+          <p>Die Ausbildung schliesst mit einem Umsetzungsprojekt im eigenen Betrieb ab.</p>
+        </li>
+        <li class="kachel">
+          <span class="kachel-nr" aria-hidden="true">03</span>
+          <h3>Kleingruppe und persönlicher Support</h3>
+          <p>Höchstens zehn Teilnehmende, Aufgaben zwischen den Sessions und persönlicher Support.</p>
+        </li>
+        <li class="kachel">
+          <span class="kachel-nr" aria-hidden="true">04</span>
+          <h3>Ohne Informatikkenntnisse</h3>
+          <p>Für Inhaberinnen, Geschäftsführer und Mitarbeitende aus Schweizer KMU.</p>
+        </li>
       </ul>
       <p class="mehr"><a id="link-hauptseite" href="https://ki-manager-ausbildung.ch/" target="_blank" rel="noopener">Mehr zur Ausbildung</a></p>
-    </section>
+    </div>
+  </section>
 
-    <section aria-labelledby="titel-anmelden">
-      <h2 class="abschnitt" id="titel-anmelden">Anmelden oder anfragen</h2>
-      <p class="abschnitt-text" id="anmelden-text">Hier meldest du dich selbst oder eine andere Person zur Ausbildung an, oder du stellst eine allgemeine Anfrage. swissLean AG meldet sich danach persönlich.</p>
+  <section class="band" id="anmelden" aria-labelledby="titel-anmelden">
+    <div class="wrap mittel">
+      <div class="band-kopf">
+        <h2 class="abschnitt" id="titel-anmelden">Anmelden oder anfragen</h2>
+        <p class="abschnitt-text" id="anmelden-text">Hier meldest du dich selbst oder eine andere Person zur Ausbildung an, oder du stellst eine allgemeine Anfrage. swissLean AG meldet sich danach persönlich.</p>
+      </div>
 
       <noscript><p class="meldung">Für dieses Formular wird JavaScript benötigt. Bitte aktiviere es in deinem Browser.</p></noscript>
 
@@ -406,9 +570,11 @@ button.senden:disabled { background: #8A8F98; cursor: progress; }
         <h3 id="danke-titel" tabindex="-1">Danke, wir haben die Angaben erhalten</h3>
         <p id="danke-text"></p>
       </section>
-    </section>
+    </div>
+  </section>
 
-    <section aria-labelledby="titel-fragen" id="fragen">
+  <section class="fragen-teil" aria-labelledby="titel-fragen" id="fragen">
+    <div class="wrap">
       <h2 class="abschnitt" id="titel-fragen">Häufige Fragen</h2>
       <div class="fragen">
         <div class="frage">
@@ -436,15 +602,17 @@ button.senden:disabled { background: #8A8F98; cursor: progress; }
           <p>swissLean AG meldet sich persönlich bei dir oder bei der angemeldeten Person. Je nach Anliegen klären wir offene Fragen in einem Informationsgespräch oder erstellen ein Angebot.</p>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <footer class="fuss">
+<footer class="wrap fuss-leiste">
+  <div class="fuss">
     <span>swissLean AG, KI-Manager-Ausbildung</span>
     <a href="https://swiss-lean.ch/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
     <a class="kontakt-mail"></a>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
 'use strict';
