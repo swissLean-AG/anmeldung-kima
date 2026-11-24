@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bPfeWgw1LQiPQP+oU131j5KtLvqhQv68SIDJS7smdXI=' https://challenges.cloudflare.com; style-src 'sha256-DAY8Jj28D26koLQF4y7P/6FxKP/8hhIV65bZ6Uqg+I4='; font-src 'self'; img-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/ycFnImBKKnFwbc8/IBusmLtMmvhktfDXkMzAChvAsA=' https://challenges.cloudflare.com; style-src 'sha256-D9tYxOBq6ATTj4Y9PsHLul1nV01Zv6i2Fe8LF5TYvxM='; font-src 'self'; img-src 'self'; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -232,6 +232,56 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
 .meldung p { margin: 0 0 10px; }
 .meldung p:last-child { margin-bottom: 0; }
 
+/* Stimmen aus der Ausbildung (A70, Wunsch Stefan 23.11.2026): Inhalt wie auf ki-manager-ausbildung.ch, Gestaltung
+   hell wie diese Seite. Zeilen mit Video und Text, ab 900 px nebeneinander und abwechselnd; darunter die Zitatkarten.
+   Das Video lädt erst nach dem Klick auf den Knopf (Skript unten), vorher nur das Standbild. */
+.stimmen-teil { padding: 64px 0 8px; }
+.dachzeile {
+  margin: 0 0 8px; font-family: var(--sl-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--sl-primary-dark);
+}
+#titel-stimmen { font-size: clamp(1.5rem, 1.6vw + 0.6rem, 1.9rem); }
+.stimmen-zeilen { display: grid; gap: 48px; margin: 32px 0 52px; }
+.stimme-zeile { display: grid; gap: 20px; align-items: center; }
+.stimme { margin: 0; min-width: 0; }
+.stimme-bild {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px;
+  background: var(--sl-band); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+.stimme-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+.stimme-bild video { display: block; width: 100%; height: 100%; background: #000; object-fit: contain; }
+.stimme-play {
+  position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; padding: 0; cursor: pointer;
+  border: 3px solid #fff; border-radius: 50%; background: var(--sl-primary);
+  box-shadow: 0 0 0 8px rgba(31, 31, 31, 0.35); transition: background var(--sl-transition);
+}
+.stimme-play::before {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-36%, -50%);
+  border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #fff;
+}
+.stimme-play:hover { background: var(--sl-primary-dark); }
+.stimme-play:focus-visible { outline: 3px solid var(--sl-primary); outline-offset: 6px; }
+.stimme-zeile > .stimme blockquote { margin: 18px 0 6px; padding-left: 14px; border-left: 3px solid var(--sl-primary); }
+.stimme blockquote p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--sl-text); }
+.stimme figcaption { font-size: 14.5px; color: var(--sl-text-secondary); }
+.transkript { margin-top: 12px; padding-top: 2px; border-top: 1px solid var(--sl-border-soft); }
+.transkript summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; font-size: 15.5px; color: var(--sl-text); }
+.transkript p { margin: 4px 0 8px; font-size: 15px; line-height: 1.6; color: var(--sl-text-secondary); max-width: 70ch; }
+.zeile-text h3 { margin: 0 0 10px; font-size: clamp(1.25rem, 0.9rem + 1vw, 1.6rem); font-weight: 800; line-height: 1.2; }
+.zeile-erklaerung { margin: 0 0 12px; color: var(--sl-text-secondary); }
+.liste { margin: 0; padding-left: 1.3em; }
+.liste li { margin-bottom: 6px; padding-left: 0.2em; }
+.liste li:last-child { margin-bottom: 0; }
+.liste li::marker { color: var(--sl-primary); }
+#titel-stimmen-weitere { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0 0 14px; }
+.stimmen-raster { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.stimme-karte {
+  padding: 18px 20px; background: var(--sl-card); border: 1px solid var(--sl-border-soft);
+  border-left: 3px solid var(--sl-primary); border-radius: 0 10px 10px 0;
+}
+.stimme-karte blockquote { margin: 0 0 10px; }
+.stimme-karte.nur-text { border-left-style: dashed; }
+
 /* Häufige Fragen treten zurück: kleinere Überschrift, Frage 16 px, Antwort 15 px gedämpft, schmale Lesespalte links
    in der Inhaltsspalte. */
 .fragen-teil { padding: 52px 0 8px; }
@@ -285,9 +335,14 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
   .weiche legend { font-size: 24px; }
   .fragen-teil { padding-top: 72px; }
   #titel-fragen { font-size: 24px; }
+  .stimmen-teil { padding-top: 80px; }
+  .stimmen-zeilen { gap: 64px; }
 }
 /* Drei Weg-Kacheln nebeneinander ab 900 px: Kreis oben, Titel darunter in voller Kachelbreite. */
 @media (min-width: 900px) {
+  .stimme-zeile { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 48px; }
+  /* Abwechselnd: in jeder zweiten Zeile steht das Video rechts. Im Dokument bleibt es vorne. */
+  .stimme-zeile:nth-child(even) > .stimme { order: 2; }
   .optionen.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .weiche .optionen { gap: 18px; }
   .weiche .option label { padding: 70px 24px 26px 24px; min-height: 200px; }
@@ -309,6 +364,11 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .stimme-karte, .stimme-play { border: 1px solid CanvasText; }
+  /* Das Dreieck besteht aus Rändern; ohne diese Regel färbt der Kontrastmodus alle vier und zeigt ein Quadrat. */
+  .stimme-play::before { forced-color-adjust: none; border-color: transparent transparent transparent ButtonText; }
 }
 </style>
 <script type="application/ld+json">
@@ -390,6 +450,94 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
           }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://anmeldung.ki-manager-ausbildung.ch/#stimme-planung-trewag",
+      "name": "Die Offerte auf eine Ausschreibung in etwa einer Stunde statt in fünf bis sechs",
+      "description": "Ein Hersteller von Trennwänden für Büros und Produktion hat sich mit KI ein Ausschreibungswerkzeug erstellen lassen, das die Unterlagen liest und mit den eigenen Bedingungen vergleicht.",
+      "thumbnailUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/planung-trewag.avif",
+      "contentUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/planung-trewag.mp4",
+      "uploadDate": "2026-10-16T12:00:00+02:00",
+      "duration": "PT1M20S",
+      "inLanguage": "de-CH",
+      "publisher": {
+        "@id": "https://swiss-lean.ch/#organisation"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://anmeldung.ki-manager-ausbildung.ch/#stimme-werkstatt-pe-fabrikation",
+      "name": "Die Wochenplanung der Teams in 20 Minuten",
+      "description": "Jede Woche müssen die Lieferungen der Folgewoche auf die Gruppen verteilt werden. Was früher über Excel-Listen und Kalender von Hand lief, steckt heute in einer eigenen Maske.",
+      "thumbnailUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/werkstatt-pe-fabrikation.avif",
+      "contentUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/werkstatt-pe-fabrikation.mp4",
+      "transcript": "Das Beispiel, wo und wie ich am meisten Zeit sparen kann mit meinen Tools, ist unser Auslastungsprogramm, wo wir wissen oder mitbekommen, bis Ende der Woche, was in der Folgewoche geliefert wird. Und das müssen wir terminieren in die verschiedenen Gruppen, mit welchem Team macht was. Das Ganze ist jede Woche ein repetitiver Prozess und haben wir immer von Hand machen müssen. Excel-Listen terminieren, Kalender einführen, Excel-Listen terminieren, Kalender einführen. Das Ganze ist jetzt in einer Maske, in einer Dashboard-Maske, wo ich nur noch das Excel hochlade. Es findet die Termine, es macht sie mir zuweisbar in die Gruppe und ich habe den Arbeitsprozess, den ich bis vor diesen Tools fünf bis sechs Stunden gehabt habe, auf 20 Minuten reduziert. Die KI-Manager-Ausbildung bei der swissLean würde ich absolut weiterempfehlen. Habe ich auch schon bereits an gewisse Kollegen oder Arbeitskollegen, die mich gefragt haben, woher habe ich das Wissen, die mich begleitet haben in dieser Zeit, wo ich den Kurs machen durfte, die verstanden haben oder bei mir gesehen haben, was ich jetzt fähig bin zu machen.",
+      "uploadDate": "2026-09-15T12:00:00+02:00",
+      "duration": "PT1M15S",
+      "inLanguage": "de-CH",
+      "publisher": {
+        "@id": "https://swiss-lean.ch/#organisation"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://anmeldung.ki-manager-ausbildung.ch/#stimme-lager-tschabold",
+      "name": "Produktionsplan und Versandliste mit einem Klick",
+      "description": "Für einen Kunden, für den der Betrieb regelmässig die gleichen Produkte herstellt, ist ein eigenes Lagerwerkzeug entstanden. Später soll es auch in Produktion und Montage helfen.",
+      "thumbnailUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/lager-tschabold.avif",
+      "contentUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/lager-tschabold.mp4",
+      "transcript": "Ein Tool, das ich bis jetzt gebaut habe, ist für einen Kunden, für den wir regelmässig Produkte herstellen. Das sind immer wieder die gleichen. Da habe ich ein Lagertool gebaut, damit ich auf einen Blick sehe, was wir am Lager haben. Wenn eine Bestellung reinkommt, kann ich das in das Tool schiessen. Dann sieht man im Tool: „Das und das ist am Lager, diese Teile musst du bestellen.“ Und dann stellt es daraus auch gleich Produktionspläne auf plus eine Versandliste für die Oberfläche. Früher habe ich dafür ein paar Stunden aufgewendet, jetzt kann ich es mit einem Klick erledigen. Mein Aha-Moment in der KI-Ausbildung war, dass eigentlich nichts unmöglich ist. Man hat immer wieder zusammengehockt und gezeigt, was man für Tools gebaut hat. Da sind mir die Augen aufgegangen, dass fast alles, was man im Sinn hat, machbar ist. Tools, die ich noch bauen möchte: Zurzeit habe ich einfach Tools für mich, die mir den Alltag erleichtern. Aber ich werde das sicher später einmal auf die ganze Bude erweitern, damit es auch in der Produktion und auf der Montage hilft, damit die Mitarbeiter auf einen Blick sehen, was sie zu tun haben.",
+      "uploadDate": "2026-10-16T12:00:00+02:00",
+      "duration": "PT1M5S",
+      "inLanguage": "de-CH",
+      "publisher": {
+        "@id": "https://swiss-lean.ch/#organisation"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://anmeldung.ki-manager-ausbildung.ch/#stimme-baustelle-tschenett",
+      "name": "Das Baustellenblatt vor dem Einsatz, in einer Minute erstellt",
+      "description": "Vor jedem Einsatz bekommt der Mitarbeiter ein A4-Blatt mit den wichtigsten Angaben aus allen Mails. Dazu kommt ein E-Mail-Agent, der wie ein Sekretär nebenan arbeitet.",
+      "thumbnailUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/baustelle-tschenett.avif",
+      "contentUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/baustelle-tschenett.mp4",
+      "transcript": "Ein Beispiel ist, ich habe so ein Tool gebaut, das ein Baustellenblatt erzeugt. Also sprich, auf einem A4-Blatt für den Mitarbeiter die wichtigsten Informationen aus allen Mails, Informationen, die wir hineinschreiben und so weiter herausholt. Auf Knopfdruck wird das erzeugt und das kann ich dann an den Mitarbeiter abgeben. Das ist jetzt eine Sache von einer Minute, dauert das jetzt für mich und früher hat das geschätzt eine halbe Stunde, bis ich alles durchgelesen habe, alles auf den Wort geschrieben habe, ein bisschen formatiert und so weiter. Und das ist schon eine Zeitersparnis. Und was ich jetzt fast am meisten brauche im Moment, ist wirklich auch ein E-Mail-Agent. Das ist für mich ist das immer wie ein Sekretär, der neben mir steht. Ich erkläre ihm schnell, was meistens mit Diktat oder Sprachaufnahme und erkläre ihm, was er machen soll, was er für eine E-Mail machen soll oder auch gewisse Sachen von einer E-Mail irgendwo ablegen und er macht das dann. Und das Coole ist, der Agent kennt unsere Aufträge. Also er weiss genau, was haben wir schon besprochen, was ist in diesen Objekten alles schon abgelegt, was für Informationen und so weiter und hat natürlich immer den richtigen Bezug wieder.",
+      "uploadDate": "2026-09-28T12:00:00+02:00",
+      "duration": "PT1M27S",
+      "inLanguage": "de-CH",
+      "publisher": {
+        "@id": "https://swiss-lean.ch/#organisation"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://anmeldung.ki-manager-ausbildung.ch/#stimme-buero-freuler",
+      "name": "Die Buchhaltung in einem Tag statt in zwei bis zweieinhalb",
+      "description": "Ein Betrieb aus Fahrzeugbau, Carrosserie und Spritzwerk hat zuerst die wiederkehrende Arbeit abgegeben, die viel Zeit frisst und nichts einbringt. Seit dem Video spart der Betrieb in der Buchhaltung nochmals einen halben Tag.",
+      "thumbnailUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/buero-freuler.avif",
+      "contentUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/buero-freuler.mp4",
+      "uploadDate": "2026-09-28T12:00:00+02:00",
+      "duration": "PT1M13S",
+      "inLanguage": "de-CH",
+      "publisher": {
+        "@id": "https://swiss-lean.ch/#organisation"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://anmeldung.ki-manager-ausbildung.ch/#stimme-chefetage-bachofer",
+      "name": "Leitstände und Cockpits, selbst gebaut",
+      "description": "Seit der Betrieb eigene KI-Werkzeuge baut, laufen die Prozesse strukturierter, und die Projektleiter bekommen Unterstützung bei ihren Abläufen.",
+      "thumbnailUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/chefetage-bachofer.avif",
+      "contentUrl": "https://anmeldung.ki-manager-ausbildung.ch/video/chefetage-bachofer.mp4",
+      "transcript": "Ich habe verschiedenste Tools schon bauen können. Es sind Leitstände, die ich gemacht habe, wo die Tools alle verwaltet werden. Wir haben Lieferschein-Tools gemacht, die automatisch Lieferscheine generieren für diverse Sachen. Wir haben Bestelltools gemacht, dass dem Projektleiter Bestellungen einfacher fallen. Wir haben ein ganzes Projektleiter-Cockpit gemacht, wo man Termine, Kontakte und die ganzen Adressen unserer Baustellen verwaltet. Seit ich KI-Tools baue, haben wir gemerkt, dass unsere Prozesse strukturierter laufen, dass ich meine Projektleiter vor allem auch unter die Arme greifen kann, um gewisse Abläufe einfacher und effizienter zu machen. Es ist relativ schwierig, eine genaue Zeit zu definieren, wo man schneller ist, aber ich denke, es sind sicher 20% bis 30% drin. Man muss auch immer schauen, dass die Tools genau auf das abgeschnitten sind, was man auch braucht. Manchmal verliert man sich ein wenig im Toolbau, weil es halt doch relativ weit geht. Mein Aha-Moment in der Ausbildung war, zu erleben, was heute überhaupt möglich ist.",
+      "uploadDate": "2026-09-24T12:00:00+02:00",
+      "duration": "PT1M11S",
+      "inLanguage": "de-CH",
+      "publisher": {
+        "@id": "https://swiss-lean.ch/#organisation"
+      }
     }
   ]
 }
@@ -570,6 +718,173 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
         <h3 id="danke-titel" tabindex="-1">Danke, wir haben die Angaben erhalten</h3>
         <p id="danke-text"></p>
       </section>
+    </div>
+  </section>
+
+  <section class="stimmen-teil" id="stimmen" aria-labelledby="titel-stimmen">
+    <div class="wrap">
+      <p class="dachzeile">Stimmen aus der Ausbildung</p>
+      <h2 class="abschnitt" id="titel-stimmen">Was Teilnehmende über ihre Werkzeuge sagen.</h2>
+      <p class="abschnitt-text">Teilnehmende aus Schweizer KMU erzählen in Videos, was sie gebaut haben und wie es ihnen in der Ausbildung ergangen ist. Zeitangaben sind ihre eigenen Angaben und gelten für den einen Arbeitsschritt, den sie zeigen.</p>
+      <div class="stimmen-zeilen">
+        <article class="stimme-zeile" id="stimme-planung-trewag" aria-labelledby="stimme-planung-trewag-titel">
+          <figure class="stimme">
+            <div class="stimme-video" data-mp4="video/planung-trewag.mp4" data-vtt="video/planung-trewag.vtt" data-titel="Büro mit KI: Offerte auf eine Ausschreibung in einer Stunde statt in fünf bis sechs">
+              <div class="stimme-bild">
+                <img class="stimme-poster" src="video/planung-trewag.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann mit Bart im schwarzen Poloshirt sitzt vor einer Werkstatt und blickt in die Kamera." loading="lazy" decoding="async">
+              </div>
+            </div>
+            <blockquote><p>«Wir haben wahrscheinlich für eine Ausschreibung vorher etwa fünf, sechs Stunden gebraucht, je nach Grösse, und sind jetzt auf der tatsächlichen Arbeit, die wir noch machen müssen, bei etwa einer Stunde.»</p></blockquote>
+            <figcaption>Trewag, Ausschnitt aus dem Video</figcaption>
+            <details class="transkript">
+              <summary>Transkript des Ausschnitts</summary>
+              <p>Wir haben wahrscheinlich für eine Ausschreibung vorher etwa fünf, sechs Stunden gebraucht, je nach Grösse, und sind jetzt auf der tatsächlichen Arbeit, die wir noch machen müssen, bei etwa einer Stunde. Und wir haben plus minus fünf bis sechs Ausschreibungen pro Monat, die wir machen müssen. Ich bin Tobias Scheuber von der Trewag. Wir stellen Trennwände her für Büros und Produktionen, für Industrien von Glas bis Holz, Metall, alles in der Friedke, machen Planung und auch Montagetätigkeiten. Bevor wir KI hatten, wurde alles relativ händisch gemacht. Viele administrative Aufgaben, viele Einträge, alles von Hand gemacht. Wir haben ein Ausschreibungstool generieren lassen, das uns die ganzen Ausschreibungen lest. Die ganzen Dokumente, die hundertseitigen Texte, die dazukommen, alles ausliest, vergleicht mit unseren AGB, wie sich das korreliert oder wo es abweicht mit all den Normen, die gelten. Die gibt gleich das Leistungsverzeichnis heraus, was vor allem hilft, wenn wir Sachen selber weiter anfragen, erstellt es das Leistungsverzeichnis und wir können gleich so direkt unsere Lieferanten anfragen. Dank dem Ausschreibungstool, das wir gemacht haben, das über KI läuft, sind wir viel effizienter, indem wir die Sachen natürlich nicht selber durchlesen müssen.</p>
+            </details>
+          </figure>
+          <div class="zeile-text">
+            <p class="dachzeile">Anfrage und Offerte</p>
+            <h3 id="stimme-planung-trewag-titel">Die Offerte auf eine Ausschreibung in etwa einer Stunde statt in fünf bis sechs</h3>
+            <p class="zeile-erklaerung">Ein Hersteller von Trennwänden für Büros und Produktion hat sich mit KI ein Ausschreibungswerkzeug erstellen lassen, das die Unterlagen liest und mit den eigenen Bedingungen vergleicht.</p>
+            <ul class="liste"><li>Hundertseitige Texte werden ausgelesen und mit den AGB und den geltenden Normen verglichen.</li><li>Das Leistungsverzeichnis kommt gleich mit, Lieferanten lassen sich direkt anfragen.</li><li>Der Betrieb bearbeitet fünf bis sechs Ausschreibungen pro Monat.</li></ul>
+          </div>
+        </article>
+        <article class="stimme-zeile" id="stimme-werkstatt-pe-fabrikation" aria-labelledby="stimme-werkstatt-pe-fabrikation-titel">
+          <figure class="stimme">
+            <div class="stimme-video" data-mp4="video/werkstatt-pe-fabrikation.mp4" data-vtt="video/werkstatt-pe-fabrikation.vtt" data-titel="Planung mit KI: Wochenplanung der Teams in 20 Minuten">
+              <div class="stimme-bild">
+                <img class="stimme-poster" src="video/werkstatt-pe-fabrikation.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt zur Wochenplanung: Ein Mann mit Brille und blauem T-Shirt sitzt in einer Lagerhalle vor einem Stapler und erklärt mit beiden Händen." loading="lazy" decoding="async">
+              </div>
+            </div>
+            <blockquote><p>«... den Arbeitsprozess, den ich bis vor diesen Tools fünf bis sechs Stunden gehabt habe, auf 20 Minuten reduziert.»</p></blockquote>
+            <figcaption>PE Fabrikation, Ausschnitt aus dem Video</figcaption>
+            <details class="transkript">
+              <summary>Transkript des Ausschnitts</summary>
+              <p>Das Beispiel, wo und wie ich am meisten Zeit sparen kann mit meinen Tools, ist unser Auslastungsprogramm, wo wir wissen oder mitbekommen, bis Ende der Woche, was in der Folgewoche geliefert wird. Und das müssen wir terminieren in die verschiedenen Gruppen, mit welchem Team macht was. Das Ganze ist jede Woche ein repetitiver Prozess und haben wir immer von Hand machen müssen. Excel-Listen terminieren, Kalender einführen, Excel-Listen terminieren, Kalender einführen. Das Ganze ist jetzt in einer Maske, in einer Dashboard-Maske, wo ich nur noch das Excel hochlade. Es findet die Termine, es macht sie mir zuweisbar in die Gruppe und ich habe den Arbeitsprozess, den ich bis vor diesen Tools fünf bis sechs Stunden gehabt habe, auf 20 Minuten reduziert. Die KI-Manager-Ausbildung bei der swissLean würde ich absolut weiterempfehlen. Habe ich auch schon bereits an gewisse Kollegen oder Arbeitskollegen, die mich gefragt haben, woher habe ich das Wissen, die mich begleitet haben in dieser Zeit, wo ich den Kurs machen durfte, die verstanden haben oder bei mir gesehen haben, was ich jetzt fähig bin zu machen.</p>
+            </details>
+          </figure>
+          <div class="zeile-text">
+            <p class="dachzeile">Auftrag und Termine</p>
+            <h3 id="stimme-werkstatt-pe-fabrikation-titel">Die Wochenplanung der Teams in 20 Minuten</h3>
+            <p class="zeile-erklaerung">Jede Woche müssen die Lieferungen der Folgewoche auf die Gruppen verteilt werden. Was früher über Excel-Listen und Kalender von Hand lief, steckt heute in einer eigenen Maske.</p>
+            <ul class="liste"><li>Das Excel hochladen, das Werkzeug findet die Termine.</li><li>Die Termine lassen sich direkt den Gruppen zuweisen.</li><li>Für diesen einen Arbeitsschritt vorher fünf bis sechs Stunden, heute 20 Minuten.</li></ul>
+          </div>
+        </article>
+        <article class="stimme-zeile" id="stimme-lager-tschabold" aria-labelledby="stimme-lager-tschabold-titel">
+          <figure class="stimme">
+            <div class="stimme-video" data-mp4="video/lager-tschabold.mp4" data-vtt="video/lager-tschabold.vtt" data-titel="Lager mit KI: Produktionsplan und Versandliste mit einem Klick">
+              <div class="stimme-bild">
+                <img class="stimme-poster" src="video/lager-tschabold.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann in einem blauen Firmenshirt sitzt an einem Holztisch in einem Besprechungsraum." loading="lazy" decoding="async">
+              </div>
+            </div>
+            <blockquote><p>«Früher habe ich dafür ein paar Stunden aufgewendet, jetzt kann ich es mit einem Klick erledigen.»</p></blockquote>
+            <figcaption>Tschabold AG, Ausschnitt aus dem Video</figcaption>
+            <details class="transkript">
+              <summary>Transkript des Ausschnitts</summary>
+              <p>Ein Tool, das ich bis jetzt gebaut habe, ist für einen Kunden, für den wir regelmässig Produkte herstellen. Das sind immer wieder die gleichen. Da habe ich ein Lagertool gebaut, damit ich auf einen Blick sehe, was wir am Lager haben. Wenn eine Bestellung reinkommt, kann ich das in das Tool schiessen. Dann sieht man im Tool: „Das und das ist am Lager, diese Teile musst du bestellen.“ Und dann stellt es daraus auch gleich Produktionspläne auf plus eine Versandliste für die Oberfläche. Früher habe ich dafür ein paar Stunden aufgewendet, jetzt kann ich es mit einem Klick erledigen. Mein Aha-Moment in der KI-Ausbildung war, dass eigentlich nichts unmöglich ist. Man hat immer wieder zusammengehockt und gezeigt, was man für Tools gebaut hat. Da sind mir die Augen aufgegangen, dass fast alles, was man im Sinn hat, machbar ist. Tools, die ich noch bauen möchte: Zurzeit habe ich einfach Tools für mich, die mir den Alltag erleichtern. Aber ich werde das sicher später einmal auf die ganze Bude erweitern, damit es auch in der Produktion und auf der Montage hilft, damit die Mitarbeiter auf einen Blick sehen, was sie zu tun haben.</p>
+            </details>
+          </figure>
+          <div class="zeile-text">
+            <p class="dachzeile">Material und Logistik</p>
+            <h3 id="stimme-lager-tschabold-titel">Produktionsplan und Versandliste mit einem Klick</h3>
+            <p class="zeile-erklaerung">Für einen Kunden, für den der Betrieb regelmässig die gleichen Produkte herstellt, ist ein eigenes Lagerwerkzeug entstanden. Später soll es auch in Produktion und Montage helfen.</p>
+            <ul class="liste"><li>Auf einen Blick sehen, was am Lager ist.</li><li>Kommt eine Bestellung, zeigt das Werkzeug, welche Teile bestellt werden müssen.</li><li>Früher ein paar Stunden, heute ein Klick.</li></ul>
+          </div>
+        </article>
+        <article class="stimme-zeile" id="stimme-baustelle-tschenett" aria-labelledby="stimme-baustelle-tschenett-titel">
+          <figure class="stimme">
+            <div class="stimme-video" data-mp4="video/baustelle-tschenett.mp4" data-vtt="video/baustelle-tschenett.vtt" data-titel="Baustelle mit KI: Baustellenblatt vor dem Einsatz auf Knopfdruck">
+              <div class="stimme-bild">
+                <img class="stimme-poster" src="video/baustelle-tschenett.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann in einem hellblauen Firmenshirt sitzt vor einem Kaminofen mit Feuer." loading="lazy" decoding="async">
+              </div>
+            </div>
+            <blockquote><p>«Das ist jetzt eine Sache von einer Minute, dauert das jetzt für mich und früher hat das geschätzt eine halbe Stunde ...»</p></blockquote>
+            <figcaption>Tschenett Ofenplatten, Ausschnitt aus dem Video</figcaption>
+            <details class="transkript">
+              <summary>Transkript des Ausschnitts</summary>
+              <p>Ein Beispiel ist, ich habe so ein Tool gebaut, das ein Baustellenblatt erzeugt. Also sprich, auf einem A4-Blatt für den Mitarbeiter die wichtigsten Informationen aus allen Mails, Informationen, die wir hineinschreiben und so weiter herausholt. Auf Knopfdruck wird das erzeugt und das kann ich dann an den Mitarbeiter abgeben. Das ist jetzt eine Sache von einer Minute, dauert das jetzt für mich und früher hat das geschätzt eine halbe Stunde, bis ich alles durchgelesen habe, alles auf den Wort geschrieben habe, ein bisschen formatiert und so weiter. Und das ist schon eine Zeitersparnis. Und was ich jetzt fast am meisten brauche im Moment, ist wirklich auch ein E-Mail-Agent. Das ist für mich ist das immer wie ein Sekretär, der neben mir steht. Ich erkläre ihm schnell, was meistens mit Diktat oder Sprachaufnahme und erkläre ihm, was er machen soll, was er für eine E-Mail machen soll oder auch gewisse Sachen von einer E-Mail irgendwo ablegen und er macht das dann. Und das Coole ist, der Agent kennt unsere Aufträge. Also er weiss genau, was haben wir schon besprochen, was ist in diesen Objekten alles schon abgelegt, was für Informationen und so weiter und hat natürlich immer den richtigen Bezug wieder.</p>
+            </details>
+          </figure>
+          <div class="zeile-text">
+            <p class="dachzeile">Einsatz beim Kunden</p>
+            <h3 id="stimme-baustelle-tschenett-titel">Das Baustellenblatt vor dem Einsatz, in einer Minute erstellt</h3>
+            <p class="zeile-erklaerung">Vor jedem Einsatz bekommt der Mitarbeiter ein A4-Blatt mit den wichtigsten Angaben aus allen Mails. Dazu kommt ein E-Mail-Agent, der wie ein Sekretär nebenan arbeitet.</p>
+            <ul class="liste"><li>Für diesen einen Arbeitsschritt: auf Knopfdruck statt geschätzt einer halben Stunde Lesen und Abschreiben.</li><li>Aufgaben per Diktat oder Sprachaufnahme an den Agenten geben.</li><li>Der Agent kennt die Aufträge und weiss, was schon besprochen und abgelegt ist.</li></ul>
+          </div>
+        </article>
+        <article class="stimme-zeile" id="stimme-buero-freuler" aria-labelledby="stimme-buero-freuler-titel">
+          <figure class="stimme">
+            <div class="stimme-video" data-mp4="video/buero-freuler.mp4" data-vtt="video/buero-freuler.vtt" data-titel="Service mit KI: Buchhaltung von zwei Tagen auf einen">
+              <div class="stimme-bild">
+                <img class="stimme-poster" src="video/buero-freuler.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann im grauen Poloshirt sitzt in einem Büroraum und erzählt, hinter ihm steht ein Motorrad." loading="lazy" decoding="async">
+              </div>
+            </div>
+            <blockquote><p>«Vor der KI habe ich in der Buchhaltung in der Regel zwei bis zweieinhalb Tage investiert. Im Geschäft bin ich jetzt auf einem Tag unten ...»</p></blockquote>
+            <figcaption>Freuler AG, Ausschnitt aus dem Video</figcaption>
+            <details class="transkript">
+              <summary>Transkript des Ausschnitts</summary>
+              <p>Vor der KI habe ich in der Buchhaltung in der Regel zwei bis zweieinhalb Tage investiert. Im Geschäft bin ich jetzt auf einem Tag unten und Thema Planung war es meistens ein Tag in der Woche zusammengerechnet, bin ich jetzt etwa auf einem halben Tag. Ich bin Josua Freuler, Geschäftsführer der Freuler AG in Benken TG. Wir sind im Bereich Fahrzeugbau, Carrosserie und Spritzwerk tätig. Alles rund ums Auto mit Speziallackierungen, Aufbauten und Reparaturen von Autos. Bevor ich mit der KI angefangen habe, war es normaler Alltag, eine Task nach der anderen, eine Mail-Beantwortung nach der anderen, auf Telefon reagieren, Offerten sofort in Angriff nehmen, mehr im Geschäft arbeiten den ganzen Tag. Das Erste, was ich mit der KI gebaut habe, sind die wiederholenden Arbeiten, die nicht gewinnbringend sind, wie zum Beispiel Quittungen einsortieren, in die richtigen Ordner hineinlegen und beschreiben, Rechnungen analysieren, die auf Auftragsbezogen sind und das hat mir sehr viel Zeit gefressen. Es sind auch Fehler immer passiert und mit der KI habe ich einen super Mittelweg gefunden, wieso etwas super vorbereitet, zusammengefasst, einfacher zusammenarbeiten ist und vor allem auch nichts mehr vergessen geht.</p>
+            </details>
+          </figure>
+          <div class="zeile-text">
+            <p class="dachzeile">Kundendienst und Rechnung</p>
+            <h3 id="stimme-buero-freuler-titel">Die Buchhaltung in einem Tag statt in zwei bis zweieinhalb</h3>
+            <p class="zeile-erklaerung">Ein Betrieb aus Fahrzeugbau, Carrosserie und Spritzwerk hat zuerst die wiederkehrende Arbeit abgegeben, die viel Zeit frisst und nichts einbringt. Seit dem Video spart der Betrieb in der Buchhaltung nochmals einen halben Tag.</p>
+            <ul class="liste"><li>Quittungen landen beschrieben im richtigen Ordner, Rechnungen werden auftragsbezogen analysiert.</li><li>Die Planung braucht etwa einen halben Tag pro Woche statt eines ganzen.</li><li>Weniger Fehler, und nichts geht mehr vergessen.</li></ul>
+          </div>
+        </article>
+        <article class="stimme-zeile" id="stimme-chefetage-bachofer" aria-labelledby="stimme-chefetage-bachofer-titel">
+          <figure class="stimme">
+            <div class="stimme-video" data-mp4="video/chefetage-bachofer.mp4" data-vtt="video/chefetage-bachofer.vtt" data-titel="Chefetage mit KI: Leitstände und Cockpits, selbst gebaut">
+              <div class="stimme-bild">
+                <img class="stimme-poster" src="video/chefetage-bachofer.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann im dunklen Hemd sitzt in einer Ausstellung mit Metallbauelementen." loading="lazy" decoding="async">
+              </div>
+            </div>
+            <blockquote><p>«Es ist relativ schwierig, eine genaue Zeit zu definieren, wo man schneller ist, aber ich denke, es sind sicher 20% bis 30% drin.»</p></blockquote>
+            <figcaption>Bachofer AG, Ausschnitt aus dem Video</figcaption>
+            <details class="transkript">
+              <summary>Transkript des Ausschnitts</summary>
+              <p>Ich habe verschiedenste Tools schon bauen können. Es sind Leitstände, die ich gemacht habe, wo die Tools alle verwaltet werden. Wir haben Lieferschein-Tools gemacht, die automatisch Lieferscheine generieren für diverse Sachen. Wir haben Bestelltools gemacht, dass dem Projektleiter Bestellungen einfacher fallen. Wir haben ein ganzes Projektleiter-Cockpit gemacht, wo man Termine, Kontakte und die ganzen Adressen unserer Baustellen verwaltet. Seit ich KI-Tools baue, haben wir gemerkt, dass unsere Prozesse strukturierter laufen, dass ich meine Projektleiter vor allem auch unter die Arme greifen kann, um gewisse Abläufe einfacher und effizienter zu machen. Es ist relativ schwierig, eine genaue Zeit zu definieren, wo man schneller ist, aber ich denke, es sind sicher 20% bis 30% drin. Man muss auch immer schauen, dass die Tools genau auf das abgeschnitten sind, was man auch braucht. Manchmal verliert man sich ein wenig im Toolbau, weil es halt doch relativ weit geht. Mein Aha-Moment in der Ausbildung war, zu erleben, was heute überhaupt möglich ist.</p>
+            </details>
+          </figure>
+          <div class="zeile-text">
+            <p class="dachzeile">Führung und Steuerung</p>
+            <h3 id="stimme-chefetage-bachofer-titel">Leitstände und Cockpits, selbst gebaut</h3>
+            <p class="zeile-erklaerung">Seit der Betrieb eigene KI-Werkzeuge baut, laufen die Prozesse strukturierter, und die Projektleiter bekommen Unterstützung bei ihren Abläufen.</p>
+            <ul class="liste"><li>Leitstände, in denen alle Werkzeuge verwaltet werden.</li><li>Werkzeuge, die Lieferscheine erzeugen und Bestellungen erleichtern.</li><li>Geschätzt 20 bis 30 Prozent schneller, mit Werkzeugen, die genau auf den Bedarf zugeschnitten sind.</li></ul>
+          </div>
+        </article>
+      </div>
+      <h3 id="titel-stimmen-weitere">Weitere Stimmen aus der Ausbildung</h3>
+      <div class="stimmen-raster" role="group" aria-labelledby="titel-stimmen-weitere">
+        <figure class="stimme stimme-karte">
+          <blockquote><p>«Obwohl ich nicht aus der Informatik komme, haben wir jetzt natürlich die Möglichkeiten, dass wir unsere Tools selber bauen.»</p></blockquote>
+          <figcaption>Trewag, im Video bei 04:01</figcaption>
+        </figure>
+        <figure class="stimme stimme-karte">
+          <blockquote><p>«Ein Wochenende daran sitzen, wissen, was ich will, klar prompten und dann habe ich es gehabt.»</p></blockquote>
+          <figcaption>PE Fabrikation, im Video bei 01:02</figcaption>
+        </figure>
+        <figure class="stimme stimme-karte">
+          <blockquote><p>«Mein Aha-Moment in der KI-Ausbildung war, dass eigentlich nichts unmöglich ist.»</p></blockquote>
+          <figcaption>Tschabold AG, im Video bei 01:59</figcaption>
+        </figure>
+        <figure class="stimme stimme-karte">
+          <blockquote><p>«Dass wir heute in einem Zeitalter sind, wo ich keinen Informatiker mehr brauche, um irgendwelche Tools zu bauen, die perfekt auf mich und meinen Betrieb abgestimmt sind, finde ich grossartig ...»</p></blockquote>
+          <figcaption>Bachofer AG, im Video bei 06:16</figcaption>
+        </figure>
+        <figure class="stimme stimme-karte">
+          <blockquote><p>«... ein E-Mail-Agent. Das ist für mich [...] immer wie ein Sekretär, der neben mir steht.»</p></blockquote>
+          <figcaption>Tschenett Ofenplatten, im Video bei 04:00</figcaption>
+        </figure>
+        <figure class="stimme stimme-karte">
+          <blockquote><p>«Ich würde die KI-Ausbildung von [swissLean] sicher weiterempfehlen.»</p></blockquote>
+          <figcaption>Trewag, im Video bei 05:31</figcaption>
+        </figure>
+        <figure class="stimme stimme-karte nur-text">
+          <blockquote><p>«Ich bin inzwischen so weit, dass ich per Livezugriff sämtliche Kundendaten schon beim Eingeben bereit habe. [...] Damit habe ich einen Kunden innerhalb von drei Sekunden mit Kundennummer und Adresse erfasst.»</p></blockquote>
+          <figcaption>Geschäftsleitung eines Service- und Reparaturbetriebs, in einer Session der Ausbildung</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -1295,6 +1610,56 @@ function signalfeld() {
   });
 }
 signalfeld();
+
+// Stimmen aus der Ausbildung (A70): wie stimme.mjs auf ki-manager-ausbildung.ch. Standbild mit Knopf; erst der Klick
+// setzt ein <video> mit Untertiteln ein und lädt die Datei (media-src 'self'). Vorher gibt es weder <video> noch eine
+// Anfrage an MP4 oder VTT. Es läuft immer nur ein Video.
+function stimmen() {
+  function stoppeAndere(aktuelles) {
+    for (const v of document.querySelectorAll('.stimme-video video')) {
+      if (v !== aktuelles && !v.paused) v.pause();
+    }
+  }
+  function starten(box, bild, poster) {
+    const video = document.createElement('video');
+    video.controls = true;
+    video.setAttribute('playsinline', '');
+    video.preload = 'none';
+    video.poster = poster.currentSrc || poster.src;
+    video.setAttribute('aria-label', box.dataset.titel || 'Video');
+    const breite = poster.getAttribute('width');
+    const hoehe = poster.getAttribute('height');
+    if (breite && hoehe) {
+      video.setAttribute('width', breite);
+      video.setAttribute('height', hoehe);
+    }
+    const spur = document.createElement('track');
+    spur.kind = 'captions';
+    spur.srclang = 'de';
+    spur.label = 'Deutsch';
+    spur.default = true;
+    spur.src = box.dataset.vtt;
+    video.append(spur);
+    video.addEventListener('play', () => stoppeAndere(video));
+    video.src = box.dataset.mp4;
+    bild.replaceChildren(video);
+    video.focus();
+    const start = video.play();
+    if (start && typeof start.catch === 'function') start.catch(() => {});
+  }
+  for (const box of document.querySelectorAll('.stimme-video')) {
+    const bild = box.querySelector('.stimme-bild');
+    const poster = box.querySelector('.stimme-poster');
+    if (!bild || !poster || !box.dataset.mp4) continue;
+    const knopf = document.createElement('button');
+    knopf.type = 'button';
+    knopf.className = 'stimme-play';
+    knopf.setAttribute('aria-label', 'Video abspielen: ' + (box.dataset.titel || 'Stimme aus der Ausbildung'));
+    knopf.addEventListener('click', () => starten(box, bild, poster), { once: true });
+    bild.append(knopf);
+  }
+}
+stimmen();
 </script>
 </body>
 </html>
