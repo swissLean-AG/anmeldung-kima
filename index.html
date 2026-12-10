@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/ycFnImBKKnFwbc8/IBusmLtMmvhktfDXkMzAChvAsA=' https://challenges.cloudflare.com; style-src 'sha256-D9tYxOBq6ATTj4Y9PsHLul1nV01Zv6i2Fe8LF5TYvxM='; font-src 'self'; img-src 'self'; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GDav5k87nXv4LZP8AJKS/8JCynQDbZYMjKH5+IiihIM=' https://challenges.cloudflare.com https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com; style-src 'sha256-REkLsoub7VsBYNVAnFY9zyeLE7H8YgGsHlE/9/WZaOI='; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -297,6 +297,33 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
 .fuss { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--sl-border-soft); font-size: 14px; color: var(--sl-text-secondary); display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
 .fangfeld { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+/* ADS-messbau (B-02, Anhang A): Hinweis zur Messung und Einstellungen, nicht blockierend am unteren Rand. sticky statt
+   fixed: Am Seitenende hält der Banner seinen eigenen Platz frei und verdeckt nie die Fusszeile. "Einverstanden" und
+   "Ablehnen" sind gleich gross und gleich gestaltet (ein Raster mit zwei gleichen Spalten). */
+.cookie {
+  position: sticky; bottom: 0; z-index: 5; background: var(--sl-card); color: var(--sl-text);
+  border-top: 4px solid var(--sl-primary); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14); padding: 16px 0 18px;
+  max-height: 45vh; overflow-y: auto;
+}
+/* Solange Hinweis oder Einstellungen offen sind, halten Fokus und Bildlauf Felder über dem Banner frei (WCAG 2.4.11). */
+html.mit-cookie { scroll-padding-bottom: 50vh; }
+.cookie-text { margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; max-width: 82ch; }
+.cookie-titel { margin: 0 0 10px; font-size: 19px; font-weight: 800; line-height: 1.3; }
+.cookie-liste { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.5; max-width: 82ch; }
+.cookie-liste .check label { font-weight: 400; }
+.cookie-liste .check input:disabled { cursor: not-allowed; }
+.cookie-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.cookie-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1 1 300px; max-width: 440px; }
+.cookie-wahl {
+  min-height: 48px; padding: 10px 16px; border: 2px solid var(--sl-band); border-radius: var(--sl-radius);
+  background: var(--sl-band); color: #fff; cursor: pointer; font-family: var(--sl-font-display); font-weight: 700; font-size: 16px;
+}
+.cookie-wahl:hover { background: #000; border-color: #000; }
+.cookie-mehr {
+  min-height: 44px; padding: 8px 4px; border: 0; background: none; color: var(--sl-primary-dark); cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;
+}
+.messhinweis { margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: var(--sl-text-secondary); max-width: 70ch; }
 
 /* Sehr schmale Handys (360 px): Turnstile "flexible" braucht mindestens 300 px Innenbreite in der Karte. */
 @media (max-width: 379px) {
@@ -406,7 +433,7 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
           "name": "Was kostet die KI-Manager-Ausbildung?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die Kosten erfährst du auf Anfrage im Informationsgespräch."
+            "text": "Die KI-Manager-Ausbildung kostet CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027."
           }
         },
         {
@@ -414,7 +441,7 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
           "name": "Wie lange dauert die Ausbildung und wie läuft sie ab?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die Ausbildung dauert rund drei Monate, mit sechs Sessions zu zwei bis drei Stunden online über Microsoft Teams. Zwischen den Sessions bearbeitest du Aufgaben, und du erhältst persönlichen Support."
+            "text": "Die Ausbildung dauert rund drei Monate, mit sechs Sessions zu zwei bis drei Stunden online über Microsoft Teams. Zwischen den Sessions bearbeitest du Aufgaben, und du erhältst persönlichen Support. Neue Gruppen starten jeden Monat."
           }
         },
         {
@@ -430,7 +457,7 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
           "name": "Welchen Abschluss gibt es?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die Ausbildung schliesst mit einem Umsetzungsprojekt im eigenen Betrieb ab. Es ist kein staatlich anerkannter Abschluss."
+            "text": "Die Ausbildung schliesst mit dem swissLean-Zertifikat KI-Manager ab, nach deinem Umsetzungsprojekt im eigenen Betrieb. Das ist ein Zertifikat der swissLean AG, kein staatlich anerkannter Abschluss."
           }
         },
         {
@@ -565,12 +592,14 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
         <p class="steckbrief-titel">Auf einen Blick</p>
         <ul class="eckdaten" id="eckdaten">
           <li>Rund drei Monate, sechs Sessions zu zwei bis drei Stunden</li>
+          <li>Neue Gruppen starten jeden Monat</li>
           <li>Online über Microsoft Teams</li>
           <li>Kleingruppe mit höchstens zehn Teilnehmenden</li>
           <li>Aufgaben zwischen den Sessions und persönlicher Support</li>
           <li>Für Inhaberinnen, Geschäftsführer und Mitarbeitende aus Schweizer KMU</li>
           <li>Keine Informatikkenntnisse nötig</li>
-          <li>Kosten auf Anfrage im Informationsgespräch</li>
+          <li>Abschluss: swissLean-Zertifikat KI-Manager nach deinem Umsetzungsprojekt im eigenen Betrieb. Ein Zertifikat der swissLean AG, kein staatlich anerkannter Abschluss.</li>
+          <li>Kosten: CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027</li>
         </ul>
       </div>
     </div>
@@ -612,7 +641,7 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
         <p class="abschnitt-text" id="anmelden-text">Hier meldest du dich selbst oder eine andere Person zur Ausbildung an, oder du stellst eine allgemeine Anfrage. swissLean AG meldet sich danach persönlich.</p>
       </div>
 
-      <noscript><p class="meldung">Für dieses Formular wird JavaScript benötigt. Bitte aktiviere es in deinem Browser.</p></noscript>
+      <noscript><p class="meldung">Für dieses Formular wird JavaScript benötigt. Bitte aktiviere es in deinem Browser oder ruf uns an: <a href="tel:+41554153333">055 415 33 33</a>.</p></noscript>
 
       <form id="formular" class="karte" novalidate hidden>
         <fieldset class="weiche">
@@ -701,14 +730,15 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
 
           <div class="einverstaendnis" id="block-einv-selbst" hidden>
             <div class="check"><input type="checkbox" id="einv-selbst"><label for="einv-selbst">Ich bin einverstanden, dass swissLean AG mich zu meiner Anmeldung oder Anfrage kontaktiert.&nbsp;*</label></div>
-            <p class="hinweis">Wie wir mit Daten umgehen, steht in der <a href="https://swiss-lean.ch/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</p>
+            <p class="hinweis">Wie wir mit Daten umgehen, steht in der <a href="https://ki-manager-ausbildung.ch/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</p>
           </div>
           <div class="einverstaendnis" id="block-einv-dritte" hidden>
             <div class="check"><input type="checkbox" id="einv-dritte"><label for="einv-dritte">Die angemeldete Person ist einverstanden, dass swissLean AG sie zu dieser Anmeldung kontaktiert.&nbsp;*</label></div>
-            <p class="hinweis">Wie wir mit Daten umgehen, steht in der <a href="https://swiss-lean.ch/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</p>
+            <p class="hinweis">Wie wir mit Daten umgehen, steht in der <a href="https://ki-manager-ausbildung.ch/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</p>
           </div>
 
           <div class="sicherheit" id="turnstile"></div>
+          <p class="messhinweis" id="hinweis-messung">Kamst du über eine Google-Anzeige, speichern wir die Kennung dieses Klicks und die Kampagne, über die du kamst, mit deiner Anfrage. So sehen wir, welche Anzeigen zu Anfragen führen. Hast du die Messung abgelehnt, entfällt das. <a href="https://ki-manager-ausbildung.ch/datenschutz/#reichweitenmessung" target="_blank" rel="noopener noreferrer">Datenschutz</a></p>
           <button type="submit" class="senden" id="senden">Absenden</button>
           <div class="fehler" id="fehler" role="alert" aria-live="assertive"></div>
         </div>
@@ -894,11 +924,11 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
       <div class="fragen">
         <div class="frage">
           <h3>Was kostet die KI-Manager-Ausbildung?</h3>
-          <p>Die Kosten erfährst du auf Anfrage im Informationsgespräch.</p>
+          <p>Die KI-Manager-Ausbildung kostet CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027.</p>
         </div>
         <div class="frage">
           <h3>Wie lange dauert die Ausbildung und wie läuft sie ab?</h3>
-          <p>Die Ausbildung dauert rund drei Monate, mit sechs Sessions zu zwei bis drei Stunden online über Microsoft Teams. Zwischen den Sessions bearbeitest du Aufgaben, und du erhältst persönlichen Support.</p>
+          <p>Die Ausbildung dauert rund drei Monate, mit sechs Sessions zu zwei bis drei Stunden online über Microsoft Teams. Zwischen den Sessions bearbeitest du Aufgaben, und du erhältst persönlichen Support. Neue Gruppen starten jeden Monat.</p>
         </div>
         <div class="frage">
           <h3>Wie gross sind die Gruppen?</h3>
@@ -906,7 +936,7 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
         </div>
         <div class="frage">
           <h3>Welchen Abschluss gibt es?</h3>
-          <p>Die Ausbildung schliesst mit einem Umsetzungsprojekt im eigenen Betrieb ab. Es ist kein staatlich anerkannter Abschluss.</p>
+          <p>Die Ausbildung schliesst mit dem swissLean-Zertifikat KI-Manager ab, nach deinem Umsetzungsprojekt im eigenen Betrieb. Das ist ein Zertifikat der swissLean AG, kein staatlich anerkannter Abschluss.</p>
         </div>
         <div class="frage">
           <h3>Kann ich eine andere Person anmelden?</h3>
@@ -924,31 +954,67 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
 <footer class="wrap fuss-leiste">
   <div class="fuss">
     <span>swissLean AG, KI-Manager-Ausbildung</span>
-    <a href="https://swiss-lean.ch/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+    <a href="https://ki-manager-ausbildung.ch/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+    <a href="#cookie-einstellungen" id="link-cookie" hidden>Cookie-Einstellungen</a>
     <a class="kontakt-mail"></a>
   </div>
 </footer>
 
+<section class="cookie" id="cookie-hinweis" aria-label="Hinweis zur Messung" hidden>
+  <div class="wrap">
+    <p class="cookie-text" id="cookie-text"><span id="cookie-fassung-hinweis">Wir messen mit Google Analytics und Google Ads, wie du auf diese Seite kommst und welche Seiten zu Anfragen führen. Dafür setzt Google Cookies auf deinem Gerät. Du kannst das hier oder jederzeit unten auf jeder Seite unter «Cookie-Einstellungen» ablehnen. Personalisierte Werbung setzen wir nicht ein.</span><span id="cookie-fassung-optin" hidden>Wir möchten mit Google Analytics und Google Ads messen, wie du auf diese Seite kommst und welche Seiten zu Anfragen führen. Dafür brauchen wir deine Einwilligung. Ohne Einwilligung laden wir keine Google-Dienste. Du kannst deine Wahl jederzeit unten auf jeder Seite unter «Cookie-Einstellungen» ändern.</span> Mehr dazu unter <a href="https://ki-manager-ausbildung.ch/datenschutz/#reichweitenmessung" target="_blank" rel="noopener noreferrer">Datenschutz</a>.</p>
+    <div class="cookie-knoepfe">
+      <div class="cookie-paar">
+        <button type="button" class="cookie-wahl" id="cookie-ja">Einverstanden</button>
+        <button type="button" class="cookie-wahl" id="cookie-nein">Ablehnen</button>
+      </div>
+      <button type="button" class="cookie-mehr" id="cookie-mehr">Einstellungen</button>
+    </div>
+  </div>
+</section>
+<section class="cookie" id="cookie-einstellungen" role="dialog" aria-labelledby="cookie-einstellungen-titel" hidden>
+  <div class="wrap">
+    <h2 class="cookie-titel" id="cookie-einstellungen-titel" tabindex="-1">Cookie-Einstellungen</h2>
+    <ul class="cookie-liste">
+      <li class="check"><input type="checkbox" id="cookie-notwendig" checked disabled><label for="cookie-notwendig"><strong>Notwendig</strong> (immer an): speichert deine Auswahl für zwölf Monate.</label></li>
+      <li class="check"><input type="checkbox" id="cookie-messen"><label for="cookie-messen"><strong>Reichweite und Werbewirkung messen</strong> (Schweiz: an, abwählbar; sonst: aus): Google Analytics 4 und Google-Ads-Conversion-Messung. Wir sehen, über welche Anzeige oder Seite Anfragen entstehen. Wer du bist, erfahren wir nur, wenn du uns eine Anfrage schickst.</label></li>
+      <li id="cookie-personal"><strong>Personalisierte Werbung:</strong> setzen wir nicht ein.</li>
+    </ul>
+    <div class="cookie-knoepfe">
+      <div class="cookie-paar">
+        <button type="button" class="cookie-wahl" id="cookie-speichern">Auswahl speichern</button>
+      </div>
+      <a href="https://ki-manager-ausbildung.ch/datenschutz/#reichweitenmessung" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+    </div>
+  </div>
+</section>
+
 <script>
 'use strict';
 // Anmeldeseite KIMA (Anmeldeseite Aufgabe 8, A44 bis A53). Gleiche Technik wie die Seite in seite/: Datenblock mit den
-// Regeln des Servers, Turnstile, ein Aufruf an den Vorposten, kein Cookie, kein Speicher im Browser. Die Adresse der
-// Seite wird nie gelesen: Ein Zusatz in der Adresse ändert nichts (A44). Die Nutzlast enthält genau die Felder, die
-// pruefeAnmeldung liest (VORPOSTEN_ANMELDUNG.felder in logik/konfiguration.mjs).
+// Regeln des Servers, Turnstile, ein Aufruf an den Vorposten, kein Speicher im Browser. Seit ADS-messbau (S8) liest die
+// Seite aus der Adresse nur die Schlüssel der Positivliste (baueMessung), setzt nur die Cookies kima_wahl und kima_klick
+// und lädt den Google-Tag nach der Regionsweiche (S2); jeder andere Zusatz in der Adresse ändert nichts (A44). Die
+// Nutzlast enthält genau die Felder, die pruefeAnmeldung liest (VORPOSTEN_ANMELDUNG.felder in logik/konfiguration.mjs).
 // @@daten-start
 const VORPOSTEN_URL = 'https://empfehlung-vorposten.stefan-bischof.workers.dev/';
 const TURNSTILE_SITEKEY = '0x4AAAAAAF4n0veE0Eul_PtU';
-const DATENSCHUTZ_URL = 'https://swiss-lean.ch/datenschutz';
+const DATENSCHUTZ_URL = 'https://ki-manager-ausbildung.ch/datenschutz/';
 const KONTAKT_MAIL = 'stefan.bischof@swiss-lean.ch';
 const ZEITLIMIT_MS = 15000;
-// Startmonate: dieselbe Regel wie auf dem Server (laufender Zürcher Monat und die zwei folgenden, dazu der eigene Wunsch).
-function startOptionen(jetzt) {
+// ADS-messbau: Werte der Messung (gleich ADS_ANMELDUNG in logik/konfiguration.mjs, die Kopie schreibt sie neu) und die
+// Stammdomain der Cookies kima_wahl und kima_klick.
+const ADS = {"ga4_id":"G-RG1ER1HSRR","tag_id":"AW-708044476","labels":{"anmeldung_selbst":"-p-vCOiSkskdELzNz9EC","anmeldung_fuer_andere":"sDD_COuSkskdELzNz9EC","anfrage_unterlagen":"QkGsCNbMl8kdELzNz9EC","anfrage_rueckruf":"pXYRCNnMl8kdELzNz9EC","frage":"osX2CNzMl8kdELzNz9EC"},"einwilligung_modell":"hinweis","startmonate_ab":1,"aktiv":true};
+const STAMMDOMAIN = 'ki-manager-ausbildung.ch';
+// Startmonate: dieselbe Regel wie auf dem Server (die drei Zürcher Monate ab dem nächsten, dazu der eigene Wunsch; Schalter
+// ab nach S6, die Seite übergibt ADS.startmonate_ab).
+function startOptionen(jetzt, ab = 1) {
   const monate = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
   const teile = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: 'numeric' }).formatToParts(jetzt);
   const jahr = Number(teile.find((t) => t.type === 'year').value);
   const monat = Number(teile.find((t) => t.type === 'month').value);
   const optionen = [];
-  for (let i = 0; i < 3; i++) {
+  for (let i = ab; i < ab + 3; i++) {
     const n = monat - 1 + i;
     const j = jahr + Math.floor(n / 12);
     optionen.push({ wert: j + '-' + String((n % 12) + 1).padStart(2, '0'), label: monate[n % 12] + ' ' + j });
@@ -1074,6 +1140,148 @@ const MAX_LAENGE = { freitext: 1000, feld: 200, wunschstart: 60 };
 // Telefon (R8): wie die Prüfung auf dem Server nur Ziffern, Plus, Leerzeichen, Klammern, Schrägstrich, Punkt und
 // Bindestrich, mit so vielen Ziffern.
 const TELEFON_ZIFFERN = { min: 7, max: 15 };
+// ADS-messbau: Regionsweiche, Consent Mode, Cookies, Nutzlast messung und Conversion-Aktion; dieselben Funktionen wie in
+// logik/konfiguration.mjs (dort beschrieben).
+function messStatus(wahl, zone, modell) {
+  if (wahl === 'nein') return 'abgelehnt';
+  if (wahl === 'messen') return 'opt_in';
+  return modell === 'hinweis' && zone === 'Europe/Zurich' ? 'ch_ohne_widerspruch' : 'offen';
+}
+function einwilligungsAufrufe(status) {
+  if (status !== 'ch_ohne_widerspruch' && status !== 'opt_in') return [];
+  const region = ['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT',
+    'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK', 'GB'];
+  const erlaubt = { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' };
+  const aufrufe = [
+    ['consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', region }],
+    ['consent', 'default', { ...erlaubt, ad_personalization: 'denied', wait_for_update: 500 }],
+  ];
+  if (status === 'opt_in') aufrufe.push(['consent', 'update', erlaubt]);
+  return aufrufe;
+}
+function cookieWert(text, name) {
+  for (const teil of String(text === undefined || text === null ? '' : text).split(';')) {
+    const i = teil.indexOf('=');
+    if (i > 0 && teil.slice(0, i).trim() === name) return teil.slice(i + 1).trim();
+  }
+  return null;
+}
+function wahlAusCookie(text) {
+  const w = cookieWert(text, 'kima_wahl');
+  return w === 'messen' || w === 'nein' ? w : null;
+}
+function klickAusCookie(text) {
+  const roh = cookieWert(text, 'kima_klick');
+  if (roh === null || roh.length > 600) return null;
+  let q = roh;
+  try {
+    if (!/[=&]/.test(q)) q = decodeURIComponent(q);
+  } catch (fehler) {
+    return null;
+  }
+  const ids = { gclid: /^[A-Za-z0-9_-]{10,250}$/, gbraid: /^[A-Za-z0-9_.-]{10,250}$/, wbraid: /^[A-Za-z0-9_.-]{10,250}$/ };
+  const zeitForm = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
+  if (q.charAt(0) === '{') {
+    let k = null;
+    try {
+      k = JSON.parse(q);
+    } catch (fehler) {
+      return null;
+    }
+    if (k === null || typeof k !== 'object' || !Object.prototype.hasOwnProperty.call(ids, k.art)) return null;
+    if (typeof k.wert !== 'string' || !ids[k.art].test(k.wert)) return null;
+    if (typeof k.zeit !== 'string' || !zeitForm.test(k.zeit)) return null;
+    const alt = { zeit: k.zeit };
+    alt[k.art] = k.wert;
+    return alt;
+  }
+  const p = new URLSearchParams(q);
+  const wert = (k, form) => {
+    const alle = p.getAll(k);
+    const w = alle.length === 1 ? alle[0].normalize('NFC') : '';
+    return form.test(w) ? w : null;
+  };
+  const zeit = wert('t', zeitForm);
+  if (zeit === null) return null;
+  const klick = { zeit };
+  for (const k of Object.keys(ids)) {
+    const w = wert(k, ids[k]);
+    if (w !== null) klick[k] = w;
+  }
+  if (!klick.gclid && !klick.gbraid && !klick.wbraid) return null;
+  for (const k of ['utm_campaign', 'utm_term', 'utm_content']) {
+    const w = wert(k, /^[\p{L}0-9 ._+:/|-]{1,100}$/u);
+    if (w !== null) klick[k] = w;
+  }
+  return klick;
+}
+function klickWert(m) {
+  const art = ['gclid', 'gbraid', 'wbraid'].find((k) => typeof m[k] === 'string');
+  if (!art || typeof m.klick_zeit !== 'string') return null;
+  const paare = [[art, m[art]]];
+  const zeit = ['t', m.klick_zeit];
+  for (const k of ['utm_campaign', 'utm_term', 'utm_content']) {
+    if (typeof m[k] !== 'string') continue;
+    if (new URLSearchParams([...paare, [k, m[k]], zeit]).toString().length <= 600) paare.push([k, m[k]]);
+  }
+  const wert = new URLSearchParams([...paare, zeit]).toString();
+  return wert.length <= 600 ? wert : null;
+}
+function baueMessung(suche, status, klick, jetzt) {
+  const p = new URLSearchParams(typeof suche === 'string' ? suche : '');
+  const wert = (k, form) => {
+    const alle = p.getAll(k);
+    const w = alle.length === 1 ? alle[0].normalize('NFC') : '';
+    return form.test(w) ? w : null;
+  };
+  const m = { einwilligung: status };
+  const einstieg = wert('einstieg', /^(?:anmeldung|infos)$/);
+  const von = wert('von', /^\/[a-z0-9/-]{0,80}$/);
+  if (einstieg !== null) m.einstieg = einstieg;
+  if (von !== null) m.von = von;
+  if (status !== 'ch_ohne_widerspruch' && status !== 'opt_in') return m;
+  const ids = { gclid: /^[A-Za-z0-9_-]{10,250}$/, gbraid: /^[A-Za-z0-9_.-]{10,250}$/, wbraid: /^[A-Za-z0-9_.-]{10,250}$/ };
+  for (const k of Object.keys(ids)) {
+    const w = wert(k, ids[k]);
+    if (w !== null) m[k] = w;
+  }
+  if (m.gclid || m.gbraid || m.wbraid) m.klick_zeit = jetzt.toISOString();
+  else if (klick && ['gclid', 'gbraid', 'wbraid'].some((k) => typeof klick[k] === 'string')) {
+    for (const k of ['gclid', 'gbraid', 'wbraid', 'utm_campaign', 'utm_term', 'utm_content']) {
+      if (typeof klick[k] === 'string') m[k] = klick[k];
+    }
+    m.klick_zeit = klick.zeit;
+  }
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
+    const w = wert(k, /^[\p{L}0-9 ._+:/|-]{1,100}$/u);
+    if (w !== null) m[k] = w;
+  }
+  return m;
+}
+function cookieZeile(name, wert, sekunden, host, stamm, sicher) {
+  const domain = host === stamm || host.endsWith('.' + stamm) ? '; Domain=' + stamm : '';
+  return name + '=' + wert + domain + '; Path=/; Max-Age=' + sekunden + '; SameSite=Lax' + (sicher ? '; Secure' : '');
+}
+function loeschZeilen(text, host, stamm) {
+  const namen = ['_ga', '_gcl_au', '_gcl_aw', '_gcl_gb', '_gcl_dc', 'kima_klick'];
+  for (const teil of String(text === undefined || text === null ? '' : text).split(';')) {
+    const n = teil.split('=')[0].trim();
+    if (/^_ga_[A-Za-z0-9]{1,40}$/.test(n) && !namen.includes(n)) namen.push(n);
+  }
+  const zeilen = [];
+  for (const n of namen) {
+    zeilen.push(n + '=; Path=/; Max-Age=0');
+    if (host === stamm || host.endsWith('.' + stamm)) zeilen.push(n + '=; Domain=' + stamm + '; Path=/; Max-Age=0');
+  }
+  return zeilen;
+}
+function conversionAktion(weg, thema) {
+  if (weg === 'S') return 'anmeldung_selbst';
+  if (weg === 'D') return 'anmeldung_fuer_andere';
+  if (weg !== 'A') return null;
+  const je = { unterlagen: 'anfrage_unterlagen', rueckruf: 'anfrage_rueckruf', frage: 'frage' };
+  return Object.prototype.hasOwnProperty.call(je, thema) ? je[thema] : null;
+}
 // @@daten-ende
 
 const $ = (id) => document.getElementById(id);
@@ -1119,16 +1327,145 @@ function kontaktLink(text) {
   text.appendChild(a);
 }
 
+// ADS-messbau (B-02 bis B-05, B-13, B-14): Einwilligung mit Regionsweiche, Google-Tag nach load, Klickkennung und
+// Messwerte. Der Zustand liegt nur hier im Speicher; das Formular trägt keine versteckten Felder, die Nutzlast messung
+// entsteht beim Absenden aus Status, Adresse und kima_klick (baueMessung im Datenblock). gtag prüft vor jedem Aufruf die
+// Sendesperre: Nach Ablehnen geht im laufenden Aufruf nichts mehr an Google (A-16, B-14).
+const LADEZEIT = new Date();
+const mess = { status: 'offen', geladen: false, gesperrt: false };
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  if (!mess.gesperrt) window.dataLayer.push(arguments);
+}
+function zeitzone() {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch (fehler) {
+    return '';
+  }
+}
+function setzeCookie(name, wert, sekunden) {
+  document.cookie = cookieZeile(name, wert, sekunden, location.hostname, STAMMDOMAIN, location.protocol === 'https:');
+}
+const darfMessen = () => mess.status === 'ch_ohne_widerspruch' || mess.status === 'opt_in';
+
+// Ein gtag/js mit der GA4-Kennung; die Tag-ID für Google Ads nur mit aktiv und gültiger Kennung (A-06, S10).
+function ladeTag() {
+  if (mess.geladen || mess.gesperrt || !darfMessen()) return;
+  mess.geladen = true;
+  einwilligungsAufrufe(mess.status).forEach((a) => gtag(...a));
+  gtag('js', new Date());
+  gtag('config', ADS.ga4_id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  if (ADS.aktiv === true && /^AW-\d{6,12}$/.test(ADS.tag_id)) gtag('config', ADS.tag_id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ADS.ga4_id);
+  document.head.appendChild(s);
+}
+
+// B-13: Eine gültige Klickkennung aus der Adresse wird bei ch_ohne_widerspruch und opt_in für 90 Tage gemerkt, damit sie
+// einen Abstecher auf die Hauptseite übersteht (die erste gültige aus gclid, gbraid, wbraid, dazu Kampagne, Suchbegriff
+// und Anzeige; Form wie klickWert im Datenblock).
+function merkeKlick() {
+  if (!darfMessen()) return;
+  const wert = klickWert(baueMessung(location.search, mess.status, null, LADEZEIT));
+  if (wert !== null) setzeCookie('kima_klick', wert, 7776000);
+}
+
+function zeigeEinstellungen() {
+  $('cookie-hinweis').hidden = true;
+  $('cookie-messen').checked = darfMessen();
+  $('cookie-einstellungen').hidden = false;
+  document.documentElement.classList.add('mit-cookie');
+  $('cookie-einstellungen-titel').focus();
+}
+function schliesseCookie() {
+  $('cookie-hinweis').hidden = true;
+  $('cookie-einstellungen').hidden = true;
+  document.documentElement.classList.remove('mit-cookie');
+}
+
+// Einverstanden oder Einstellungen mit Messung gespeichert: Wahl messen, Status opt_in (S13). Die Sendesperre nach
+// Ablehnen gilt nur bis zu dieser neuen Wahl (A-16), danach misst die Seite im selben Aufruf wie die Hauptseite.
+function zustimmen() {
+  setzeCookie('kima_wahl', 'messen', 31536000);
+  mess.status = 'opt_in';
+  mess.gesperrt = false;
+  if (mess.geladen) gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' });
+  else ladeTag();
+  merkeKlick();
+  schliesseCookie();
+}
+
+// Ablehnen (A-03, B-14): sofort update alles denied, danach Sendesperre; Wahl nein, Google-Cookies und kima_klick auf
+// Host und Stammdomain gelöscht. Die Nutzlast trägt danach nur noch einwilligung, einstieg und von.
+function ablehnen() {
+  if (mess.geladen) gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  mess.gesperrt = true;
+  mess.status = 'abgelehnt';
+  setzeCookie('kima_wahl', 'nein', 31536000);
+  loeschZeilen(document.cookie, location.hostname, STAMMDOMAIN).forEach((z) => { document.cookie = z; });
+  schliesseCookie();
+}
+
+// B-04: Conversion nur nach Erfolg, GA4 generate_lead mit lead_art, einstieg und von (bei S und D dazu anliegen), Google
+// Ads mit dem Label des Wegs. Nie Name, Mail, Firma oder Freitext.
+function meldeErfolg(weg, thema, anliegen, m) {
+  if (!mess.geladen || mess.gesperrt) return;
+  const aktion = conversionAktion(weg, thema);
+  if (aktion === null) return;
+  const daten = { lead_art: aktion };
+  if (m.einstieg) daten.einstieg = m.einstieg;
+  if (m.von) daten.von = m.von;
+  if (weg !== 'A' && (anliegen === 'info' || anliegen === 'kurs')) daten.anliegen = anliegen;
+  daten.transport_type = 'beacon';
+  gtag('event', 'generate_lead', daten);
+  const label = ADS.labels[aktion];
+  if (ADS.aktiv === true && /^AW-\d{6,12}$/.test(ADS.tag_id) && typeof label === 'string' && /^[A-Za-z0-9_-]{6,40}$/.test(label)) {
+    gtag('event', 'conversion', { send_to: ADS.tag_id + '/' + label, transport_type: 'beacon' });
+  }
+}
+
+// Start der Messung (nicht im Rahmen): Status aus Wahl, Zeitzone und Modell; ohne Wahl der Banner in der passenden
+// Fassung (Anhang A); Fusslink zu den Einstellungen; Tag erst nach load.
+function messStart() {
+  const wahl = wahlAusCookie(document.cookie);
+  mess.status = messStatus(wahl, zeitzone(), ADS.einwilligung_modell);
+  if (wahl === null) {
+    const hinweis = mess.status === 'ch_ohne_widerspruch';
+    $('cookie-fassung-hinweis').hidden = !hinweis;
+    $('cookie-fassung-optin').hidden = hinweis;
+    $('cookie-hinweis').hidden = false;
+    document.documentElement.classList.add('mit-cookie');
+  }
+  $('cookie-ja').addEventListener('click', zustimmen);
+  $('cookie-nein').addEventListener('click', ablehnen);
+  $('cookie-mehr').addEventListener('click', zeigeEinstellungen);
+  $('cookie-speichern').addEventListener('click', () => ($('cookie-messen').checked ? zustimmen() : ablehnen()));
+  const fuss = $('link-cookie');
+  fuss.hidden = false;
+  fuss.addEventListener('click', (e) => {
+    e.preventDefault();
+    zeigeEinstellungen();
+  });
+  merkeKlick();
+  if (document.readyState === 'complete') ladeTag();
+  else window.addEventListener('load', ladeTag);
+}
+
 const formular = $('formular');
 if (imRahmen()) formular.remove();
-else start();
+else {
+  start();
+  messStart();
+}
 
 function start() {
   formular.hidden = false;
 
   // Startoptionen nach der Regel oben, mit dem heutigen Datum des Browsers (Zürcher Kalendermonat)
   const startBox = $('optionen-start');
-  startOptionen(new Date()).forEach((o, i) => {
+  startOptionen(new Date(), ADS.startmonate_ab).forEach((o, i) => {
     const wrap = document.createElement('div');
     wrap.className = 'option';
     const input = document.createElement('input');
@@ -1352,6 +1689,7 @@ function start() {
       einverstaendnis: true,
       website: $('website').value,
       turnstileToken: token,
+      messung: baueMessung(location.search, mess.status, klickAusCookie(document.cookie), LADEZEIT),
     };
 
     const abbruch = new AbortController();
@@ -1378,6 +1716,7 @@ function start() {
     }
 
     if (erfolg) {
+      meldeErfolg(weg, p.thema, p.anliegen, nutzlast.messung);
       $('danke-text').textContent = DANKE[weg];
       formular.hidden = true;
       $('anmelden-text').hidden = true;
@@ -1395,6 +1734,16 @@ function start() {
     laeuft = false;
   });
 
+  // ADS-messbau B-12 (S14): Vorauswahl über einstieg aus der Positivliste (anmeldung: Weg S, infos: Weg A mit Thema
+  // Unterlagen), nur wenn noch kein Weg gewählt ist; die Wahl bleibt änderbar. Jeder andere Wert ändert nichts.
+  if (gewaehlt('weg') === '') {
+    const einstieg = baueMessung(location.search, 'offen', null, LADEZEIT).einstieg;
+    if (einstieg === 'anmeldung') $('weg-S').checked = true;
+    if (einstieg === 'infos') {
+      $('weg-A').checked = true;
+      $('thema-unterlagen').checked = true;
+    }
+  }
   // Vom Browser wiederhergestellte Auswahl (Zurück-Taste) gleich anzeigen.
   aktualisiere();
 }
