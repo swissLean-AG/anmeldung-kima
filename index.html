@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BbyPP6+2GFPi3lPEmq9P/InPDq8mDMnQtWqkpHiSZ0w=' https://challenges.cloudflare.com https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com; style-src 'sha256-BekVfx0LmgTWfdLDeQe5LoAtD/KRpak3OH/B/dV+x3I='; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FaaRHVnVFVdA6AdYbcOtRNhCedeXfQB0ib1xtKC+Sr0=' https://challenges.cloudflare.com https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com; style-src 'sha256-BekVfx0LmgTWfdLDeQe5LoAtD/KRpak3OH/B/dV+x3I='; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -673,7 +673,7 @@ html.wall-offen { overflow: hidden; }
       <noscript><p class="meldung">Für dieses Formular wird JavaScript benötigt. Bitte aktiviere es in deinem Browser oder ruf uns an: <a href="tel:+41554153333">055 415 33 33</a>.</p></noscript>
 
       <form id="formular" class="karte" novalidate hidden>
-        <fieldset class="weiche">
+        <fieldset class="weiche" id="fs-weg">
           <legend>Was möchtest du tun?</legend>
           <div class="optionen drei">
             <div class="option"><input type="radio" name="weg" id="weg-S" value="S"><label for="weg-S"><strong>Selbst anmelden</strong><span>Du nimmst selbst an der Ausbildung teil.</span></label></div>
@@ -761,6 +761,7 @@ html.wall-offen { overflow: hidden; }
             <div class="check"><input type="checkbox" id="einv-selbst"><label for="einv-selbst">Ich bin einverstanden, dass swissLean AG mich zu meiner Anmeldung oder Anfrage kontaktiert.&nbsp;*</label></div>
             <p class="hinweis">Wie wir mit Daten umgehen, steht in der <a href="https://ki-manager-ausbildung.ch/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</p>
           </div>
+          <p class="messhinweis" id="hinweis-magnet" hidden>Das PDF bekommst du direkt nach dem Absenden als Download, wir senden dir dafür keine Mail. Wofür wir deine Angaben nutzen, steht in der Datenschutzerklärung unter <a href="https://ki-manager-ausbildung.ch/datenschutz/#kostenlose-unterlagen" target="_blank" rel="noopener noreferrer">Kostenlose Unterlagen</a>.</p>
           <div class="einverstaendnis" id="block-einv-dritte" hidden>
             <div class="check"><input type="checkbox" id="einv-dritte"><label for="einv-dritte">Die angemeldete Person ist einverstanden, dass swissLean AG sie zu dieser Anmeldung kontaktiert.&nbsp;*</label></div>
             <p class="hinweis">Wie wir mit Daten umgehen, steht in der <a href="https://ki-manager-ausbildung.ch/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>.</p>
@@ -1057,8 +1058,11 @@ const KONTAKT_MAIL = 'stefan.bischof@swiss-lean.ch';
 const ZEITLIMIT_MS = 15000;
 // Werte der Messung (wie auf dem Server, die Veröffentlichungskopie schreibt sie neu) und die
 // Stammdomain der Cookies kima_wahl und kima_klick.
-const ADS = {"ga4_id":"G-RG1ER1HSRR","tag_id":"AW-708044476","labels":{"anmeldung_selbst":"-p-vCOiSkskdELzNz9EC","anmeldung_fuer_andere":"sDD_COuSkskdELzNz9EC","anfrage_unterlagen":"QkGsCNbMl8kdELzNz9EC","anfrage_rueckruf":"pXYRCNnMl8kdELzNz9EC","frage":"osX2CNzMl8kdELzNz9EC"},"einwilligung_modell":"wall","startmonate_ab":1,"aktiv":true};
+const ADS = {"ga4_id":"G-RG1ER1HSRR","tag_id":"AW-708044476","labels":{"anmeldung_selbst":"-p-vCOiSkskdELzNz9EC","anmeldung_fuer_andere":"sDD_COuSkskdELzNz9EC","anfrage_unterlagen":"QkGsCNbMl8kdELzNz9EC","anfrage_rueckruf":"pXYRCNnMl8kdELzNz9EC","frage":"osX2CNzMl8kdELzNz9EC","lead_magnet":"Z4wvCJ-q0ModELzNz9EC"},"einwilligung_modell":"wall","startmonate_ab":1,"aktiv":true};
 const STAMMDOMAIN = 'ki-manager-ausbildung.ch';
+// Free Content: Magnete der Hauptseite (gleich der Liste MAGNETE der Logik, die Kopie schreibt sie neu). Der
+// Download-Link kommt nur von hier, nie aus der Adresse.
+const MAGNETE = {"ki-agenten-playbook":{"titel":"KI-Agenten-Playbook","pdf":"https://ki-manager-ausbildung.ch/free-content/ki-agenten-playbook/ki-agenten-playbook.pdf"} };
 // Startmonate: dieselbe Regel wie auf dem Server (drei Zürcher Monate ab dem nächsten und der eigene Wunsch; Versatz
 // aus ADS.startmonate_ab, 0 heisst ab dem laufenden Monat).
 function startOptionen(jetzt, ab = 1) {
@@ -1351,8 +1355,14 @@ function conversionAktion(weg, thema) {
   if (weg === 'S') return 'anmeldung_selbst';
   if (weg === 'D') return 'anmeldung_fuer_andere';
   if (weg !== 'A') return null;
-  const je = { unterlagen: 'anfrage_unterlagen', rueckruf: 'anfrage_rueckruf', frage: 'frage' };
+  const je = { unterlagen: 'anfrage_unterlagen', rueckruf: 'anfrage_rueckruf', frage: 'frage', magnet: 'lead_magnet' };
   return Object.prototype.hasOwnProperty.call(je, thema) ? je[thema] : null;
+}
+function magnetAusSuche(suche, magnete) {
+  const alle = new URLSearchParams(typeof suche === 'string' ? suche : '').getAll('magnet');
+  const s = alle.length === 1 ? alle[0] : '';
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/.test(s)) return null;
+  return magnete !== null && typeof magnete === 'object' && Object.prototype.hasOwnProperty.call(magnete, s) ? s : null;
 }
 // @@daten-ende
 
@@ -1369,6 +1379,7 @@ const DANKE = {
   S: 'swissLean AG meldet sich persönlich bei dir. Du musst nichts weiter tun.',
   D: 'swissLean AG meldet sich persönlich bei der angemeldeten Person. Du musst nichts weiter tun.',
   A: 'swissLean AG meldet sich persönlich bei dir zu deiner Anfrage. Du musst nichts weiter tun.',
+  magnet: 'Dein PDF steht bereit. Du musst nichts weiter tun.',
 };
 
 // Einbettung in fremde Seiten: frame-ancestors wirkt in einer Meta-CSP nicht, und GitHub Pages sendet kein
@@ -1549,18 +1560,19 @@ const einmal = (e) => {
 const schalterAn = (id) => $(id).getAttribute('aria-checked') === 'true';
 
 // Conversion nur nach Erfolg, GA4 generate_lead mit lead_art, einstieg und von (bei S und D dazu anliegen) mit
-// Statistik, Google Ads mit dem Label des Wegs mit Werbung. Nie Name, Mail, Firma oder Freitext.
-function meldeErfolg(weg, thema, anliegen, m) {
+// Statistik, Google Ads mit dem Label des Wegs mit Werbung. Nie Name, Mail, Firma oder Freitext. Free Content (Thema
+// magnet): statt generate_lead das Ereignis eintragung mit magnet, von und transport_type; Ads nur mit dem Label lead_magnet.
+function meldeErfolg(weg, thema, anliegen, m, magnet) {
   if (!mess.geladen || mess.gesperrt) return;
   const aktion = conversionAktion(weg, thema);
-  if (aktion === null) return;
+  if (aktion === null || (aktion === 'lead_magnet' && !magnet)) return;
   if (mess.statistik) {
-    const daten = { send_to: ADS.ga4_id, lead_art: aktion };
-    if (m.einstieg) daten.einstieg = m.einstieg;
+    const daten = aktion === 'lead_magnet' ? { send_to: ADS.ga4_id, magnet } : { send_to: ADS.ga4_id, lead_art: aktion };
+    if (m.einstieg && !daten.magnet) daten.einstieg = m.einstieg;
     if (m.von) daten.von = m.von;
     if (weg !== 'A' && (anliegen === 'info' || anliegen === 'kurs')) daten.anliegen = anliegen;
     daten.transport_type = 'beacon';
-    gtag('event', 'generate_lead', daten);
+    gtag('event', daten.magnet ? 'eintragung' : 'generate_lead', daten);
   }
   const label = ADS.labels[aktion];
   if (mess.werbung && awGueltig() && typeof label === 'string' && /^[A-Za-z0-9_-]{6,40}$/.test(label)) {
@@ -1634,6 +1646,9 @@ else {
 
 function start() {
   formular.hidden = false;
+  // Free Content: Magnet-Modus nur mit einem Slug aus MAGNETE. Weg A und Thema magnet sind gesetzt, Weg- und Themenwahl
+  // verborgen; jeder andere Wert lässt das normale Formular.
+  const magnet = magnetAusSuche(location.search, MAGNETE);
 
   // Startoptionen nach der Regel oben, mit dem heutigen Datum des Browsers (Zürcher Kalendermonat)
   const startBox = $('optionen-start');
@@ -1668,7 +1683,9 @@ function start() {
     $('rest').hidden = weg === '';
     $('fs-anliegen').hidden = anfrage;
     $('fs-start').hidden = anfrage;
-    $('fs-thema').hidden = !anfrage;
+    $('fs-weg').hidden = magnet !== null;
+    $('fs-thema').hidden = !anfrage || magnet !== null;
+    $('hinweis-magnet').hidden = magnet === null;
     $('block-einv-selbst').hidden = weg === '' || weg === 'D';
     $('block-einv-dritte').hidden = weg !== 'D';
     $('legende-kontakt').textContent = weg === 'D' ? 'Angaben der angemeldeten Person' : 'Deine Angaben';
@@ -1787,7 +1804,7 @@ function start() {
       else if (p.start === 'eigener' && !feld('wunschstart_text')) melde('Gewünschter Startmonat', $('wunschstart_text'), 'Bitte gib den gewünschten Startmonat ein.');
       else if (p.start === 'eigener' && !wunschstartTextGueltig(feld('wunschstart_text'))) melde('Gewünschter Startmonat (zum Beispiel April 2027 oder Q2/2027)', $('wunschstart_text'), 'Zum Beispiel April 2027, Q2/2027 oder ab sofort.');
     } else {
-      p.thema = gewaehlt('thema') || null;
+      p.thema = magnet !== null ? 'magnet' : gewaehlt('thema') || null;
       if (!p.thema) melde('Thema', $('fs-thema'), 'Bitte wähle ein Thema.', $('thema-frage'));
     }
     if (!feld('k_name')) melde('Name', $('k_name'), 'Bitte gib Vor- und Nachnamen ein.');
@@ -1864,6 +1881,7 @@ function start() {
       turnstileToken: token,
       messung: baueMessung(location.search, mess.status, klickAusCookie(document.cookie), LADEZEIT),
     };
+    if (magnet !== null) nutzlast.messung.von = '/free-content/' + magnet + '/';
 
     const abbruch = new AbortController();
     const uhr = setTimeout(() => abbruch.abort(), ZEITLIMIT_MS);
@@ -1889,8 +1907,20 @@ function start() {
     }
 
     if (erfolg) {
-      meldeErfolg(weg, p.thema, p.anliegen, nutzlast.messung);
-      $('danke-text').textContent = DANKE[weg];
+      meldeErfolg(weg, p.thema, p.anliegen, nutzlast.messung, magnet);
+      $('danke-text').textContent = magnet !== null ? DANKE.magnet : DANKE[weg];
+      // Download-Link erst nach der Bestätigung des Servers, Adresse nur aus MAGNETE.
+      if (magnet !== null) {
+        const link = document.createElement('a');
+        link.className = 'knopf-primaer';
+        link.href = MAGNETE[magnet].pdf;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = MAGNETE[magnet].titel + ' herunterladen';
+        const absatz = document.createElement('p');
+        absatz.appendChild(link);
+        $('danke').appendChild(absatz);
+      }
       formular.hidden = true;
       $('anmelden-text').hidden = true;
       $('danke').hidden = false;
@@ -1908,8 +1938,14 @@ function start() {
   });
 
   // Vorauswahl über einstieg aus der Positivliste (anmeldung: Weg S, infos: Weg A mit Thema
-  // Unterlagen), nur wenn noch kein Weg gewählt ist; die Wahl bleibt änderbar. Jeder andere Wert ändert nichts.
-  if (gewaehlt('weg') === '') {
+  // Unterlagen), nur wenn noch kein Weg gewählt ist; die Wahl bleibt änderbar. Jeder andere Wert ändert nichts. Im
+  // Magnet-Modus gilt einstieg nicht: Weg A, Titel des Magnets, das Formular rückt in den Blick.
+  if (magnet !== null) {
+    $('weg-A').checked = true;
+    $('titel-anmelden').textContent = MAGNETE[magnet].titel;
+    $('anmelden-text').textContent = 'Trag dich mit deinen Angaben ein. Direkt nach dem Absenden lädst du das PDF kostenlos herunter.';
+    $('anmelden').scrollIntoView({ block: 'start' });
+  } else if (gewaehlt('weg') === '') {
     const einstieg = baueMessung(location.search, 'offen', null, LADEZEIT).einstieg;
     if (einstieg === 'anmeldung') $('weg-S').checked = true;
     if (einstieg === 'infos') {
