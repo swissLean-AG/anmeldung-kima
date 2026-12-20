@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FaaRHVnVFVdA6AdYbcOtRNhCedeXfQB0ib1xtKC+Sr0=' https://challenges.cloudflare.com https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com; style-src 'sha256-BekVfx0LmgTWfdLDeQe5LoAtD/KRpak3OH/B/dV+x3I='; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3zhNx3cJ/TnyXXvi5h9TCqlMYADRC0YEv3N8R18W2K4=' https://challenges.cloudflare.com https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com https://www.google.com https://www.clarity.ms/tag/ztt1qiy1zw https://scripts.clarity.ms; style-src 'sha256-IRjrZXV3dc6xvdW4HGb7gOVOyDSiw7MZrj/nB+pPBqs='; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -340,7 +340,7 @@ html.wall-offen { overflow: hidden; }
 .cookie-wall-satz a { color: var(--sl-text); }
 /* Zweite Ebene: Schalter 56 x 44 px rechts neben dem Namen, an in RotOrange. */
 .cookie-kategorien { list-style: none; margin: 0 0 6px; padding: 0; }
-.cookie-kategorien li { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--sl-border-soft); }
+.cookie-kategorien li { padding-top: 6px; margin-top: 6px; border-top: 1px solid var(--sl-border-soft); }
 .cookie-kategorien div { display: flex; align-items: center; gap: 8px; font-weight: 800; }
 .cookie-kategorien small { font-size: 14px; font-weight: 400; color: var(--sl-text-secondary); }
 .cookie-kategorien p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--sl-text-secondary); }
@@ -619,7 +619,7 @@ html.wall-offen { overflow: hidden; }
       </div>
       <div class="steckbrief">
         <p class="steckbrief-titel">Auf einen Blick</p>
-        <ul class="eckdaten" id="eckdaten">
+        <ul class="eckdaten" id="eckdaten" data-clarity-unmask="true">
           <li>Rund drei Monate, sechs Sessions zu zwei bis drei Stunden</li>
           <li>Neue Gruppen starten jeden Monat</li>
           <li>Online über Microsoft Teams</li>
@@ -702,7 +702,7 @@ html.wall-offen { overflow: hidden; }
 
             <div class="unterblock" id="block-buchungsart" role="group" aria-labelledby="titel-buchungsart" hidden>
               <p class="titel" id="titel-buchungsart">Buchungsart *</p>
-              <div class="optionen" id="optionen-buchungsart">
+              <div class="optionen" id="optionen-buchungsart" data-clarity-unmask="true">
                 <div class="option" id="option-einzel"><input type="radio" name="buchungsart" id="buchungsart-einzel" value="einzel"><label for="buchungsart-einzel"><strong>Einzelplatz</strong><span>Eine Person nimmt teil.</span></label></div>
                 <div class="option" id="option-team"><input type="radio" name="buchungsart" id="buchungsart-team" value="team"><label for="buchungsart-team"><strong>Team</strong><span>2 bis 3 Personen aus einem Betrieb.</span></label></div>
                 <div class="option" id="option-gruppe"><input type="radio" name="buchungsart" id="buchungsart-gruppe" value="gruppe"><label for="buchungsart-gruppe"><strong>Firmengruppe</strong><span>Ab 4 Personen, wir erstellen ein individuelles Angebot.</span></label></div>
@@ -724,7 +724,7 @@ html.wall-offen { overflow: hidden; }
 
           <fieldset id="fs-start" class="nummeriert">
             <legend><span class="nr">3</span>Gewünschter Start *</legend>
-            <div class="optionen zwei" id="optionen-start"></div>
+            <div class="optionen zwei" id="optionen-start" data-clarity-unmask="true"></div>
             <div class="felder unterblock" id="block-wunschstart-text" hidden>
               <div class="feld voll">
                 <label for="wunschstart_text">Gewünschter Startmonat *</label>
@@ -743,7 +743,7 @@ html.wall-offen { overflow: hidden; }
             </div>
           </fieldset>
 
-          <fieldset id="fs-kontakt" class="nummeriert">
+          <fieldset id="fs-kontakt" class="nummeriert" data-clarity-mask="true">
             <legend><span class="nr">4</span><span id="legende-kontakt">Deine Angaben</span></legend>
             <div class="felder">
               <div class="feld"><label for="k_name">Vor- und Nachname *</label><input type="text" id="k_name" name="k_name" maxlength="200" autocomplete="off"></div>
@@ -948,7 +948,7 @@ html.wall-offen { overflow: hidden; }
     </div>
   </section>
 
-  <section class="fragen-teil" aria-labelledby="titel-fragen" id="fragen">
+  <section class="fragen-teil" aria-labelledby="titel-fragen" id="fragen" data-clarity-unmask="true">
     <div class="wrap">
       <h2 class="abschnitt" id="titel-fragen">Häufige Fragen</h2>
       <div class="fragen">
@@ -992,7 +992,7 @@ html.wall-offen { overflow: hidden; }
 
 <section class="cookie" id="cookie-hinweis" aria-label="Hinweis zur Messung" hidden>
   <div class="wrap">
-    <p class="cookie-text" id="cookie-text"><span id="cookie-fassung-hinweis">Wir messen mit Google Analytics und Google Ads, wie du auf diese Seite kommst und welche Seiten zu Anfragen führen. Dafür setzt Google Cookies auf deinem Gerät. Du kannst das hier oder jederzeit unten auf jeder Seite unter «Cookie-Einstellungen» ablehnen. Personalisierte Werbung setzen wir nicht ein.</span><span id="cookie-fassung-optin" hidden>Wir möchten mit Google Analytics und Google Ads messen, wie du auf diese Seite kommst und welche Seiten zu Anfragen führen. Dafür brauchen wir deine Einwilligung. Ohne Einwilligung laden wir keine Google-Dienste. Du kannst deine Wahl jederzeit unten auf jeder Seite unter «Cookie-Einstellungen» ändern.</span> Mehr dazu unter <a href="https://ki-manager-ausbildung.ch/datenschutz/#reichweitenmessung" target="_blank" rel="noopener noreferrer">Datenschutz</a>.</p>
+    <p class="cookie-text" id="cookie-text"><span id="cookie-fassung-hinweis">Wir messen mit Google Analytics und Google Ads, wie du auf diese Seite kommst und welche Seiten zu Anfragen führen. Dafür setzt Google Cookies auf deinem Gerät. Du kannst das hier oder jederzeit unten auf jeder Seite unter «Cookie-Einstellungen» ablehnen. Microsoft Clarity, das aufzeichnet, wie du die Seite nutzt, laden wir nur mit «Einverstanden»; Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Wir selbst setzen keine personalisierte Werbung ein.</span><span id="cookie-fassung-optin" hidden>Wir möchten mit Google Analytics, Google Ads und Microsoft Clarity messen, wie du die Seite nutzt. Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Ohne Einwilligung laden wir keinen dieser Dienste. Ändern kannst du deine Wahl jederzeit unter «Cookie-Einstellungen».</span> Mehr dazu unter <a href="https://ki-manager-ausbildung.ch/datenschutz/#reichweitenmessung" target="_blank" rel="noopener noreferrer">Datenschutz</a>.</p>
     <div class="cookie-knoepfe">
       <div class="cookie-paar">
         <button type="button" class="cookie-wahl" id="cookie-ja">Einverstanden</button>
@@ -1007,7 +1007,7 @@ html.wall-offen { overflow: hidden; }
     <h2 class="cookie-titel" id="cookie-einstellungen-titel" tabindex="-1">Cookie-Einstellungen</h2>
     <ul class="cookie-liste">
       <li class="check"><input type="checkbox" id="cookie-notwendig" checked disabled><label for="cookie-notwendig"><strong>Notwendig</strong> (immer an): speichert deine Auswahl für zwölf Monate.</label></li>
-      <li class="check"><input type="checkbox" id="cookie-messen"><label for="cookie-messen"><strong>Reichweite und Werbewirkung messen</strong> (Schweiz: an, abwählbar; sonst: aus): Google Analytics 4 und Google-Ads-Conversion-Messung. Wir sehen, über welche Anzeige oder Seite Anfragen entstehen. Wer du bist, erfahren wir nur, wenn du uns eine Anfrage schickst.</label></li>
+      <li class="check"><input type="checkbox" id="cookie-messen"><label for="cookie-messen"><strong>Reichweite und Werbewirkung messen</strong> (Schweiz: an, abwählbar; sonst: aus): Google Analytics 4, Google-Ads-Conversion-Messung und Microsoft Clarity. Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Wir sehen, über welche Anzeige oder Seite Anfragen entstehen. Wer du bist, erfahren wir nur, wenn du uns eine Anfrage schickst.</label></li>
       <li id="cookie-personal"><strong>Personalisierte Werbung:</strong> setzen wir nicht ein.</li>
     </ul>
     <div class="cookie-knoepfe">
@@ -1021,7 +1021,7 @@ html.wall-offen { overflow: hidden; }
 <dialog class="cookie-wall" id="cookie-wall" aria-labelledby="cookie-wall-titel" aria-describedby="cookie-wall-text" tabindex="-1">
   <div id="cookie-ebene-1">
     <h2 class="cookie-titel" id="cookie-wall-titel">Kurz zu Cookies</h2>
-    <p class="cookie-text" id="cookie-wall-text">Wir nutzen Google Analytics und Google Ads, um zu messen, wie du auf diese Seite kommst und welche Inhalte zu Anfragen führen. Dafür setzt Google Cookies auf deinem Gerät. Personalisierte Werbung setzen wir nicht ein.</p>
+    <p class="cookie-text" id="cookie-wall-text">Wir nutzen Google Analytics, Google Ads und Microsoft Clarity, um zu messen, wie du auf diese Seite kommst und wie du sie nutzt. Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Google und Microsoft setzen dafür Cookies.</p>
     <p class="cookie-text">Unter «Mehr Informationen» kannst du Statistik und Werbung einzeln abschalten.</p>
     <button type="button" class="cookie-wahl cookie-wall-knopf" id="cookie-wall-ja">Akzeptieren</button>
     <button type="button" class="cookie-wahl cookie-wall-zweit" id="cookie-wall-mehr">Mehr Informationen</button>
@@ -1034,7 +1034,7 @@ html.wall-offen { overflow: hidden; }
     <li><div><span id="kat-notwendig">Notwendig</span><small>immer aktiv</small><button type="button" id="schalter-notwendig" role="switch" aria-checked="true" aria-disabled="true" aria-labelledby="kat-notwendig"></button></div>
     <p>Speichert deine Wahl, damit wir dich nicht bei jedem Aufruf neu fragen. Cookie kima_wahl, von uns gesetzt, zwölf Monate.</p></li>
     <li><div><span id="kat-statistik">Statistik</span><button type="button" id="schalter-statistik" role="switch" aria-checked="true" aria-labelledby="kat-statistik"></button></div>
-    <p>Google Analytics 4 zählt, welche Seiten aufgerufen werden und woher die Besuche kommen, ohne Google Signals. Cookies _ga und _ga_&lt;Kennung&gt;, Anbieter Google, bis 2 Jahre.</p></li>
+    <p>Google Analytics 4 zählt Aufrufe und Herkunft, Microsoft Clarity Klicks und Scrollen ohne Eingaben; Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Cookies _ga, _ga_&lt;Kennung&gt; 2 Jahre, _clck 1 Jahr, _clsk 1 Tag.</p></li>
     <li><div><span id="kat-werbung">Werbung</span><button type="button" id="schalter-werbung" role="switch" aria-checked="true" aria-labelledby="kat-werbung"></button></div>
     <p>Google Ads misst, ob eine Anzeige zu einer Anmeldung oder Anfrage führt; personalisierte Werbung setzen wir nicht ein. Cookies _gcl_au und _gcl_aw, Anbieter Google, 90 Tage, dazu unser Cookie kima_klick mit der Klickkennung der Anzeige, 90 Tage.</p></li>
     </ul>
@@ -1337,9 +1337,10 @@ function cookieZeile(name, wert, sekunden, host, stamm, sicher) {
   const domain = host === stamm || host.endsWith('.' + stamm) ? '; Domain=' + stamm : '';
   return name + '=' + wert + domain + '; Path=/; Max-Age=' + sekunden + '; SameSite=Lax' + (sicher ? '; Secure' : '');
 }
+// Zur Statistik gehören auch die Clarity-Cookies _clck und _clsk (Host und Stammdomain).
 function loeschZeilen(text, host, stamm, aus = ['statistik', 'werbung']) {
   const statistik = aus.includes('statistik');
-  const namen = [...(statistik ? ['_ga'] : []), ...(aus.includes('werbung') ? ['_gcl_au', '_gcl_aw', '_gcl_gb', '_gcl_dc', 'kima_klick'] : [])];
+  const namen = [...(statistik ? ['_ga', '_clck', '_clsk'] : []), ...(aus.includes('werbung') ? ['_gcl_au', '_gcl_aw', '_gcl_gb', '_gcl_dc', 'kima_klick'] : [])];
   for (const teil of String(text === undefined || text === null ? '' : text).split(';')) {
     const n = teil.split('=')[0].trim();
     if (statistik && /^_ga_[A-Za-z0-9]{1,40}$/.test(n) && !namen.includes(n)) namen.push(n);
@@ -1363,6 +1364,114 @@ function magnetAusSuche(suche, magnete) {
   const s = alle.length === 1 ? alle[0] : '';
   if (!/^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/.test(s)) return null;
   return magnete !== null && typeof magnete === 'object' && Object.prototype.hasOwnProperty.call(magnete, s) ? s : null;
+}
+// Microsoft Clarity, dasselbe Projekt wie die Hauptseite (eine Sitzung bis ins Formular). Laden nur mit gespeicherter
+// Wahl messen oder statistik und nur im obersten Fenster, nie nach Status oder Kategorie. Werbung bleibt für Clarity
+// immer denied (kein Abgleich mit Microsoft-Werbung). Fenster und Dokument kommen als Argument. Keine Funktion heisst
+// clarity: im klassischen Skript überschriebe sie die Warteschlange von Microsoft.
+const CLARITY_TAG = 'https://www.clarity.ms/tag/ztt1qiy1zw';
+const ZUSTIMMUNG = { ad_Storage: 'denied', analytics_Storage: 'granted' };
+// Nur diese Ereignisse und Tagwerte gehen an Clarity, nie Feldinhalte.
+const CLARITY_EREIGNISSE = ['anm_weg_gewaehlt', 'anm_angaben_begonnen', 'anm_einwilligung_angehakt', 'anm_absenden_klick', 'anm_fehler_pruefung',
+  'anm_fehler_turnstile', 'anm_fehler_server', 'anm_erfolg_anmeldung', 'anm_erfolg_anfrage', 'anm_erfolg_eintragung'];
+const CLARITY_TAGS = { wahl: /^(messen|statistik)$/, ads_klick: /^google$/, intern: /^ja$/, einstieg: /^(anmeldung|infos)$/, von: /^\/[a-z0-9/-]{0,80}$/,
+  magnet: /^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/, anm_weg: /^(selbst|fuer_andere|anfrage)$/, anm_anliegen: /^(info|kurs)$/,
+  anm_thema: /^(frage|rueckruf|unterlagen|magnet)$/, technik: /^muid_blockiert$/ };
+// Feld der Prüfung (Element-ID) auf die feste Liste der Fehlerfelder.
+const CLARITY_FELD = { 'fs-art': 'personenart', 'fs-anliegen': 'anliegen', 'block-buchungsart': 'buchungsart', 'plaetze-team': 'plaetze',
+  'plaetze-gruppe': 'plaetze', 'fs-start': 'wunschstart', wunschstart_text: 'wunschstart', 'fs-thema': 'thema', k_name: 'k_name', k_firma: 'k_firma',
+  k_mail: 'k_mail', k_tel: 'k_tel', k_ort: 'k_ort', notiz: 'notiz', 'einv-selbst': 'einv-selbst', 'einv-dritte': 'einv-dritte' };
+const FEHLERFELDER = ['weg', ...new Set(Object.values(CLARITY_FELD))];
+const fehlerfelder = (ids) => [...new Set(ids.filter((id) => Object.prototype.hasOwnProperty.call(CLARITY_FELD, id)).map((id) => CLARITY_FELD[id]))];
+function tagErlaubt(k, v) {
+  if (k === 'anm_fehlerfeld') return Array.isArray(v) && v.length > 0 && v.every((x) => FEHLERFELDER.includes(x));
+  return Object.prototype.hasOwnProperty.call(CLARITY_TAGS, k) && typeof v === 'string' && CLARITY_TAGS[k].test(v);
+}
+const darfLaden = (wahl, oben) => oben === true && (wahl === 'messen' || wahl === 'statistik');
+const geladen = (d) => Boolean(d.querySelector('script[data-clarity]'));
+// Nach einem Widerruf trägt das Skript-Element data-clarity-gestoppt.
+const gestoppt = (d) => geladen(d) && d.querySelector('script[data-clarity]').hasAttribute('data-clarity-gestoppt');
+// Wächter: meldet Clarity ad_Storage granted (etwa aus Google Consent Mode), sofort zurück auf denied; Schreibweise egal.
+function waechter(w) {
+  return (_d, _u, e) => {
+    const k = e !== null && typeof e === 'object' ? Object.keys(e).find((x) => x.toLowerCase() === 'ad_storage') : undefined;
+    if (k !== undefined && String(e[k]).toLowerCase() === 'granted') w.clarity('consentv2', { ad_Storage: 'denied' });
+  };
+}
+// Tragende Reihenfolge auf jeder Seitenansicht: Warteschlange, Zustimmung, Wächter, Tags, erst dann das Tag-Skript. Schon
+// geladen (erneute Zustimmung ohne Neuladen): kein zweites Skript; nach einem Widerruf zuerst wieder starten, dann
+// Zustimmung, Wächter und Tags neu (Clarity leert Tags bei jedem Start).
+function ladeClarity(w, d, tags) {
+  const gute = tags.filter(([k, v]) => tagErlaubt(k, v));
+  const s = d.querySelector('script[data-clarity]');
+  if (s) {
+    const neu = s.hasAttribute('data-clarity-gestoppt');
+    s.removeAttribute('data-clarity-gestoppt');
+    if (neu) w.clarity('start');
+    w.clarity('consentv2', ZUSTIMMUNG);
+    if (neu) w.clarity('metadata', waechter(w), false, true, true);
+    for (const [k, v] of gute) w.clarity('set', k, v);
+    return false;
+  }
+  w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+  w.clarity('consentv2', ZUSTIMMUNG);
+  w.clarity('metadata', waechter(w), false, true, true);
+  for (const [k, v] of gute) w.clarity('set', k, v);
+  const t = d.createElement('script');
+  t.async = true;
+  t.src = CLARITY_TAG;
+  t.setAttribute('data-clarity', '');
+  d.head.appendChild(t);
+  return true;
+}
+// Ereignisse und Tags nur mit selbst geladenem Clarity und ohne Widerruf; sonst nie eine Warteschlange.
+const ereignis = (w, d, name) => geladen(d) && !gestoppt(d) && CLARITY_EREIGNISSE.includes(name) && (w.clarity('event', name), true);
+const setzeTag = (w, d, k, v) => geladen(d) && !gestoppt(d) && tagErlaubt(k, v) && (w.clarity('set', k, v), true);
+// Widerruf nur mit stop, ohne consentv2 denied: danach startet Clarity sonst ohne Cookies neu und sendet weiter (mit der
+// echten Bibliothek gemessen). Tab-Kennung _cltk entfernen; _clck und _clsk löscht raeume().
+function widerrufe(w, d) {
+  if (!geladen(d) || gestoppt(d)) return false;
+  w.clarity('stop');
+  d.querySelector('script[data-clarity]').setAttribute('data-clarity-gestoppt', '');
+  try {
+    w.sessionStorage.removeItem('_cltk');
+  } catch (fehler) {
+    // ohne Sitzungsspeicher nichts zu tun
+  }
+  return true;
+}
+// Alarm: ein an der CSP gescheiterter Abruf zum Werbeabgleich heisst, der Wächter hat versagt. Nur als Tag.
+const MUID_ZIEL = /^https:\/\/c\.(clarity\.ms|bing\.com)(\/|$)/;
+function alarmAnmelden(w, d) {
+  d.addEventListener('securitypolicyviolation', (e) => {
+    if (MUID_ZIEL.test(String((e && e.blockedURI) || ''))) setzeTag(w, d, 'technik', 'muid_blockiert');
+  });
+}
+// Tags beim Laden: Wahl, Anzeigenklick nur als Tatsache (gültiges Format, unabhängig vom Status, nie der Wert), intern,
+// Einstieg und Herkunft aus der Positivliste, im Magnet-Modus Magnet und Thema.
+function clarityTags(suche, wahl, intern, magnete) {
+  const p = new URLSearchParams(typeof suche === 'string' ? suche : '');
+  const gut = (k, form) => p.getAll(k).length === 1 && form.test(p.getAll(k)[0].normalize('NFC'));
+  const tags = [['wahl', wahl]];
+  if (gut('gclid', /^[A-Za-z0-9_-]{10,250}$/) || gut('gbraid', /^[A-Za-z0-9_.-]{10,250}$/) || gut('wbraid', /^[A-Za-z0-9_.-]{10,250}$/)) tags.push(['ads_klick', 'google']);
+  if (intern === true) tags.push(['intern', 'ja']);
+  const m = baueMessung(suche, 'offen', null, null);
+  if (m.einstieg) tags.push(['einstieg', m.einstieg]);
+  if (m.von) tags.push(['von', m.von]);
+  const magnet = magnetAusSuche(suche, magnete);
+  if (magnet !== null) tags.push(['magnet', magnet], ['anm_thema', 'magnet']);
+  return tags;
+}
+// Merker intern: ?intern=1 setzt, ?intern=0 entfernt kima_intern im lokalen Speicher dieses Hosts; sonst still.
+function merkeIntern(suche, w) {
+  try {
+    const a = new URLSearchParams(typeof suche === 'string' ? suche : '').getAll('intern');
+    if (a.length === 1 && a[0] === '1') w.localStorage.setItem('kima_intern', '1');
+    if (a.length === 1 && a[0] === '0') w.localStorage.removeItem('kima_intern');
+    return w.localStorage.getItem('kima_intern') === '1';
+  } catch (fehler) {
+    return false;
+  }
 }
 // @@daten-ende
 
@@ -1516,6 +1625,15 @@ function schliesseCookie() {
   document.documentElement.classList.remove('mit-cookie');
 }
 
+// Clarity: mit gespeicherter Wahl mit Statistik laden, sonst Widerruf. Ereignisse und Tags nur über ereignis() und
+// setzeTag(), also nur mit geladenem Clarity und nie nach einem Widerruf.
+function clarityNachWahl() {
+  if (darfLaden(mess.wahl, !imRahmen())) ladeClarity(window, document, clarityTags(location.search, mess.wahl, merkeIntern('', window), MAGNETE));
+  else widerrufe(window, document);
+}
+const clarityEreignis = (name) => ereignis(window, document, name);
+const clarityTag = (k, v) => setzeTag(window, document, k, v);
+
 // Wahl speichern und sofort anwenden; nein sperrt alles.
 function waehle(wahl) {
   setzeCookie('kima_wahl', wahl, 31536000);
@@ -1526,6 +1644,7 @@ function waehle(wahl) {
   if (wahl !== 'messen') stand.ad_personalization = 'denied';
   if (mess.geladen) gtag('consent', 'update', stand);
   raeume();
+  clarityNachWahl();
   if (wahl === 'nein') mess.gesperrt = true;
   else if (mess.geladen) konfiguriere();
   else ladeTag();
@@ -1584,6 +1703,10 @@ function meldeErfolg(weg, thema, anliegen, m, magnet) {
 function messStart() {
   setzeWahl(wahlAusCookie(document.cookie));
   raeume();
+  // Clarity: Merker intern, Alarm einmal anmelden, mit gespeicherter Wahl laden, synchron beim Start, nie nach load.
+  merkeIntern(location.search, window);
+  alarmAnmelden(window, document);
+  if (darfLaden(mess.wahl, !imRahmen())) clarityNachWahl();
   if (mess.wahl === null && !wallJetzt()) {
     const hinweis = mess.status === 'ch_ohne_widerspruch';
     $('cookie-fassung-hinweis').hidden = !hinweis;
@@ -1714,6 +1837,24 @@ function start() {
     if (weg !== '') zeigeTurnstile();
   }
   formular.addEventListener('change', aktualisiere);
+  // Clarity-Trichter: Zustände einmal je Seitenansicht (erst gezählt, wenn gesendet), Tags vor dem Ereignis.
+  const gesendet = new Set();
+  const zustand = (name) => {
+    if (!gesendet.has(name) && clarityEreignis(name)) gesendet.add(name);
+  };
+  const WEG_TAG = { S: 'selbst', D: 'fuer_andere', A: 'anfrage' };
+  formular.addEventListener('change', (e) => {
+    const ziel = e.target instanceof Element ? e.target : null;
+    if (!ziel) return;
+    if (ziel.matches('input[name="weg"]') && !gesendet.has('anm_weg_gewaehlt')) {
+      clarityTag('anm_weg', WEG_TAG[gewaehlt('weg')]);
+      zustand('anm_weg_gewaehlt');
+    }
+    if (ziel.matches('#fs-anliegen input[name="anliegen"]')) clarityTag('anm_anliegen', gewaehlt('anliegen'));
+    if (ziel.matches('#fs-thema input[name="thema"]')) clarityTag('anm_thema', gewaehlt('thema'));
+    if (ziel.matches('#einv-selbst, #einv-dritte') && ziel.checked) zustand('anm_einwilligung_angehakt');
+  });
+  $('fs-kontakt').addEventListener('focusin', () => zustand('anm_angaben_begonnen'));
 
   const notiz = $('notiz');
   notiz.addEventListener('input', () => {
@@ -1731,8 +1872,8 @@ function start() {
       size: 'flexible',
       language: 'de',
       callback: (t) => { token = t; },
-      'expired-callback': () => { token = ''; },
-      'error-callback': () => { token = ''; },
+      'expired-callback': () => { token = ''; clarityEreignis('anm_fehler_turnstile'); },
+      'error-callback': () => { token = ''; clarityEreignis('anm_fehler_turnstile'); },
     });
   }
   const skript = document.createElement('script');
@@ -1778,7 +1919,8 @@ function start() {
     loescheFehler();
     const fehlt = [];
     const erstes = [];
-    const melde = (name, el, text, fokus) => { fehlt.push(name); setzeFehler(el, text); erstes.push(fokus || el); };
+    const ids = [];
+    const melde = (name, el, text, fokus) => { fehlt.push(name); ids.push(el.id); setzeFehler(el, text); erstes.push(fokus || el); };
     const anfrage = weg === 'A';
     const art = gewaehlt('personenart');
     const p = { art, anliegen: null, buchungsart: null, plaetze: null, start: null, thema: null };
@@ -1824,7 +1966,7 @@ function start() {
     textfelder.forEach(([id, name]) => {
       if (!zeichenketteWohlgeformt($(id).value) && !erstes.includes($(id))) melde(name + ' (ungültiges Zeichen)', $(id), 'Dieses Feld enthält ein ungültiges Zeichen.');
     });
-    return { fehlt, erstes, ...p };
+    return { fehlt, erstes, ids, ...p };
   }
 
   function zeigeFehler(text) {
@@ -1843,15 +1985,26 @@ function start() {
   formular.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (laeuft) return;
+    zustand('anm_absenden_klick');
     const weg = gewaehlt('weg');
-    if (weg === '') { zeigeFehler('Bitte wähle zuerst, ob du dich selbst anmeldest, jemanden anmeldest oder eine allgemeine Anfrage stellst.'); return; }
+    if (weg === '') {
+      clarityTag('anm_fehlerfeld', ['weg']);
+      clarityEreignis('anm_fehler_pruefung');
+      zeigeFehler('Bitte wähle zuerst, ob du dich selbst anmeldest, jemanden anmeldest oder eine allgemeine Anfrage stellst.');
+      return;
+    }
     const p = pruefe(weg);
     if (p.fehlt.length) {
+      // Nur Feld-IDs aus der festen Liste (fehlerfelder), nie Eingaben.
+      const felder = fehlerfelder(p.ids);
+      if (felder.length) clarityTag('anm_fehlerfeld', felder);
+      clarityEreignis('anm_fehler_pruefung');
       zeigeFehler('Bitte noch ergänzen: ' + p.fehlt.join(', ') + '.');
       if (p.erstes[0]) p.erstes[0].focus();
       return;
     }
     if (!token) {
+      clarityEreignis('anm_fehler_turnstile');
       zeigeFehler('Die Sicherheitsprüfung ist noch nicht abgeschlossen. Bitte warte einen Moment und versuche es erneut.');
       return;
     }
@@ -1907,6 +2060,8 @@ function start() {
     }
 
     if (erfolg) {
+      // Clarity-Erfolg hier, nicht in meldeErfolg (bricht ohne gtag ab); genau ein Ereignis je Weg.
+      clarityEreignis(magnet !== null ? 'anm_erfolg_eintragung' : weg === 'A' ? 'anm_erfolg_anfrage' : 'anm_erfolg_anmeldung');
       meldeErfolg(weg, p.thema, p.anliegen, nutzlast.messung, magnet);
       $('danke-text').textContent = magnet !== null ? DANKE.magnet : DANKE[weg];
       // Download-Link erst nach der Bestätigung des Servers, Adresse nur aus MAGNETE.
@@ -1928,6 +2083,7 @@ function start() {
       $('danke').scrollIntoView({ block: 'start' });
       return;
     }
+    clarityEreignis('anm_fehler_server');
     // Token sind einmalig: für einen neuen Versuch ein frisches holen.
     token = '';
     if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
