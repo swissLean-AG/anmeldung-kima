@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dQ5XVM40cDXYoYy8ww40a0nXXLn6zzma3Tel5GGs0oU=' https://challenges.cloudflare.com https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com https://www.google.com https://www.clarity.ms/tag/ztt1qiy1zw https://scripts.clarity.ms; style-src 'sha256-IRjrZXV3dc6xvdW4HGb7gOVOyDSiw7MZrj/nB+pPBqs='; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://*.analytics.google.com; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://ad.doubleclick.net https://*.clarity.ms https://*.analytics.google.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7muiuzWh70GXgVdDg295EbqhYedCEsoYlsL6GmeuJxo=' https://challenges.cloudflare.com https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com https://www.google.com https://www.clarity.ms/tag/ztt1qiy1zw https://scripts.clarity.ms; style-src 'sha256-IRjrZXV3dc6xvdW4HGb7gOVOyDSiw7MZrj/nB+pPBqs='; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://*.analytics.google.com; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://ad.doubleclick.net https://*.clarity.ms https://*.analytics.google.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1062,7 +1062,7 @@ const ADS = {"ga4_id":"G-RG1ER1HSRR","tag_id":"AW-708044476","labels":{"anmeldun
 const STAMMDOMAIN = 'ki-manager-ausbildung.ch';
 // Free Content: Magnete der Hauptseite (gleich der Liste MAGNETE der Logik, die Kopie schreibt sie neu). Der
 // Download-Link kommt nur von hier, nie aus der Adresse.
-const MAGNETE = {"ki-agenten-playbook":{"titel":"KI-Agenten-Playbook","pdf":"https://ki-manager-ausbildung.ch/free-content/ki-agenten-playbook/ki-agenten-playbook.pdf"},"ki-trend-report-2027":{"titel":"KI-Trend-Report 2027","pdf":"https://ki-manager-ausbildung.ch/free-content/ki-trend-report-2027/ki-trend-report-2027.pdf"},"ki-manager-playbook":{"titel":"KI-Manager-Playbook","pdf":"https://ki-manager-ausbildung.ch/free-content/ki-manager-playbook/ki-manager-playbook.pdf"},"ki-strategie-fuer-kmu":{"titel":"KI-Strategie für KMU","pdf":"https://ki-manager-ausbildung.ch/free-content/ki-strategie-fuer-kmu/ki-strategie-fuer-kmu.pdf"} };
+const MAGNETE = {"ki-agenten-playbook":{"titel":"KI-Agenten-Playbook","pdf":"https://ki-manager-ausbildung.ch/free-content/ki-agenten-playbook/ki-agenten-playbook.pdf"},"ki-trend-report-2027":{"titel":"KI-Trend-Report 2027","pdf":"https://ki-manager-ausbildung.ch/free-content/ki-trend-report-2027/ki-trend-report-2027.pdf"},"ki-manager-playbook":{"titel":"KI-Manager-Playbook","pdf":"https://ki-manager-ausbildung.ch/free-content/ki-manager-playbook/ki-manager-playbook.pdf"},"ki-strategie-fuer-kmu":{"titel":"KI-Strategie für KMU","pdf":"https://ki-manager-ausbildung.ch/free-content/ki-strategie-fuer-kmu/ki-strategie-fuer-kmu.pdf"},"kursunterlagen":{"titel":"Kursunterlagen KI-Manager-Ausbildung","pdf":"https://ki-manager-ausbildung.ch/free-content/kursunterlagen/kursunterlagen.pdf"} };
 // Startmonate: dieselbe Regel wie auf dem Server (drei Zürcher Monate ab dem nächsten und der eigene Wunsch; Versatz
 // aus ADS.startmonate_ab, 0 heisst ab dem laufenden Monat).
 function startOptionen(jetzt, ab = 1) {
@@ -1078,6 +1078,15 @@ function startOptionen(jetzt, ab = 1) {
   }
   optionen.push({ wert: 'eigener', label: 'Anderen Startmonat wählen' });
   return optionen;
+}
+// Der laufende Monat steht in der Auswahl, solange sein Starttag noch kommt, sonst beginnt sie beim nächsten Monat.
+const STARTTAGE = ["2027-01-19","2027-02-04","2027-03-17"];
+function startVersatz(jetzt, tage, ab = 1) {
+  const teile = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(jetzt);
+  const t = (art) => teile.find((x) => x.type === art).value;
+  const monat = t('year') + '-' + t('month');
+  const heute = monat + '-' + t('day');
+  return tage.some((tag) => tag.startsWith(monat) && tag > heute) ? 0 : ab;
 }
 // Eigener Startwunsch: dieselbe Regel wie auf dem Server (nur erlaubte Bausteine: Monat, Jahreszeit, Quartal, Halbjahr,
 // Kalenderwoche, Jahr, Datum und wenige Füllwörter).
@@ -1775,7 +1784,7 @@ function start() {
 
   // Startoptionen nach der Regel oben, mit dem heutigen Datum des Browsers (Zürcher Kalendermonat)
   const startBox = $('optionen-start');
-  startOptionen(new Date(), ADS.startmonate_ab).forEach((o, i) => {
+  startOptionen(new Date(), startVersatz(new Date(), STARTTAGE, ADS.startmonate_ab)).forEach((o, i) => {
     const wrap = document.createElement('div');
     wrap.className = 'option';
     const input = document.createElement('input');
