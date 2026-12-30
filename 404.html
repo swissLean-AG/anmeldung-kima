@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-1UoptxbAydvwf9pUTLRQhHOkhWKZnmkj4pGLb3wejU4='; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diese Seite gibt es nicht | swissLean AG</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/bild/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/bild/apple-touch-icon.png">
+<style>
+/* Die Seite erscheint unter jedem unbekannten Pfad, deshalb beginnen alle eigenen Adressen mit einem Schrägstrich. */
+@font-face { font-family: "Montserrat"; src: url("/schrift/montserrat-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("/schrift/sourcesans-var.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+:root {
+  --sl-primary: #CC3300;
+  --sl-primary-dark: #A32900;
+  --sl-font-display: "Montserrat", "DM Sans", system-ui, sans-serif;
+  --rand: 16px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #FAFAFA; color: #1A1A1A; font-family: "Source Sans 3", "Nunito Sans", system-ui, sans-serif; font-size: 17px; line-height: 1.55; }
+body::before { content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 1; height: 4px; background: var(--sl-primary); }
+a { color: var(--sl-primary-dark); text-underline-offset: 2px; }
+a:hover { color: var(--sl-primary); }
+:focus-visible { outline: 3px solid var(--sl-primary); outline-offset: 2px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: var(--rand); padding-right: var(--rand); }
+.kopf {
+  display: flex; align-items: center; padding-top: 1rem; padding-bottom: 1.5rem; background: #FFFFFF;
+  border-image: linear-gradient(180deg, #FFFFFF calc(100% - 1px), #E5E7EB calc(100% - 1px)) fill 0 / 0 / 0 100vmax;
+}
+.marke { display: inline-flex; align-items: center; min-height: 44px; color: #1A1A1A; text-decoration: none; font-family: var(--sl-font-display); font-weight: 700; font-size: min(1.0625rem, 6vw); line-height: 1.2; }
+.marke:hover { color: #1A1A1A; }
+.marke-logo { flex: none; margin-right: 0.75rem; padding-right: 0.75rem; border-right: 1px solid #D9DCE1; }
+.logo { display: block; height: 28px; width: auto; }
+.zusatz span { color: var(--sl-primary-dark); }
+main { padding-top: 64px; padding-bottom: 96px; }
+h1 { font-family: var(--sl-font-display); font-weight: 800; font-size: clamp(1.75rem, 2.4vw + 0.5rem, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 28px; }
+.handlung { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.knopf-primaer {
+  display: inline-flex; align-items: center; justify-content: center; flex: 1 1 100%; min-height: 58px; padding: 14px 32px; border-radius: 8px;
+  background: var(--sl-primary); color: #fff; text-decoration: none; font-family: var(--sl-font-display); font-weight: 700; font-size: 18px; line-height: 1.2;
+}
+.knopf-primaer:hover { background: var(--sl-primary-dark); color: #fff; }
+.link-sekundaer { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (max-width: 29.99rem) {
+  .marke-logo { margin-right: 0.5rem; padding-right: 0.5rem; }
+  .logo { width: 24px; object-fit: cover; object-position: 0 50%; }
+}
+@media (min-width: 640px) { .knopf-primaer { flex: 0 0 auto; } }
+@media (min-width: 768px) { :root { --rand: 24px; } body { font-size: 18px; } }
+@media (min-width: 64rem) { .kopf { min-height: 4rem; padding-top: 0.5rem; padding-bottom: 0.5rem; } }
+@media (forced-colors: active) { .kopf { border-image: none; border-bottom: 1px solid CanvasText; } .knopf-primaer { border: 1px solid CanvasText; } }
+</style>
+</head>
+<body>
+<header class="wrap kopf">
+  <a class="marke" href="https://ki-manager-ausbildung.ch/">
+    <span class="marke-logo"><img class="logo" src="/bild/logo.png" alt="swissLean AG" width="138" height="28"></span>
+    <span class="zusatz">KI-Manager-<span>Ausbildung</span></span>
+  </a>
+</header>
+<main class="wrap">
+  <h1>Diese Seite gibt es nicht.</h1>
+  <div class="handlung">
+    <a class="knopf-primaer" href="/#anmelden">Zum Anmeldeformular</a>
+    <a class="link-sekundaer" href="https://ki-manager-ausbildung.ch/">Zur Hauptseite</a>
+  </div>
+</main>
+</body>
+</html>

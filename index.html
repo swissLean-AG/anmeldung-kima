@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7muiuzWh70GXgVdDg295EbqhYedCEsoYlsL6GmeuJxo=' https://challenges.cloudflare.com https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com https://www.google.com https://www.clarity.ms/tag/ztt1qiy1zw https://scripts.clarity.ms; style-src 'sha256-IRjrZXV3dc6xvdW4HGb7gOVOyDSiw7MZrj/nB+pPBqs='; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://*.analytics.google.com; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://ad.doubleclick.net https://*.clarity.ms https://*.analytics.google.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H3ae8h4Tk/L7LCEfML7Z3sxeK3LTJuyVqVietPuFSyg=' https://challenges.cloudflare.com https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com https://www.google.com https://www.clarity.ms/tag/ztt1qiy1zw https://scripts.clarity.ms; style-src 'sha256-WO1lJLkYcH7Zwc1rsLASHgJ3OYJU+TEv4flAFdh55ZE='; font-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://*.analytics.google.com; media-src 'self'; connect-src https://empfehlung-vorposten.stefan-bischof.workers.dev https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://ad.doubleclick.net https://*.clarity.ms https://*.analytics.google.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,10 +38,13 @@
   --sl-font-display: "Montserrat", "DM Sans", system-ui, sans-serif;
   --sl-font-body: "Source Sans 3", "Nunito Sans", system-ui, sans-serif;
   --sl-transition: 200ms ease;
+  /* Rand der Inhaltsspalte. Höhe des fest stehenden Kopfs, 0 solange er mit der Seite scrollt: Daran hängen die Sprungziele. */
+  --rand: 16px;
+  --kopf-fest: 0px;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--kopf-fest); }
 body {
   margin: 0;
   background: var(--sl-bg);
@@ -49,7 +52,6 @@ body {
   font-family: var(--sl-font-body);
   font-size: 17px;
   line-height: 1.55;
-  border-top: 4px solid var(--sl-primary);
 }
 h1, h2, h3, legend { font-family: var(--sl-font-display); }
 a { color: var(--sl-primary-dark); text-underline-offset: 2px; }
@@ -58,15 +60,118 @@ a:hover { color: var(--sl-primary); }
 
 /* Landingpage: .wrap ist die Inhaltsspalte (1140 px), im Anmeldeband etwas schmaler
    (Karte höchstens 1040 px). Die erste .wrap (der Kopf) gibt dem Hintergrund die Lage des Inhaltsbereichs. */
-.wrap { max-width: 1140px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: var(--rand); padding-right: var(--rand); }
 .wrap.mittel { max-width: 1088px; }
 
 /* Hintergrund wie auf der Schwesterseite (Leiterbahnen): fest hinter dem Inhalt, nimmt keine Klicks an. */
 #signalfeld { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 
-.kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; padding-bottom: 8px; }
+/* Kopf wie auf ki-manager-ausbildung.ch: weisses Band über die ganze Fensterbreite, links die Marke, daneben das Menü. Das
+   Randbild malt links und rechts über die Inhaltsspalte hinaus (kein Überlauf) und zieht im letzten Pixel die Kante. Der
+   rote Streifen liegt darüber und braucht keinen Platz. Beides bleibt unter dem Banner der Cookie-Abfrage. */
+body::before { content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 4; height: 4px; background: var(--sl-primary); pointer-events: none; }
+.kopf {
+  position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem 0.75rem; padding-top: 1rem; padding-bottom: 1rem; background: var(--sl-card);
+  border-image: linear-gradient(180deg, var(--sl-card) calc(100% - 1px), var(--sl-border-soft) calc(100% - 1px)) fill 0 / 0 / 0 100vmax;
+}
+.marke {
+  display: inline-flex; align-items: center; min-height: 44px; max-width: calc(100% - 7.5rem); color: var(--sl-text); text-decoration: none;
+  font-family: var(--sl-font-display); font-weight: 700; font-size: min(1.0625rem, 6vw); line-height: 1.2;
+}
+.marke:hover { color: var(--sl-text); }
+.marke-logo { flex: none; margin-right: 0.75rem; padding-right: 0.75rem; border-right: 1px solid var(--sl-border); }
 .kopf .logo { display: block; height: 28px; width: auto; }
-.kopf .zusatz { font-size: 14px; color: var(--sl-text-secondary); }
+.zusatz { min-width: 0; overflow-wrap: anywhere; }
+.zusatz span { color: var(--sl-primary-dark); }
+
+/* Menü: ohne Skript über details bedienbar. Der Menüknopf sitzt oben rechts, die Liste klappt darunter auf. */
+.menue { order: 3; flex: 1 0 100%; }
+.menue-knopf {
+  position: absolute; top: 1rem; right: var(--rand); display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-width: 44px; min-height: 44px; padding: 0.5rem 0.875rem; border: 1px solid var(--sl-border); border-radius: 6px;
+  background: var(--sl-card); color: var(--sl-text); cursor: pointer; list-style: none;
+  font-family: var(--sl-font-display); font-weight: 600; font-size: 0.9375rem; line-height: 1.2;
+}
+.menue-knopf::-webkit-details-marker { display: none; }
+.menue-knopf:hover, .menue-klapp[open] > .menue-knopf { border-color: var(--sl-primary-dark); }
+.menue-symbol, .menue-symbol::before, .menue-symbol::after { width: 1.125rem; height: 2px; border-radius: 1px; background: currentColor; }
+.menue-symbol { position: relative; flex: none; }
+.menue-symbol::before, .menue-symbol::after { content: ""; position: absolute; left: 0; transition: transform var(--sl-transition); }
+.menue-symbol::before { top: -6px; }
+.menue-symbol::after { top: 6px; }
+.menue-klapp[open] .menue-symbol { background: none; }
+.menue-klapp[open] .menue-symbol::before { transform: translateY(6px) rotate(45deg); }
+.menue-klapp[open] .menue-symbol::after { transform: translateY(-6px) rotate(-45deg); }
+.menue-liste { list-style: none; margin: 0.75rem 0 0.5rem; padding: 0; border-top: 1px solid var(--sl-border-soft); }
+.menue-liste > li { border-bottom: 1px solid var(--sl-border-soft); }
+.menue-link {
+  display: flex; align-items: center; min-height: 48px; padding: 0.5rem 0.25rem; color: var(--sl-text); text-decoration: none;
+  font-family: var(--sl-font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.2;
+}
+.menue-link:hover { color: var(--sl-primary-dark); }
+.knopf-kopf {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 6px;
+  background: var(--sl-primary); color: #fff; text-decoration: none; white-space: nowrap; transition: background var(--sl-transition);
+  font-family: var(--sl-font-display); font-weight: 600; font-size: 0.9375rem; line-height: 1.2;
+}
+.knopf-kopf:hover { background: var(--sl-primary-dark); color: #fff; }
+.menue-formular { display: none; }
+.menue-liste > .menue-formular-handy { padding: 0.75rem 0; border-bottom: 0; }
+.menue-formular-handy .knopf-kopf { width: 100%; min-height: 48px; }
+/* Offenes Menü mitten auf der Seite: über dem Text statt im Fluss, sonst verschöbe es ihn. Es reicht bis zum Fensterrand oder
+   zum Banner und scrollt in sich. */
+.kopf-mit .menue-liste {
+  position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 0 var(--rand) 0.5rem; overflow-y: auto; overscroll-behavior: contain;
+  max-height: calc(100vh - 5.25rem); max-height: calc(100dvh - 5.25rem); background: var(--sl-card); box-shadow: 0 1.5rem 2rem rgba(0, 0, 0, 0.14);
+}
+.kopf-mit.mit-cookie .menue-liste { max-height: calc(55vh - 5.25rem); }
+/* Schmale Handys: vom Logo nur die Bildmarke, der Menüknopf ohne Wort (für Vorlesegeräte bleibt es). */
+@media (max-width: 29.99rem) {
+  .marke { max-width: calc(100% - 3.5rem); }
+  .marke-logo { margin-right: 0.5rem; padding-right: 0.5rem; }
+  .kopf .logo { width: 24px; object-fit: cover; object-position: 0 50%; }
+  .menue-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Breiter Bildschirm: Einträge nebeneinander, nur wo der Browser den Inhalt eines geschlossenen details zeigen kann. Die Links
+   liegen im Abstand, den die Seite für Sprungziele freihält; ohne die Verrechnung schöbe jeder Tabulator im Kopf die Seite. */
+@media (min-width: 64rem) {
+  @supports selector(::details-content) {
+    .kopf { flex-wrap: nowrap; }
+    /* Mindestbreiten wie mit der geladenen Schrift: So springt nichts, wenn sie nach der Ersatzschrift kommt. */
+    .menue { order: 0; flex: 0 1 auto; min-width: 26.125rem; margin-left: auto; }
+    .menue-klapp::details-content { content-visibility: visible; }
+    .menue-knopf, .menue-liste > .menue-formular-handy { display: none; }
+    .menue-formular { display: inline-flex; flex: none; min-width: 9rem; }
+    .menue-liste { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; margin: 0; border: 0; }
+    .menue-liste > li { border: 0; }
+    .kopf-mit .menue-liste { position: static; max-height: none; padding: 0; overflow: visible; background: none; box-shadow: none; }
+    .menue-link { position: relative; min-height: 44px; padding: 0.5rem 0.3125rem; font-size: 0.9375rem; white-space: nowrap; }
+    .menue-link::before {
+      content: ""; position: absolute; left: 0.3125rem; right: 0.3125rem; bottom: 0.4rem; height: 2px; background: var(--sl-primary);
+      transform: scaleX(0); transform-origin: left; transition: transform var(--sl-transition);
+    }
+    .menue-link:hover::before, .menue-link:focus-visible::before { transform: scaleX(1); }
+    .kopf a { scroll-margin-top: calc(-1 * var(--kopf-fest)); scroll-margin-bottom: var(--kopf-fest); }
+  }
+}
+/* 1024 bis 1119 px: etwas enger, damit der Kopf auch mit Bildlaufleiste einzeilig bleibt. */
+@media (min-width: 64rem) and (max-width: 69.99rem) {
+  .marke { font-size: 1rem; }
+  .menue-formular { min-width: 8.5rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+/* Fester Kopf: breit und hoch genug. Auf niedrigen Fenstern nähme er zu viel Platz, dort und auf Handys kommt er beim
+   Hochscrollen zurück (kopfSkript): kopf-mit haftet oben und ist hinausgeschoben, kopf-da steht im Bild. */
+@media (min-width: 64rem) and (min-height: 34rem) {
+  @supports selector(::details-content) {
+    :root { --kopf-fest: 4rem; }
+    .kopf { position: sticky; top: 0; min-height: var(--kopf-fest); padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    body::before { position: fixed; }
+  }
+}
+.kopf-mit .kopf { position: sticky; top: 0; transform: translateY(-100%); }
+.kopf-da .kopf { transform: none; }
+.kopf-weich .kopf { transition: transform 0.25s cubic-bezier(0.2, 0, 0.2, 1); }
 
 /* Hero: Versprechen, Primärknopf zum Anmeldeband, daneben die Eckdaten als Steckbrief. */
 .hero { padding: 28px 0 40px; }
@@ -92,7 +197,7 @@ h1 { font-weight: 800; font-size: clamp(1.75rem, 2.4vw + 0.5rem, 2.5rem); line-h
 }
 .knopf-primaer:hover { background: var(--sl-primary-dark); color: #fff; box-shadow: 0 10px 26px rgba(204, 51, 0, 0.34); }
 .knopf-primaer:focus-visible { outline-offset: 3px; }
-.link-sekundaer { font-weight: 700; font-size: 17px; color: var(--sl-primary-dark); }
+.link-sekundaer { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 17px; color: var(--sl-primary-dark); }
 
 .steckbrief {
   background: var(--sl-card); border: 1px solid var(--sl-border-soft); border-left: 4px solid var(--sl-primary);
@@ -121,7 +226,8 @@ h2.abschnitt { font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; mar
 }
 .kachel h3 { margin: 0 0 6px; font-family: var(--sl-font-body); font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--sl-text); }
 .kachel p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--sl-text-secondary); }
-.mehr { margin: 20px 0 0; font-size: 16px; font-weight: 600; }
+.mehr { margin: 11px 0 0; font-size: 16px; font-weight: 600; }
+.mehr a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Anmeldeband: der Höhepunkt der Seite. Vollbreit, dunkles Anthrazit mit rotem Schein und feinem Raster wie die
    Leiterbahnen, grosse Überschrift, weisse Formularkarte. */
@@ -149,6 +255,8 @@ h2.abschnitt { font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; mar
 fieldset { border: 0; padding: 0; margin: 0 0 28px; min-width: 0; }
 fieldset.weiche { margin-bottom: 0; }
 #rest { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--sl-border-soft); }
+/* Ohne Wahl des Wegs darüber (kostenlose Unterlagen) braucht es weder Abstand noch Linie. */
+#fs-weg[hidden] + #rest { margin-top: 0; padding-top: 0; border-top: 0; }
 #fs-kontakt { margin-bottom: 0; }
 legend { padding: 0; margin: 0 0 12px; font-weight: 700; font-size: 18px; line-height: 1.3; }
 legend .nr { color: var(--sl-primary-dark); margin-right: 6px; }
@@ -203,6 +311,8 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="number"]
 textarea { min-height: 120px; resize: vertical; }
 input:hover, select:hover, textarea:hover { border-color: #9AA0AA; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--sl-primary); outline-offset: 1px; border-color: var(--sl-primary); }
+/* Beim Sprung ins Feld bleibt auch seine Beschriftung unter dem Kopf sichtbar. */
+#formular input, #formular select, #formular textarea { scroll-margin-top: 44px; }
 [aria-invalid="true"] { border-color: var(--sl-primary-dark); background: #FFF8F5; }
 fieldset.ungueltig > .optionen .option label, .unterblock.ungueltig .option label { border-color: var(--sl-primary-dark); }
 .feldfehler { margin: 6px 0 0; color: var(--sl-primary-dark); font-weight: 600; font-size: 15px; }
@@ -211,10 +321,15 @@ fieldset.ungueltig > .optionen .option label, .unterblock.ungueltig .option labe
 .check { display: flex; gap: 12px; align-items: flex-start; }
 .check input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 2px 0 0; accent-color: var(--sl-primary); }
 .check label { font-weight: 600; }
+/* Tippfläche mindestens 44 px, ohne die Zeile höher zu machen. */
+.einverstaendnis .check label { margin: -9px 0; padding: 9px 0; }
 .einverstaendnis .hinweis, .einverstaendnis .feldfehler { margin: 6px 0 0 36px; }
 .einverstaendnis .hinweis { font-size: 15px; color: var(--sl-text-secondary); }
 
 .sicherheit { margin-top: 20px; min-height: 0; }
+/* Hinweis, wenn die Sicherheitsprüfung nicht lädt; leer braucht er keinen Platz. */
+.sicherheit-hinweis { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.sicherheit-hinweis:not(:empty) { margin-top: 10px; padding: 10px 14px; background: var(--sl-primary-subtle); border-left: 4px solid var(--sl-primary); border-radius: var(--sl-radius); }
 button.senden {
   margin-top: 22px; width: 100%; min-height: 58px; padding: 15px 32px; border: 0; border-radius: var(--sl-radius);
   background: var(--sl-primary); color: #fff; cursor: pointer;
@@ -226,11 +341,13 @@ button.senden:hover { background: var(--sl-primary-dark); }
 button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none; }
 .fehler { margin: 14px 0 0; padding: 0; color: var(--sl-primary-dark); font-weight: 600; font-size: 16px; }
 .fehler:not(:empty) { padding: 12px 14px; background: #FFF4F0; border: 1px solid var(--sl-primary); border-radius: var(--sl-radius); }
+.fehler a { white-space: nowrap; }
 
 .meldung { background: var(--sl-card); color: var(--sl-text); border: 1px solid var(--sl-border-soft); border-left: 4px solid var(--sl-primary); border-radius: var(--sl-radius); padding: 22px 20px; box-shadow: var(--sl-shadow); }
 .meldung h3 { margin: 0 0 8px; font-size: 22px; font-weight: 800; line-height: 1.25; }
 .meldung p { margin: 0 0 10px; }
 .meldung p:last-child { margin-bottom: 0; }
+#danke { scroll-margin-top: 16px; }
 
 /* Stimmen aus der Ausbildung: Inhalt wie auf ki-manager-ausbildung.ch, Gestaltung
    hell wie diese Seite. Zeilen mit Video und Text, ab 900 px nebeneinander und abwechselnd; darunter die Zitatkarten.
@@ -294,7 +411,8 @@ button.senden:disabled { background: #8A8F98; cursor: progress; box-shadow: none
 .frage p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--sl-text-secondary); max-width: 70ch; }
 
 .fuss-leiste { padding-bottom: 48px; }
-.fuss { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--sl-border-soft); font-size: 14px; color: var(--sl-text-secondary); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.fuss { margin-top: 32px; padding-top: 6px; border-top: 1px solid var(--sl-border-soft); font-size: 14px; color: var(--sl-text-secondary); display: flex; flex-wrap: wrap; gap: 0 18px; }
+.fuss > * { display: inline-flex; align-items: center; min-height: 44px; }
 
 .fangfeld { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 /* Hinweis zur Messung und Einstellungen, nicht blockierend am unteren Rand. sticky statt
@@ -352,11 +470,18 @@ html.wall-offen { overflow: hidden; }
 [aria-checked=true]::after { left: 33px; }
 [aria-disabled=true] { cursor: not-allowed; opacity: 0.6; }
 .cookie-wall h2:focus { outline: none; }
+/* Handy quer: breiter und beide Knöpfe nebeneinander wie auf der Hauptseite, sonst läge der zweite unter dem Bildrand. */
+@media (min-width: 34rem) and (max-height: 30rem) {
+  .cookie-wall { width: min(640px, calc(100% - 32px)); padding: 16px 20px 14px; }
+  .cookie-wall > div:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+  .cookie-wall > div > :not(.cookie-wahl) { grid-column: 1 / -1; }
+  .cookie-wall .cookie-wahl { margin-top: 4px; }
+}
 .messhinweis { margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: var(--sl-text-secondary); max-width: 70ch; }
 
 /* Sehr schmale Handys (360 px): Turnstile "flexible" braucht mindestens 300 px Innenbreite in der Karte. */
 @media (max-width: 379px) {
-  .wrap { padding-left: 12px; padding-right: 12px; }
+  :root { --rand: 12px; }
   .karte { padding: 20px 14px; }
 }
 /* Handy: Nummer links neben dem Titel, damit der Weg zum Anmeldeband kurz bleibt. */
@@ -377,8 +502,8 @@ html.wall-offen { overflow: hidden; }
   button.senden { width: auto; min-width: 320px; }
 }
 @media (min-width: 768px) {
+  :root { --rand: 24px; }
   body { font-size: 18px; }
-  .wrap { padding-left: 24px; padding-right: 24px; }
   .hero { padding: 48px 0 56px; }
   .lead { font-size: 20px; }
   .nutzen { padding-bottom: 72px; }
@@ -422,6 +547,9 @@ html.wall-offen { overflow: hidden; }
   * { transition: none !important; scroll-behavior: auto !important; }
 }
 @media (forced-colors: active) {
+  .kopf { border-image: none; border-bottom: 1px solid CanvasText; }
+  .menue-symbol, .menue-symbol::before, .menue-symbol::after { forced-color-adjust: none; background: CanvasText; }
+  .knopf-kopf { border: 1px solid CanvasText; }
   .stimme-karte, .stimme-play { border: 1px solid CanvasText; }
   /* Das Dreieck besteht aus Rändern; ohne diese Regel färbt der Kontrastmodus alle vier und zeigt ein Quadrat. */
   .stimme-play::before { forced-color-adjust: none; border-color: transparent transparent transparent ButtonText; }
@@ -602,8 +730,25 @@ html.wall-offen { overflow: hidden; }
 <body>
 <canvas id="signalfeld" aria-hidden="true"></canvas>
 <header class="wrap kopf">
-  <img class="logo" src="bild/logo.png" alt="swissLean AG" width="138" height="28">
-  <div class="zusatz">KI-Manager-Ausbildung</div>
+  <a class="marke" href="https://ki-manager-ausbildung.ch/">
+    <span class="marke-logo"><img class="logo" src="bild/logo.png" alt="swissLean AG" width="138" height="28"></span>
+    <span class="zusatz">KI-Manager-<span>Ausbildung</span></span>
+  </a>
+  <nav class="menue" aria-label="Hauptmenü">
+    <details class="menue-klapp">
+      <summary class="menue-knopf"><span class="menue-symbol" aria-hidden="true"></span><span class="menue-text">Menü</span></summary>
+      <ul class="menue-liste">
+        <li><a class="menue-link" href="https://ki-manager-ausbildung.ch/ausbildung/">Ausbildung</a></li>
+        <li><a class="menue-link" href="https://ki-manager-ausbildung.ch/leistungen/">Leistungen</a></li>
+        <li><a class="menue-link" href="https://ki-manager-ausbildung.ch/praxis/">Praxis</a></li>
+        <li><a class="menue-link" href="https://ki-manager-ausbildung.ch/free-content/">Kostenlos</a></li>
+        <li><a class="menue-link" href="https://ki-manager-ausbildung.ch/fragen/">Fragen</a></li>
+        <li class="menue-formular-handy"><a class="knopf-kopf" href="#anmelden">Zum Formular</a></li>
+      </ul>
+    </details>
+  </nav>
+  <a class="knopf-kopf menue-formular" href="#anmelden">Zum Formular</a>
+  <span id="hinweis-neuer-tab" hidden>(öffnet neuen Tab)</span>
 </header>
 
 <main>
@@ -768,6 +913,7 @@ html.wall-offen { overflow: hidden; }
           </div>
 
           <div class="sicherheit" id="turnstile"></div>
+          <p class="sicherheit-hinweis" id="hinweis-turnstile" role="status"></p>
           <p class="messhinweis" id="hinweis-messung">Kamst du über eine Google-Anzeige, speichern wir die Kennung dieses Klicks und die Kampagne, über die du kamst, mit deiner Anfrage. So sehen wir, welche Anzeigen zu Anfragen führen. Hast du Werbung abgeschaltet, entfällt das. <a href="https://ki-manager-ausbildung.ch/datenschutz/#reichweitenmessung" target="_blank" rel="noopener noreferrer">Datenschutz</a></p>
           <button type="submit" class="senden" id="senden">Absenden</button>
           <div class="fehler" id="fehler" role="alert" aria-live="assertive"></div>
@@ -985,6 +1131,7 @@ html.wall-offen { overflow: hidden; }
   <div class="fuss">
     <span>swissLean AG, KI-Manager-Ausbildung</span>
     <a href="https://ki-manager-ausbildung.ch/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+    <a href="https://ki-manager-ausbildung.ch/impressum/" target="_blank" rel="noopener noreferrer">Impressum</a>
     <a href="#cookie-einstellungen" id="link-cookie" hidden>Cookie-Einstellungen</a>
     <a class="kontakt-mail"></a>
   </div>
@@ -1055,7 +1202,10 @@ const VORPOSTEN_URL = 'https://empfehlung-vorposten.stefan-bischof.workers.dev/'
 const TURNSTILE_SITEKEY = '0x4AAAAAAF4n0veE0Eul_PtU';
 const DATENSCHUTZ_URL = 'https://ki-manager-ausbildung.ch/datenschutz/';
 const KONTAKT_MAIL = 'stefan.bischof@swiss-lean.ch';
+const KONTAKT_TEL = '055 415 33 33';
 const ZEITLIMIT_MS = 15000;
+// So lange darf die Sicherheitsprüfung (Skript oder Feld) ohne Antwort bleiben, dann gilt sie als nicht geladen.
+const PRUEFUNG_FRIST_MS = 12000;
 // Werte der Messung (wie auf dem Server, die Veröffentlichungskopie schreibt sie neu) und die
 // Stammdomain der Cookies kima_wahl und kima_klick.
 const ADS = {"ga4_id":"G-RG1ER1HSRR","tag_id":"AW-708044476","labels":{"anmeldung_selbst":"-p-vCOiSkskdELzNz9EC","anmeldung_fuer_andere":"sDD_COuSkskdELzNz9EC","anfrage_unterlagen":"QkGsCNbMl8kdELzNz9EC","anfrage_rueckruf":"pXYRCNnMl8kdELzNz9EC","frage":"osX2CNzMl8kdELzNz9EC","lead_magnet":"Z4wvCJ-q0ModELzNz9EC"},"einwilligung_modell":"wall","startmonate_ab":1,"aktiv":true};
@@ -1521,11 +1671,166 @@ document.querySelectorAll('a.kontakt-mail').forEach((a) => {
   a.textContent = KONTAKT_MAIL;
 });
 
+// Links in Meldungen: nie mit Eingaben im Ziel (Betreff oder Text), sonst läse ein Messdienst sie mit.
 function kontaktLink(text) {
   const a = document.createElement('a');
   a.href = 'mailto:' + KONTAKT_MAIL;
   a.textContent = KONTAKT_MAIL;
   text.appendChild(a);
+}
+function telefonLink(text) {
+  const a = document.createElement('a');
+  a.href = 'tel:+41' + KONTAKT_TEL.replace(/[^0-9]/g, '').slice(1);
+  a.textContent = KONTAKT_TEL;
+  text.appendChild(a);
+}
+
+// Menü und Kopf, Verhalten wie auf der Hauptseite. Das Menü geht ohne Skript auf und zu; hier schliesst es zusätzlich mit Escape,
+// bei einem Tipp daneben und wenn der Fokus es verlässt. Auf breiten Fenstern steht der Kopf über den Stil fest (--kopf-fest). Auf
+// Handys und niedrigen Fenstern scrollt er mit der Seite hinaus und kommt zurück, sobald jemand hochscrollt. Nach einem Sprung und
+// solange ein Feld den Fokus hat, bleibt er draussen, damit er nie etwas verdeckt.
+// Klassen an html: kopf-mit (haftet oben, hinausgeschoben), kopf-da (steht im Bild), kopf-weich (Übergang an).
+// Gibt springe zurück: Damit meldet das Formular einen eigenen Sprung an.
+function kopfSkript() {
+  const html = document.documentElement;
+  const kopf = document.querySelector('.kopf');
+  const nav = document.querySelector('.menue');
+  if (!kopf || !nav) return () => {};
+  const offenes = () => nav.querySelector('details[open]');
+  const schliesse = () => {
+    const d = offenes();
+    if (d) d.open = false;
+  };
+  document.addEventListener('keydown', (e) => {
+    const d = offenes();
+    if (e.key !== 'Escape' || !d) return;
+    const fokusImMenue = nav.contains(document.activeElement);
+    d.open = false;
+    if (fokusImMenue) d.querySelector('summary').focus();
+  });
+  document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) schliesse(); });
+  nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) schliesse(); });
+
+  const WEG = 8; // so viele Pixel hinunter, bis er geht
+  const DA = 24; // so viele hinauf, bis er kommt; das Nachfedern beim Wischen holt ihn nicht
+  const ANLAUF_MS = 1500; // so lange wartet ein Sprung auf sein erstes Scrollen
+  const RUHE_MS = 200; // so lange ohne Scrollen, dann ist er gelandet
+  // Beide erst beim ersten Scrollen und nach einer Grössenänderung gelesen: kein Layout beim Laden und keins je Bild.
+  let ruht = null; // nichts zu tun: Er steht über den Stil fest, oder er nähme mit sehr grosser Schrift ein Drittel des Bildes ein
+  let hoehe = 0; // Höhe des Kopfs mit geschlossenem Menü
+  let lang = 0; // Länge der Seite bei der letzten Prüfung
+  let y = 0;
+  let wende = 0; // Scrolllage beim letzten Richtungswechsel
+  let abwaerts = true;
+  let springt = false;
+  let frist = 0;
+  let geplant = false;
+
+  const hat = (k) => html.classList.contains(k);
+  const mitTastatur = () => kopf.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+  const imFeld = () => {
+    const a = document.activeElement;
+    return Boolean(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.closest('#formular') !== null;
+  };
+  // Beim Überziehen am Seitenende (iOS) läuft die Lage von allein zurück: Es zählt nur der Weg ab dem wirklichen Ende.
+  const wirklichHoch = () => Math.min(wende, html.scrollHeight - window.innerHeight) - y >= DA;
+  const loese = () => html.classList.remove('kopf-mit', 'kopf-da', 'kopf-weich');
+  const zeige = () => html.classList.add('kopf-weich', 'kopf-da');
+  const verberge = () => html.classList.remove('kopf-da');
+
+  function pruefe() {
+    geplant = false;
+    if (ruht || offenes()) return; // nie unter einem offenen Menü umbauen
+    if (ruht === null) {
+      hoehe = kopf.offsetHeight;
+      ruht = parseFloat(getComputedStyle(html).getPropertyValue('--kopf-fest')) > 0 || hoehe > window.innerHeight * 0.3;
+      if (ruht) return loese();
+    }
+    const neu = Math.max(0, window.scrollY);
+    // Ändert sich die Länge der Seite (späte Schrift, aufgeklappter Teil), führt der Browser die Lage nach: kein Scrollen von Hand.
+    if (html.scrollHeight !== lang) {
+      lang = html.scrollHeight;
+      y = wende = neu;
+    }
+    if (neu !== y && neu > y !== abwaerts) {
+      abwaerts = neu > y;
+      wende = y;
+    }
+    y = neu;
+    if (!hat('kopf-mit')) {
+      if (y >= hoehe) html.classList.add('kopf-mit');
+      return;
+    }
+    if (!hat('kopf-da')) {
+      // Kurz vor dem Seitenanfang steht er ohnehin an seinem Platz.
+      if (y < hoehe) loese();
+      else if (!abwaerts && wende - y >= DA && !springt && !imFeld() && wirklichHoch()) zeige();
+      return;
+    }
+    if (y <= 0) loese();
+    else if (springt && !mitTastatur()) verberge();
+    else if (abwaerts && y - wende >= WEG && y >= hoehe && !mitTastatur()) verberge();
+  }
+  const plane = () => {
+    if (geplant) return;
+    geplant = true;
+    requestAnimationFrame(pruefe);
+  };
+
+  // Sprünge innerhalb der Seite: Das Ziel landet oben, der Kopf läge darüber.
+  const gelandet = () => {
+    springt = false;
+    y = wende = Math.max(0, window.scrollY);
+  };
+  const warte = (ms) => {
+    clearTimeout(frist);
+    frist = setTimeout(gelandet, ms);
+  };
+  const bleibDraussen = () => {
+    springt = true;
+    verberge();
+    warte(ANLAUF_MS);
+  };
+  const springe = () => {
+    schliesse(); // ein offenes Menü läge über dem Ziel und hielte den Kopf fest
+    bleibDraussen();
+  };
+  window.addEventListener('scroll', () => {
+    if (springt) warte(RUHE_MS);
+    plane();
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    ruht = null;
+    plane();
+  }, { passive: true });
+  kopf.addEventListener('toggle', plane, true);
+  window.addEventListener('popstate', springe);
+  document.addEventListener('click', (e) => {
+    const a = e.target instanceof Element ? e.target.closest('a[href*="#"]') : null;
+    if (a && a.pathname === location.pathname && a.host === location.host) springe();
+  });
+  // Der Kopf kommt, wenn der Fokus in ihn wandert, und geht, wenn ein Feld ihn bekommt oder er sonst etwas Fokussiertes verdeckte.
+  // Scrollt der Browser dabei zum Ziel hoch, ist das kein Hochscrollen von Hand.
+  document.addEventListener('focusin', (e) => {
+    if (!hat('kopf-mit')) return;
+    if (kopf.contains(e.target)) zeige();
+    else if (e.target.closest('#formular') || e.target.matches(':focus-visible')) bleibDraussen();
+  });
+  return springe;
+}
+let kopfSprung = () => {};
+try {
+  kopfSprung = kopfSkript();
+} catch (fehler) {
+  // Das Menü geht auch ohne Skript, das Formular darf daran nie scheitern.
+}
+// Ab der ersten Eingabe öffnen die Links im Kopf in einem neuen Tab, damit im Formular nichts verloren geht.
+function schuetzeEingaben() {
+  document.querySelectorAll('.kopf .marke, .kopf .menue-link').forEach((a) => {
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('aria-describedby', 'hinweis-neuer-tab');
+  });
 }
 
 // Messung: Zustand nur im Speicher, Nutzlast beim Absenden; gtag hält die Sendesperre je Kategorie, nach nein alles.
@@ -1843,9 +2148,13 @@ function start() {
     formular.querySelectorAll('fieldset.nummeriert').forEach((fs) => {
       if (!fs.hidden) fs.querySelector('.nr').textContent = String(++nr);
     });
-    if (weg !== '') zeigeTurnstile();
+    if (weg !== '') {
+      zeigeTurnstile();
+      zeigeStoerung();
+    }
   }
   formular.addEventListener('change', aktualisiere);
+  ['input', 'change'].forEach((art) => formular.addEventListener(art, schuetzeEingaben, { once: true }));
   // Clarity-Trichter: Zustände einmal je Seitenansicht (erst gezählt, wenn gesendet), Tags vor dem Ereignis.
   const gesendet = new Set();
   const zustand = (name) => {
@@ -1870,30 +2179,151 @@ function start() {
     $('notiz-zaehler').textContent = notiz.value.length + " von 1'000 Zeichen";
   });
 
-  // Turnstile: Widget erst zeichnen, wenn ein Weg gewählt ist.
+  // Turnstile: Widget erst zeichnen, wenn ein Weg gewählt ist. Lädt die Prüfung nicht, nennt stoerung die Ursache: skript (gesperrt),
+  // fehlt (Skript ohne Inhalt), frist (keine Antwort) oder feld (Fehler des Widgets). Dann steht an ihrer Stelle ein Hinweis, beim
+  // Absenden stehen Mail und Telefon da, und die Seite versucht es nochmals. Meldet sich die Prüfung doch, verschwindet der Hinweis,
+  // und die Meldung sagt, was jetzt zu tun ist. Abgesendet wird nie von selbst.
+  const MIT_HAEKCHEN = 'Bitte setze zuerst das Häkchen bei der Sicherheitsprüfung über dem Knopf Absenden.';
+  const JETZT_SENDEN = 'Die Sicherheitsprüfung ist jetzt abgeschlossen. Bitte klicke noch einmal auf Absenden.';
   let widgetId = null;
   let token = '';
-  let apiGeladen = false;
-  function zeigeTurnstile() {
-    if (widgetId !== null || !apiGeladen || !window.turnstile) return;
-    widgetId = window.turnstile.render($('turnstile'), {
-      sitekey: TURNSTILE_SITEKEY,
-      size: 'flexible',
-      language: 'de',
-      callback: (t) => { token = t; },
-      'expired-callback': () => { token = ''; clarityEreignis('anm_fehler_turnstile'); },
-      'error-callback': () => { token = ''; clarityEreignis('anm_fehler_turnstile'); },
-    });
+  let skript = null;
+  let versuche = 0;
+  let stoerung = '';
+  let pruefungsUhr = 0; // läuft, solange eine Antwort aussteht
+  let pruefungsMeldung = false; // die Meldung unter dem Knopf handelt von der Prüfung
+  let aufKlick = false; // geladen, das Feld wartet auf das Häkchen
+  let ohneToken = 0;
+  // Ereignis je Ursache höchstens einmal (erst gezählt, wenn gesendet), nie mit Eingaben und nie nach dem Absenden.
+  const gemeldet = new Set();
+  // window.turnstile allein genügt nicht: Ohne geladenes Skript ist das der Platzhalter mit dieser id.
+  const pruefungDa = () => Boolean(window.turnstile) && typeof window.turnstile.render === 'function';
+  const meldeUrsache = (ursache) => {
+    if (!formular.hidden && !gemeldet.has(ursache) && clarityEreignis('anm_fehler_turnstile')) gemeldet.add(ursache);
+  };
+  function haltUhr() {
+    clearTimeout(pruefungsUhr);
+    pruefungsUhr = 0;
   }
-  const skript = document.createElement('script');
-  skript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-  skript.async = true;
-  skript.defer = true;
-  skript.onload = () => { apiGeladen = true; if (gewaehlt('weg') !== '') zeigeTurnstile(); };
-  document.head.appendChild(skript);
+  // Im verborgenen Tab bremst der Browser alles, auch die Prüfung: Dort zählt die Frist nicht, sie beginnt von vorn.
+  function warteAufPruefung() {
+    haltUhr();
+    pruefungsUhr = setTimeout(() => (document.hidden ? warteAufPruefung() : stoere('frist')), PRUEFUNG_FRIST_MS);
+  }
+  function zeigeStoerung() {
+    const an = stoerung !== '' && gewaehlt('weg') !== '';
+    const text = an ? 'Die Sicherheitsprüfung lädt gerade nicht. Das kommt in Firmennetzen und mit Werbeblockern vor.' : '';
+    if ($('hinweis-turnstile').textContent !== text) $('hinweis-turnstile').textContent = text;
+    if (an) meldeUrsache(stoerung);
+  }
+  function stoere(ursache) {
+    const neu = stoerung === '';
+    haltUhr();
+    token = '';
+    aufKlick = false;
+    stoerung = ursache;
+    zeigeStoerung();
+    // Was die Meldung zur Prüfung sagt, stimmt jetzt nicht mehr: gleich den Ausweg nennen, ausser der Fokus steht auf einem Link darin.
+    if (neu && pruefungsMeldung && !$('fehler').contains(document.activeElement)) schreibeOhneToken();
+  }
+  function erholt() {
+    haltUhr();
+    stoerung = '';
+    zeigeStoerung();
+    if (!pruefungsMeldung) return;
+    // Verschwände die Meldung wortlos, sähe es aus wie gesendet.
+    const text = token === '' ? MIT_HAEKCHEN : JETZT_SENDEN;
+    if ($('fehler').textContent !== text) zeigeFehler(text);
+    pruefungsMeldung = true;
+  }
+  function zeigeTurnstile() {
+    if (widgetId !== null || !pruefungDa()) return;
+    let id = null;
+    warteAufPruefung();
+    try {
+      id = window.turnstile.render($('turnstile'), {
+        sitekey: TURNSTILE_SITEKEY,
+        size: 'flexible',
+        language: 'de',
+        callback: (t) => { token = t; aufKlick = false; erholt(); },
+        'before-interactive-callback': () => { aufKlick = true; erholt(); }, // geladen, wartet auf das Häkchen: keine Frist
+        'expired-callback': () => { token = ''; aufKlick = false; meldeUrsache('abgelaufen'); warteAufPruefung(); },
+        'error-callback': () => stoere('feld'),
+        'unsupported-callback': () => stoere('feld'),
+      });
+    } catch (fehler) {
+      id = null;
+    }
+    if (id === null || id === undefined) stoere('feld');
+    else widgetId = id;
+  }
+  function ladeTurnstile() {
+    if (skript) skript.remove();
+    const neu = document.createElement('script');
+    // Ab dem zweiten Versuch eine eigene Adresse, sonst hängt sich der Browser an die noch offene erste Anfrage.
+    neu.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit' + (versuche > 0 ? '&versuch=' + versuche : '');
+    versuche += 1;
+    neu.async = true;
+    neu.defer = true;
+    neu.onload = () => {
+      if (!pruefungDa()) {
+        if (neu === skript) stoere('fehlt');
+      } else if (widgetId === null) {
+        haltUhr();
+        if (gewaehlt('weg') === '') stoerung = '';
+        else zeigeTurnstile();
+      }
+    };
+    neu.onerror = () => { if (neu === skript) stoere('skript'); };
+    skript = neu;
+    warteAufPruefung();
+    document.head.appendChild(neu);
+  }
+  // Nie zwei Versuche zugleich: Solange die Uhr läuft, steht noch eine Antwort aus.
+  function pruefeNochmals() {
+    if (pruefungsUhr) return;
+    if (widgetId === null) {
+      if (pruefungDa()) zeigeTurnstile();
+      else ladeTurnstile();
+      return;
+    }
+    warteAufPruefung();
+    try {
+      window.turnstile.reset(widgetId);
+    } catch (fehler) {
+      stoere('feld');
+    }
+  }
+  // Meldung unter dem Knopf. Zweiter Versuch ohne fertige Prüfung: dazu die Mailadresse.
+  function schreibeOhneToken() {
+    zeigeFehler((box) => {
+      if (stoerung !== '') {
+        box.append('Die Sicherheitsprüfung lädt gerade nicht, darum können wir deine Angaben hier nicht annehmen. Sie sind noch da. Versuche es in ein paar Minuten noch einmal, schreib uns an ');
+        kontaktLink(box);
+        box.append(' oder ruf an: ');
+        telefonLink(box);
+        box.append('.');
+        return;
+      }
+      box.append(aufKlick ? MIT_HAEKCHEN : 'Die Sicherheitsprüfung ist noch nicht abgeschlossen. Bitte warte einen Moment und versuche es erneut.');
+      if (ohneToken < 2) return;
+      box.append(' Klappt es nicht, schreib uns an ');
+      kontaktLink(box);
+      box.append('.');
+    });
+    pruefungsMeldung = true;
+  }
+  function sageOhneToken() {
+    ohneToken += 1;
+    schreibeOhneToken();
+    $('fehler').scrollIntoView({ block: 'nearest' });
+  }
+  ladeTurnstile();
 
   const bereinigt = (s, regex) => String(s).replace(FORMATZEICHEN, '').replace(regex, ' ').trim();
   const feld = (id) => bereinigt($(id).value, STEUERZEICHEN);
+  // Aus Outlook, Word oder dem Adressbuch kommen geschützte Leerzeichen und lange Striche, der Server nimmt nur einfache.
+  const telefon = () => feld('k_tel').replace(/\s/g, ' ').replace(/[\u2010-\u2015\u2212]/g, '-');
 
   // Fehlermeldung am Feld: eigener Text unter dem Feld, über aria-describedby mit ihm verbunden.
   function setzeFehler(el, text) {
@@ -1961,7 +2391,7 @@ function start() {
     if (!feld('k_name')) melde('Name', $('k_name'), 'Bitte gib Vor- und Nachnamen ein.');
     if (art === 'firma' && !feld('k_firma')) melde('Firma', $('k_firma'), 'Bitte gib die Firma ein.');
     if (!MAIL_FORMAT.test(feld('k_mail').toLowerCase())) melde('E-Mail (gültige Adresse)', $('k_mail'), 'Bitte gib eine gültige E-Mail-Adresse ein.');
-    const tel = feld('k_tel');
+    const tel = telefon();
     if (anfrage && p.thema === 'rueckruf' && !tel) melde('Telefon für den Rückruf', $('k_tel'), 'Bitte gib eine Telefonnummer an, damit wir dich zurückrufen können.');
     else if (tel && !telefonGueltig(tel)) melde('Telefon (7 bis 15 Ziffern)', $('k_tel'), 'Bitte gib eine Telefonnummer mit 7 bis 15 Ziffern ein.');
     if (!feld('k_ort')) melde(art === 'privat' ? 'Wohnort' : 'Ort der Firma', $('k_ort'), art === 'privat' ? 'Bitte gib den Wohnort ein.' : 'Bitte gib den Ort der Firma ein.');
@@ -1979,6 +2409,7 @@ function start() {
   }
 
   function zeigeFehler(text) {
+    pruefungsMeldung = false;
     const box = $('fehler');
     box.textContent = '';
     if (typeof text === 'string') box.textContent = text;
@@ -2009,12 +2440,17 @@ function start() {
       if (felder.length) clarityTag('anm_fehlerfeld', felder);
       clarityEreignis('anm_fehler_pruefung');
       zeigeFehler('Bitte noch ergänzen: ' + p.fehlt.join(', ') + '.');
-      if (p.erstes[0]) p.erstes[0].focus();
+      if (p.erstes[0]) {
+        // In die Mitte: Safari schneidet das Feld sonst oben an, ein schon fokussiertes rollt gar nicht ins Bild.
+        p.erstes[0].focus({ preventScroll: true });
+        p.erstes[0].scrollIntoView({ block: 'center' });
+      }
       return;
     }
     if (!token) {
-      clarityEreignis('anm_fehler_turnstile');
-      zeigeFehler('Die Sicherheitsprüfung ist noch nicht abgeschlossen. Bitte warte einen Moment und versuche es erneut.');
+      meldeUrsache(stoerung || 'unfertig');
+      sageOhneToken();
+      if (stoerung !== '') pruefeNochmals();
       return;
     }
     laeuft = true;
@@ -2036,7 +2472,7 @@ function start() {
       plaetze: anmeldeweg ? p.plaetze : null,
       wunschstart: anmeldeweg ? p.start : null,
       wunschstart_text: anmeldeweg && p.start === 'eigener' ? feld('wunschstart_text') : '',
-      kontakt: { name: feld('k_name'), firma: p.art === 'privat' ? '' : feld('k_firma'), mail: feld('k_mail'), tel: feld('k_tel'), ort: feld('k_ort') },
+      kontakt: { name: feld('k_name'), firma: p.art === 'privat' ? '' : feld('k_firma'), mail: feld('k_mail'), tel: telefon(), ort: feld('k_ort') },
       notiz: bereinigt(notiz.value, STEUERZEICHEN_FREITEXT),
       einverstaendnis: true,
       website: $('website').value,
@@ -2085,6 +2521,7 @@ function start() {
         absatz.appendChild(link);
         $('danke').appendChild(absatz);
       }
+      kopfSprung();
       formular.hidden = true;
       $('anmelden-text').hidden = true;
       $('danke').hidden = false;
@@ -2095,12 +2532,18 @@ function start() {
     clarityEreignis('anm_fehler_server');
     // Token sind einmalig: für einen neuen Versuch ein frisches holen.
     token = '';
-    if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+    haltUhr();
+    pruefeNochmals();
     zeigeFehler(sendeFehler);
+    $('fehler').scrollIntoView({ block: 'nearest' });
     knopf.disabled = false;
     knopf.textContent = 'Absenden';
     laeuft = false;
   });
+
+  // Firefox und Safari stellen Eingaben nach der Zurück-Taste schon vor dem Skript wieder her (Chromium später, siehe unten).
+  const abweichend = (e) => (/^(radio|checkbox)$/.test(e.type) ? e.checked !== e.defaultChecked : e.type !== 'hidden' && typeof e.defaultValue === 'string' && e.value !== e.defaultValue);
+  if ([...formular.elements].some(abweichend)) schuetzeEingaben();
 
   // Vorauswahl über einstieg aus der Positivliste (anmeldung: Weg S, infos: Weg A mit Thema
   // Unterlagen), nur wenn noch kein Weg gewählt ist; die Wahl bleibt änderbar. Jeder andere Wert ändert nichts. Im
@@ -2109,7 +2552,16 @@ function start() {
     $('weg-A').checked = true;
     $('titel-anmelden').textContent = MAGNETE[magnet].titel;
     $('anmelden-text').textContent = 'Trag dich mit deinen Angaben ein. Direkt nach dem Absenden lädst du das PDF kostenlos herunter.';
-    $('anmelden').scrollIntoView({ block: 'start' });
+    // Kommen die Schriften später, verschiebt sich die Seite darüber: nochmals ausrichten, solange niemand etwas getan hat.
+    let beruehrt = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((art) => window.addEventListener(art, () => { beruehrt = true; }, { once: true, passive: true }));
+    const zumFormular = () => {
+      if (beruehrt) return;
+      kopfSprung();
+      $('anmelden').scrollIntoView({ block: 'start' });
+    };
+    zumFormular();
+    if (document.fonts) document.fonts.ready.then(zumFormular);
   } else if (gewaehlt('weg') === '') {
     const einstieg = baueMessung(location.search, 'offen', null, LADEZEIT).einstieg;
     if (einstieg === 'anmeldung') $('weg-S').checked = true;
@@ -2118,8 +2570,16 @@ function start() {
       $('thema-unterlagen').checked = true;
     }
   }
-  // Vom Browser wiederhergestellte Auswahl (Zurück-Taste) gleich anzeigen.
   aktualisiere();
+  // Nach der Zurück-Taste stellt der Browser Eingaben erst gegen Ende des Ladens wieder her, ohne Ereignis: dann das Formular
+  // dazu zeigen und sie schützen. Die Vorauswahl von eben zählt nicht als Eingabe.
+  const inhalt = () => [...formular.elements].filter((e) => e.type !== 'hidden').map((e) => (/^(radio|checkbox)$/.test(e.type) ? e.checked : e.value)).join('|');
+  const anfang = inhalt();
+  window.addEventListener('pageshow', () => {
+    if (inhalt() === anfang) return;
+    aktualisiere();
+    schuetzeEingaben();
+  }, { once: true });
 }
 
 // Hintergrund "Leiterbahnen": feine Leiterbahnen wie auf einem Chip im Raster von 22 px, über die je
